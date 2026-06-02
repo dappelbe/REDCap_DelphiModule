@@ -14,29 +14,21 @@ class REDCapDelphi
                                       int $event_id,
                                       int $group_id = NULL,
                                       int $repeat_instance = 1 ) {
-        if ( (PAGE == 'DataEntry/index.php' && !empty($_GET['id']))
-            ||
-            (PAGE == 'surveys/index.php' && !empty($_GET['id']) )
-        ) {
-            $this->includeJs('scripts/echarts-5.5.6.min.js');
-            $this->includeJs('scripts/delphi2.js');
-            $this->process($project_id, $record);
-        }
+        $this->includeJs('scripts/echarts-5.5.6.min.js');
+        $this->includeJs('scripts/REDCapDelphi_Class_v2.0.js');
+        $this->includeJs('scripts/REDCapDelphi_jQuery_v2.0.js');
+        $this->process($project_id, $record, $event_id);
     }
 
     function redcap_survey_page ( $project_id, $record = NULL, $instrument, $event_id,
                                   $group_id = NULL, $survey_hash, $response_id = NULL, $repeat_instance = 1 ) {
-        if ( (PAGE == 'DataEntry/index.php' && !empty($_GET['id']))
-            ||
-            (PAGE == 'surveys/index.php' && !empty($_GET['id']) )
-        ) {
-            $this->includeJs('scripts/echarts-5.5.6.min.js');
-            $this->includeJs('scripts/delphi2.js');
-            $this->process($project_id, $record);
-        }
+        $this->includeJs('scripts/echarts-5.5.6.min.js');
+        $this->includeJs('scripts/REDCapDelphi_Class_v2.0.js');
+        $this->includeJs('scripts/REDCapDelphi_jQuery_v2.0.js');
+        $this->process($project_id, $record, $event_id);
     }
 
-     function process( $project_id, $record) {
+     function process( $project_id, $record, $current_event_id) {
         global $Proj;
         $hastag = false;
 
@@ -46,7 +38,7 @@ class REDCapDelphi
         $tag = '@DELPHI';
         if ( $this->CheckForTags($Proj, $project_id, $record, $tag) ) {
             $hastag = true;
-            $data = \REDCap::getData($Proj->project['project_id'], 'array', $_GET['id']);
+            $data = \REDCap::getData($project_id, 'array', $record);
             $fields = empty($_GET['page']) ? $Proj->metadata : $Proj->forms[$_GET['page']]['fields'];
             foreach (array_keys($fields) as $field_name) {
                 $field_info = $Proj->metadata[$field_name];
@@ -66,7 +58,14 @@ class REDCapDelphi
                     if ( array_key_exists('type', $params) ) {
                         $displayType = $params['type'];
                     }
+                    $onlyHighlight = false;
+                    if ( array_key_exists('onlyHighlightprevious', $params) ) {
+                        if ( $params['onlyHighlightprevious'] === "1" || $params['onlyHighlightprevious'] === "true" ) {
+                            $onlyHighlight = true;
+                        }
+                    }
                     $lastRoundVal = $params['preRound'];
+                    $current_score = '';
                     if (preg_match_all('/(?:\[([a-z0-9][_a-z0-9]*)\])?\[([a-z][_a-zA-Z0-9:\(\)-]*)\](\[(\d+)\])?/',
                         $lastRoundVal,
                         $fieldMatches,
@@ -75,11 +74,22 @@ class REDCapDelphi
                         if ( count($Proj->events) == 1) {
                             $event_id = array_keys($Proj->events[array_keys($Proj->events)[0]]['events'])[0];
                         }
+                        if (empty($event_id)) {
+                             // Fallback to current event if none specified or found
+                             $event_id = $current_event_id;
+                        }
                         $lastRoundVal = $data[$record][$event_id][$fieldMatches[2][0]];
+                        //-- Now check if we have a value for this round, if we do, we will display that value,
+                        // whilst highlighting the previous value.
+                        if ( isset($data[$record][$current_event_id][$field_name]) ) {
+                            $current_score = $data[$record][$current_event_id][$field_name];
+                        }
                     }
                     //-- Now process groups
                     $groups = [];
                     $groups['prevscore'] = $lastRoundVal;
+                    $groups['current_score'] = $current_score;
+                    $groups['highlight_only'] = $onlyHighlight;
                     foreach( $params['groups'] as $grp) {
                         $groups['group'][] = ['name' => $grp['name'], "score" => $grp['score'], "colour" => $grp['colour']];
                     }
