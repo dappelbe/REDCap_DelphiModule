@@ -8,12 +8,12 @@ class REDCapDelphi
     extends AbstractExternalModule
 {
 
-    function redcap_data_entry_form ( int $project_id,
-                                      string $record = NULL,
-                                      string $instrument,
-                                      int $event_id,
-                                      int $group_id = NULL,
-                                      int $repeat_instance = 1 ) {
+    function redcap_data_entry_form (int     $project_id,
+                                     ?string $record = NULL,
+                                     string  $instrument,
+                                     int     $event_id,
+                                     ?int    $group_id = NULL,
+                                     int     $repeat_instance = 1 ) {
         $this->includeJs('scripts/echarts-5.5.6.min.js');
         $this->includeJs('scripts/REDCapDelphi_Class_v2.0.js');
         $this->includeJs('scripts/REDCapDelphi_jQuery_v2.0.js');
