@@ -31,7 +31,21 @@ class REDCapDelphiClass {
         if (current_score !== null && current_score != null && current_score !== '') {
             radioWithValue(current_score).prop('checked', true);
         } else if (previous_score !== null && previous_score != null && previous_score !== '' && highlight_only === false) {
-            radioWithValue(previous_score).prop('checked', true);
+            // REDCap saves the hidden <input name="FIELD" class="hiddenradio">, not FIELD___radio, and
+            // only the radio's own onclick sets it. Pre-select only if REDCap printed no saved answer
+            // (on a repeat instance current_score can be '' while REDCap shows the instance's answer),
+            // then run that onclick as a click would: it sets the hidden input and runs REDCap's
+            // calculate() and doBranching() for the field, without firing click or change events.
+            const radio = radioWithValue(previous_score).get(0);
+            const $saved = $(document.getElementsByName(elmt)).filter('input.hiddenradio');
+            if (radio && !$saved.val()) {
+                radio.checked = true;
+                if (typeof radio.onclick === 'function') {
+                    radio.onclick();
+                } else {
+                    $saved.val(radio.value);
+                }
+            }
         }
 
         if (previous_score !== null && previous_score != null && previous_score !== '') {

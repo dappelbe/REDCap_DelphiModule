@@ -132,7 +132,7 @@ This module ships the following third-party library, unmodified.
 # Changelog
 | Version | Date        | Description                                                                                            |
 | ------- |-------------|--------------------------------------------------------------------------------------------------------|
-| 2.1.0 | 21Dec2026 | Security and compatibility update; all users should upgrade. Updated ECharts to 6.1.0, moved to External Module framework 16, removed the unused legacy scripts delphi.js and delphi2.js, made the page footer show the installed module version, and raised the minimum REDCap version to 14.6.4 |
+| 2.1.0 | 21Dec2026 | Security, data and compatibility update; all users should upgrade. Fixed a pre-selected previous rating being saved as blank unless the participant clicked it (since 1.1.1), updated ECharts to 6.1.0, moved to External Module framework 16, removed the unused legacy scripts delphi.js and delphi2.js, made the page footer show the installed module version and raised the minimum REDCap version to 14.6.4 |
 | 2.0 | 02Jun2026 | Added code to facilitate using these features in embedded fields and an option to display the previous selected value but NOT select it | 
 | 1.3 | 27Jun2025 | Multiple bar charts and display in a Matrix question. Added in the ability not to show previous values |
 | 1.2 | 03 Mar 2025 | Added a bar chart                                                                                      |
