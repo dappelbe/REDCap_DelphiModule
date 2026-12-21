@@ -8,27 +8,23 @@ class REDCapDelphi
     extends AbstractExternalModule
 {
 
-    function redcap_data_entry_form (int     $project_id,
-                                     ?string $record = NULL,
-                                     string  $instrument,
-                                     int     $event_id,
-                                     ?int    $group_id = NULL,
-                                     int     $repeat_instance = 1 ) {
-        $this->includeJs('scripts/echarts-5.5.6.min.js');
-        $this->includeJs('scripts/REDCapDelphi_Class_v2.0.js');
-        $this->includeJs('scripts/REDCapDelphi_jQuery_v2.0.js');
-        $this->process($project_id, $record, $event_id);
+    function redcap_data_entry_form($project_id, $record, $instrument, $event_id, $group_id, $repeat_instance) {
+        $this->includeAssets();
+        $this->process($project_id, $record, $instrument, $event_id);
     }
 
-    function redcap_survey_page ( $project_id, $record = NULL, $instrument, $event_id,
-                                  $group_id = NULL, $survey_hash, $response_id = NULL, $repeat_instance = 1 ) {
-        $this->includeJs('scripts/echarts-5.5.6.min.js');
-        $this->includeJs('scripts/REDCapDelphi_Class_v2.0.js');
-        $this->includeJs('scripts/REDCapDelphi_jQuery_v2.0.js');
-        $this->process($project_id, $record, $event_id);
+    function redcap_survey_page($project_id, $record, $instrument, $event_id, $group_id, $survey_hash, $response_id, $repeat_instance) {
+        $this->includeAssets();
+        $this->process($project_id, $record, $instrument, $event_id);
     }
 
-     function process( $project_id, $record, $current_event_id) {
+    protected function includeAssets() {
+        $this->includeJs('scripts/echarts-6.1.0.min.js');
+        $this->includeJs('scripts/REDCapDelphi_Class_v2.0.js');
+        $this->includeJs('scripts/REDCapDelphi_jQuery_v2.0.js');
+    }
+
+    function process($project_id, $record, $instrument, $current_event_id) {
         global $Proj;
         $hastag = false;
 
@@ -36,10 +32,10 @@ class REDCapDelphi
              'elements' => [],
          ];
         $tag = '@DELPHI';
-        if ( $this->CheckForTags($Proj, $project_id, $record, $tag) ) {
+        if ( $this->CheckForTags($Proj, $project_id, $record, $tag, (string)$instrument) ) {
             $hastag = true;
             $data = \REDCap::getData($project_id, 'array', $record);
-            $fields = empty($_GET['page']) ? $Proj->metadata : $Proj->forms[$_GET['page']]['fields'];
+            $fields = $Proj->forms[$instrument]['fields'];
             foreach (array_keys($fields) as $field_name) {
                 $field_info = $Proj->metadata[$field_name];
                 $misc = $field_info['misc'];
@@ -110,20 +106,22 @@ class REDCapDelphi
      * @param $project_id -> project id
      * @param $record -> record id
      * @param $actiontags -> The tags we are looking for
-     * @return bool -> True/False if the tag is found
+     * @param $instrument -> The form to scan: the instrument REDCap passed to the hook
+     * @return bool -> True/False if the tag is found; false for a form not in the project
      */
-    public function CheckForTags($Proj, $project_id, $record, $actiontags) {
+    public function CheckForTags($Proj, $project_id, $record, $actiontags, string $instrument) {
         if ( is_null($Proj)
             || empty($project_id)
             || empty($record)
             || empty($actiontags)
+            || !isset($Proj->forms[$instrument])
         ) {
             return false;
         } else {
             //-- ================================================================== --//
             //-- Check if we have a field with the action tags we are interested in
             //-- ================================================================== --//
-            $fields = empty($_GET['page']) ? $Proj->metadata : $Proj->forms[$_GET['page']]['fields'];
+            $fields = $Proj->forms[$instrument]['fields'];
             foreach (array_keys($fields) as $field_name) {
                 $field_info = $Proj->metadata[$field_name];
                 $misc = $field_info['misc'];
@@ -141,15 +139,15 @@ class REDCapDelphi
         $ext_path = $auth_meth == 'shibboleth' ? $this->getUrl($path, true, true) : $this->getUrl($path);
         echo '<script src="' . $ext_path . '"></script>';
     }
-    protected function includeCSS($path) {
-        // For shib installations, it is necessary to use the API endpoint for resources
-        global $auth_meth;
-        $ext_path = $auth_meth == 'shibboleth' ? $this->getUrl($path, true, true) : $this->getUrl($path);
-        echo '<link rel="stylesheet" href=""' . $ext_path . '" />';
-    }
 
-    protected function setJsSettings($settings) {
-        echo '<script>REDCapDelphi = ' . json_encode($this->escape($settings)) . ';</script>';
+    /**
+     * Raw strings, script-context safe: < > & ' " inside strings are sent as \u003C \u003E \u0026
+     * \u0027 \u0022, so nothing in the settings can end the script. HTML safety is the JS layer's
+     * job (text APIs).
+     */
+    protected function setJsSettings(array $settings) {
+        $json = json_encode($settings, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        echo '<script>REDCapDelphi = ' . ($json === false ? '{}' : $json) . ';</script>';
     }
 
 }

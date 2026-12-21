@@ -10,45 +10,61 @@ use Tests\Support\Oracle;
 use Tests\Support\TinyProject;
 
 /**
- * C-P10: setJsSettings() prints json_encode($this->escape($settings)): every string (keys
- * included) goes through htmlspecialchars(ENT_QUOTES) first, so the page receives
- * HTML-escaped text: & < > " ' become &amp; &lt; &gt; &quot; &#039;. Booleans, numbers and
- * null are kept. The JS draws some of these strings on a canvas, where "&amp;" shows as is.
+ * C-P10: setJsSettings() prints json_encode($settings, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|
+ * JSON_HEX_QUOT): strings (keys included) are sent raw, and inside the JSON text < > & ' " are
+ * written as \u003C \u003E \u0026 \u0027 \u0022, so nothing in a string can end the settings
+ * script. The decoded settings equal the original strings; the JS renders them as text.
+ * Booleans, numbers and null are kept.
  *
- * @flip 1B (the tests in group flip-1B) 1B sends the raw strings, JSON-encoded with
- *          JSON_HEX_TAG|AMP|APOS|QUOT, and the JS renders them as text: the decoded settings
- *          then equal the original strings.
+ * @flip 1B (the tests in group flip-1B) old: json_encode($this->escape($settings)), every string
+ *          HTML-escaped first (& < > " ' became &amp; &lt; &gt; &quot; &#039;, and the JS drew
+ *          "&amp;" as is on the bar-chart canvas); new: as above.
  */
 #[Group('C-P10')]
 final class EscapingTest extends CharacterizationTestCase
 {
     use ExampleExpectations;
 
-    /** Oracle: the example's "Patient & Carers" group reaches the page as "Patient &amp; Carers". */
+    /**
+     * The example's "Patient & Carers" group reaches the page as typed; v2.0 on live REDCap (oracle)
+     * sent "Patient &amp; Carers".
+     *
+     * @flip 1B old: testOracleGroupNameIsHtmlEscaped, decoded "Patient &amp; Carers", text
+     *          "name":"Patient &amp; Carers" once per field; new: decoded "Patient & Carers",
+     *          text "name":"Patient \u0026 Carers" once per field.
+     */
     #[Group('flip-1B')]
     #[Group('oracle')]
-    public function testOracleGroupNameIsHtmlEscaped(): void
+    public function testOracleGroupNameIsSentRaw(): void
     {
         $proj = OdmProject::example();
         $this->assertStringContainsString('"name":"Patient & Carers"', $proj->metadata['single']['misc'], 'annotation as stored');
 
         $oracle = Oracle::page('17.3.37', 'data-entry-default_display-r1');
-        $this->assertStringContainsString('"name":"Patient &amp; Carers"', $oracle['settingsSource']);
+        $this->assertStringContainsString('"name":"Patient &amp; Carers"', $oracle['settingsSource'], 'v2.0 on live REDCap');
         $this->assertSame('Patient &amp; Carers', $oracle['settings']['elements']['single']['groups']['group'][1]['name']);
 
         $result = $this->exampleRunner()->dataEntry('default_display', '1', OdmProject::ROUND_2);
         $this->assertCompleted($result, self::v20Issues('default_display'));
-        $this->assertSame('Patient &amp; Carers', $result->element('single')['groups']['group'][1]['name']);
+        $this->assertSame('Patient & Carers', $result->element('single')['groups']['group'][1]['name']);
         $this->assertSame(
             5,
-            substr_count($result->settingsSource, '"name":"Patient &amp; Carers"'),
+            substr_count($result->settingsSource, '"name":"Patient \u0026 Carers"'),
             'once per field of the form',
         );
+        $this->assertStringNotContainsString('&amp;', $result->settingsSource);
     }
 
-    /** Every string in the settings is HTML-escaped, whichever part of the annotation or data it comes from. */
+    /**
+     * Every string in the settings arrives raw, whichever part of the annotation or data it comes
+     * from, and the JSON text holds no raw < > & ' and no \" escape.
+     *
+     * @flip 1B old: testEveryStringIsHtmlEscaped, every decoded string HTML-escaped (e.g. type
+     *          "bar &lt;x&gt;", prevscore "&lt;3 &amp; &quot;4&quot;&gt;", current_score
+     *          "&#039;5&#039;", name "Patient &amp;amp; Carers"); new: the original strings.
+     */
     #[Group('flip-1B')]
-    public function testEveryStringIsHtmlEscaped(): void
+    public function testEveryStringIsSentRawWithJsonHexEscapes(): void
     {
         $result = $this->runTiny(
             ['q' => TinyProject::delphi([
@@ -67,26 +83,33 @@ final class EscapingTest extends CharacterizationTestCase
 
         $this->assertCompleted($result);
         $this->assertSame([
-            'type' => 'bar &lt;x&gt;',
+            'type' => 'bar <x>',
             'groups' => [
-                'prevscore' => '&lt;3 &amp; &quot;4&quot;&gt;',
-                'current_score' => '&#039;5&#039;',
+                'prevscore' => '<3 & "4">',
+                'current_score' => "'5'",
                 'highlight_only' => false,
                 'group' => [
-                    ['name' => 'Tom &amp; &quot;Jerry&quot; &#039;s &lt;b&gt;group&lt;/b&gt;', 'score' => '1 &lt; 2', 'colour' => '#fff&quot; x=&#039;y&#039;'],
-                    ['name' => 'Patient &amp;amp; Carers', 'score' => '&gt;', 'colour' => '&amp;'],
+                    ['name' => 'Tom & "Jerry" \'s <b>group</b>', 'score' => '1 < 2', 'colour' => '#fff" x=\'y\''],
+                    ['name' => 'Patient &amp; Carers', 'score' => '>', 'colour' => '&'],
                 ],
             ],
         ], $result->element('q'));
-        $strings = $this->stringsOf($result->settings);
-        $this->assertDoesNotMatchRegularExpression('/[<>\'"]/', $strings);
-        $this->assertDoesNotMatchRegularExpression('/&(?!amp;|lt;|gt;|quot;|#039;)/', $strings);
+        $this->assertDoesNotMatchRegularExpression('/[<>&\']/', $result->settingsSource);
+        $this->assertStringNotContainsString('\\"', $result->settingsSource);
+        $this->assertStringContainsString(
+            '"type":"bar \u003Cx\u003E","groups":{"prevscore":"\u003C3 \u0026 \u00224\u0022\u003E","current_score":"\u00275\u0027"',
+            $result->settingsSource,
+        );
+        $this->assertStringContainsString('"name":"Patient \u0026amp; Carers"', $result->settingsSource);
     }
 
     /**
-     * A closing script tag in a group name cannot end the settings script: it arrives as
-     * "&lt;\/script&gt;" (escape() then json_encode()'s "\/"). The page output has exactly one
-     * "</script>" per tag.
+     * A closing script tag in a group name cannot end the settings script: it is sent as
+     * "\u003C\/script\u003E" (JSON_HEX_TAG and json_encode()'s "\/") and decodes to the original
+     * name. The page output has exactly one "</script>" per tag.
+     *
+     * @flip 1B old: sent as "a&lt;\/script&gt;&lt;b&gt;b", decoded "a&lt;/script&gt;&lt;b&gt;b";
+     *          new: sent as "a\u003C\/script\u003E\u003Cb\u003Eb", decoded "a</script><b>b".
      */
     #[Group('flip-1B')]
     public function testClosingScriptTagStaysInsideTheSettings(): void
@@ -96,9 +119,9 @@ final class EscapingTest extends CharacterizationTestCase
         $result = $this->runTiny(['q' => TinyProject::delphi(['type' => 'single', 'preRound' => TinyProject::PREV, 'groups' => $groups])]);
 
         $this->assertCompleted($result);
-        $this->assertStringContainsString('"name":"a&lt;\/script&gt;&lt;b&gt;b"', $result->settingsSource);
+        $this->assertStringContainsString('"name":"a\u003C\/script\u003E\u003Cb\u003Eb"', $result->settingsSource);
         $this->assertSame(4, substr_count($result->raw, '</script>'), 'three script tags and the settings');
-        $this->assertSame('a&lt;/script&gt;&lt;b&gt;b', $result->element('q')['groups']['group'][0]['name']);
+        $this->assertSame('a</script><b>b', $result->element('q')['groups']['group'][0]['name']);
     }
 
     /** Non-strings keep their JSON type: booleans, numbers, null (unchanged by 1B). */
@@ -130,14 +153,5 @@ final class EscapingTest extends CharacterizationTestCase
         $this->assertCompleted($result);
         $this->assertStringContainsString('"name":"M\u00e9decins\/GPs"', $result->settingsSource);
         $this->assertSame('Médecins/GPs', $result->element('q')['groups']['group'][0]['name']);
-    }
-
-    private function stringsOf(mixed $value): string
-    {
-        if (is_array($value)) {
-            return implode("\n", array_map(fn ($v) => $this->stringsOf($v), array_merge(array_keys($value), array_values($value))));
-        }
-
-        return is_string($value) ? $value : '';
     }
 }

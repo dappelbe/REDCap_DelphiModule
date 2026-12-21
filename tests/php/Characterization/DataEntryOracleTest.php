@@ -21,6 +21,20 @@ final class DataEntryOracleTest extends CharacterizationTestCase
     use ExampleExpectations;
 
     /**
+     * v2.0 HTML-escaped every string (escape()) before json_encode(); 1B sends the raw strings
+     * with JSON_HEX_TAG|AMP|APOS|QUOT. The two texts differ only where escape() wrote one of its
+     * five entities, so the expected text is the oracle's with each entity replaced by the JSON
+     * escape of its character.
+     */
+    public const HTML_ENTITY_TO_JSON_HEX = [
+        '&amp;' => '\u0026',
+        '&lt;' => '\u003C',
+        '&gt;' => '\u003E',
+        '&quot;' => '\u0022',
+        '&#039;' => '\u0027',
+    ];
+
+    /**
      * @return array<string, array{0: array<string, mixed>}>
      */
     public static function pages(): array
@@ -57,23 +71,34 @@ final class DataEntryOracleTest extends CharacterizationTestCase
     }
 
     /**
-     * The JSON text after "REDCapDelphi = " is byte-for-byte what live REDCap printed.
+     * The JSON text after "REDCapDelphi = " is what live REDCap printed, with v2.0's HTML
+     * entities replaced by JSON escapes (HTML_ENTITY_TO_JSON_HEX); pages without such characters
+     * are byte-for-byte the oracle's.
      *
-     * @flip 1B 1B encodes the settings with JSON_HEX_TAG|AMP|APOS|QUOT instead of escape(), so
-     *          the text of pages with such characters changes (e.g. "Patient &amp; Carers" ->
-     *          "Patient \u0026 Carers"); the other pages keep the same text.
+     * @flip 1B old: byte-identical to the oracle (escape() then json_encode(), e.g.
+     *          "Patient &amp; Carers"); new: json_encode() with JSON_HEX_TAG|AMP|APOS|QUOT of the
+     *          raw strings, so pages with such characters change (e.g. "Patient \u0026 Carers")
+     *          and the other pages keep the same text.
      *
      * @param array<string, mixed> $page
      */
     #[DataProvider('pages')]
     #[Group('flip-1B')]
-    public function testSettingsSourceIsByteIdenticalToTheOracle(array $page): void
+    public function testSettingsSourceIsTheOracleTextWithJsonHexEscapes(array $page): void
     {
         $meta = $page['meta'];
         $result = $this->exampleRunner()->dataEntry($meta['form'], $meta['record'], $meta['eventId']);
         $this->assertIssues(self::v20Issues($meta['form']), $result);
 
-        $this->assertSame($page['settingsSource'], $result->settingsSource);
+        $this->assertSame(self::v21Source($page['settingsSource']), $result->settingsSource);
+    }
+
+    /**
+     * The oracle's (v2.0) settings text as 1B prints it; null (no settings) stays null.
+     */
+    public static function v21Source(?string $v20Source): ?string
+    {
+        return $v20Source === null ? null : strtr($v20Source, self::HTML_ENTITY_TO_JSON_HEX);
     }
 
     /**

@@ -4,7 +4,6 @@ namespace Tests\Characterization;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
-use ReflectionMethod;
 use Tests\Support\CharacterizationTestCase;
 use Tests\Support\ExampleExpectations;
 use Tests\Support\HookResult;
@@ -24,6 +23,13 @@ use Tests\Support\Oracle;
 final class ScriptTagsTest extends CharacterizationTestCase
 {
     use ExampleExpectations;
+
+    /** Module scripts since 1B, in order (V20_SCRIPTS with the ECharts 6.1.0 bundle). */
+    private const V21_SCRIPTS = [
+        'scripts/echarts-6.1.0.min.js',
+        'scripts/REDCapDelphi_Class_v2.0.js',
+        'scripts/REDCapDelphi_jQuery_v2.0.js',
+    ];
 
     /**
      * @return array<string, array{0: array<string, mixed>}>
@@ -55,21 +61,23 @@ final class ScriptTagsTest extends CharacterizationTestCase
     }
 
     /**
-     * The ECharts bundle is scripts/echarts-5.5.6.min.js, as on the live pages.
+     * The oracle's (v2.0) scripts with the ECharts bundle replaced by scripts/echarts-6.1.0.min.js.
      *
-     * @flip 1B 1B loads scripts/echarts-6.1.0.min.js (plan P7; the file itself ships in 1C).
+     * @flip 1B old: testScriptsAreExactlyTheOraclesScripts, exactly the oracle's scripts
+     *          (scripts/echarts-5.5.6.min.js first); new: scripts/echarts-6.1.0.min.js first (plan
+     *          P7; the file itself ships in 1C), the other two unchanged.
      *
      * @param array<string, mixed> $page
      */
     #[DataProvider('pages')]
     #[Group('oracle')]
     #[Group('flip-1B')]
-    public function testScriptsAreExactlyTheOraclesScripts(array $page): void
+    public function testScriptsAreTheOraclesWithTheEcharts610Bundle(array $page): void
     {
         $result = $this->runPage($page);
 
         $this->assertSame(self::V20_SCRIPTS, Oracle::moduleScripts($page));
-        $this->assertSame(self::urls(Oracle::moduleScripts($page)), $result->scripts);
+        $this->assertSame(self::urls(self::V21_SCRIPTS), $result->scripts);
     }
 
     /**
@@ -130,33 +138,16 @@ final class ScriptTagsTest extends CharacterizationTestCase
     }
 
     /**
-     * includeCSS() is not called by any hook, and prints a malformed tag (href="" then the URL).
+     * includeCSS() is gone: no hook called it, and it printed a malformed tag.
      *
-     * @flip 1B 1B removes includeCSS().
+     * @flip 1B old: testIncludeCssIsUnusedAndMalformed, includeCSS() existed, was never called,
+     *          and printed <link rel="stylesheet" href=""URL[css/x.css]" /> (href="" then the
+     *          URL); new: removed, the module has no method of that name.
      */
     #[Group('flip-1B')]
-    public function testIncludeCssIsUnusedAndMalformed(): void
+    public function testIncludeCssIsRemoved(): void
     {
-        $module = HookRunner::newModule();
-        $method = new ReflectionMethod($module, 'includeCSS');
-
-        $GLOBALS['auth_meth'] = 'table';
-        ob_start();
-        try {
-            $method->invoke($module, 'css/x.css');
-        } finally {
-            $standard = ob_get_clean();
-        }
-        $GLOBALS['auth_meth'] = 'shibboleth';
-        ob_start();
-        try {
-            $method->invoke($module, 'css/x.css');
-        } finally {
-            $shibboleth = ob_get_clean();
-        }
-
-        $this->assertSame('<link rel="stylesheet" href=""URL[css/x.css]" />', $standard);
-        $this->assertSame('<link rel="stylesheet" href=""URL[css/x.css|noauth|api]" />', $shibboleth);
+        $this->assertFalse(method_exists(HookRunner::newModule(), 'includeCSS'));
     }
 
     /**

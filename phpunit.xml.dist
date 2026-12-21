@@ -6,15 +6,15 @@
          colors="true"
          failOnWarning="true"
          failOnNotice="true"
-         failOnDeprecation="false"
+         failOnDeprecation="true"
          displayDetailsOnTestsThatTriggerDeprecations="true"
          displayDetailsOnTestsThatTriggerWarnings="true"
          displayDetailsOnTestsThatTriggerNotices="true"
          displayDetailsOnTestsThatTriggerErrors="true">
     <!--
-        failOnDeprecation is false until Phase 1B: the v2.0 hook signatures put
-        optional parameters before required ones, which PHP 8 reports as
-        E_DEPRECATED when REDCapDelphi.php is compiled (covered by plan test P6).
+        failOnDeprecation is true since Phase 1B, which removed the optional-before-required
+        hook parameters that PHP 8 reported as E_DEPRECATED when REDCapDelphi.php was compiled
+        (plan test P6, tests/php/Security/DeprecationFreeLoadTest.php).
     -->
     <testsuites>
         <testsuite name="smoke">

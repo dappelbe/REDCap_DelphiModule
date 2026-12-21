@@ -92,18 +92,20 @@ final class SurveyOracleTest extends CharacterizationTestCase
     }
 
     /**
-     * @flip 1B see DataEntryOracleTest::testSettingsSourceIsByteIdenticalToTheOracle.
+     * @flip 1B old: byte-identical to the oracle; new: the oracle text with v2.0's HTML entities
+     *          replaced by JSON escapes, see
+     *          DataEntryOracleTest::testSettingsSourceIsTheOracleTextWithJsonHexEscapes.
      *
      * @param array<string, mixed> $page
      */
     #[DataProvider('pages')]
     #[Group('flip-1B')]
-    public function testSettingsSourceIsByteIdenticalToTheOracle(array $page): void
+    public function testSettingsSourceIsTheOracleTextWithJsonHexEscapes(array $page): void
     {
         $meta = $page['meta'];
         $result = $this->exampleRunner()->survey($meta['form'], $meta['record'], $meta['eventId']);
         $this->assertIssues(self::v20Issues($meta['form']), $result);
 
-        $this->assertSame($page['settingsSource'], $result->settingsSource);
+        $this->assertSame(DataEntryOracleTest::v21Source($page['settingsSource']), $result->settingsSource);
     }
 }

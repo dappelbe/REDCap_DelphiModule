@@ -42,10 +42,6 @@ final class HookRunner
     public const DEFAULT_PROJECT_ID = 37;
     public const SURVEY_HASH = 'SURVEYHASH';
 
-    /** v2.0 hook signatures (plan P6): the only PHP issues allowed while compiling REDCapDelphi.php. */
-    private const KNOWN_LOAD_DEPRECATION = '/^OCTRU\\\\REDCapDelphi\\\\REDCapDelphi::redcap_(data_entry_form|survey_page)\(\): '
-        . 'Optional parameter \$\w+ declared before required parameter \$\w+ is implicitly treated as a required parameter$/';
-
     private const ERROR_NAMES = [
         E_WARNING => 'Warning',
         E_NOTICE => 'Notice',
@@ -145,7 +141,8 @@ final class HookRunner
     }
 
     /**
-     * require_once REDCapDelphi.php, allowing only the known v2.0 signature deprecations.
+     * require_once REDCapDelphi.php. Any PHP issue while compiling it is an error: since Phase 1B
+     * the file loads cleanly under E_ALL (plan test P6).
      */
     public static function loadModule(): void
     {
@@ -158,10 +155,9 @@ final class HookRunner
         if ($thrown !== null) {
             throw $thrown;
         }
-        foreach ($issues as [$errno, $message]) {
-            if ($errno !== E_DEPRECATED || !preg_match(self::KNOWN_LOAD_DEPRECATION, $message)) {
-                throw new LogicException('Unexpected PHP issue while loading REDCapDelphi.php: ' . $message);
-            }
+        if ($issues !== []) {
+            throw new LogicException('Unexpected PHP issue while loading REDCapDelphi.php: '
+                . implode('; ', array_column($issues, 1)));
         }
     }
 

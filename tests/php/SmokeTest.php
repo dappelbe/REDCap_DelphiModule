@@ -15,11 +15,6 @@ final class SmokeTest extends TestCase
 {
     private const MODULE_FILE = __DIR__ . '/../../REDCapDelphi.php';
 
-    // v2.0 hook signatures put optional parameters before required ones; PHP 8
-    // reports that as E_DEPRECATED when the file is compiled. Plan test P6 covers it.
-    private const KNOWN_DEPRECATION = '/^OCTRU\\\\REDCapDelphi\\\\REDCapDelphi::redcap_(data_entry_form|survey_page)\(\): '
-        . 'Optional parameter \$\w+ declared before required parameter \$\w+ is implicitly treated as a required parameter$/';
-
     protected function tearDown(): void
     {
         \REDCap::reset();
@@ -40,10 +35,8 @@ final class SmokeTest extends TestCase
             }
         }
 
-        foreach ($issues as [$errno, $errstr]) {
-            $this->assertSame(E_DEPRECATED, $errno, "Unexpected PHP issue while loading the module: $errstr");
-            $this->assertMatchesRegularExpression(self::KNOWN_DEPRECATION, $errstr);
-        }
+        // Since Phase 1B the module compiles without any PHP issue (plan test P6).
+        $this->assertSame([], $issues, 'PHP issues while loading the module');
 
         $this->assertTrue(class_exists(REDCapDelphi::class, false));
         $module = new REDCapDelphi();

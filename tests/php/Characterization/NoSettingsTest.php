@@ -131,26 +131,30 @@ final class NoSettingsTest extends CharacterizationTestCase
     }
 
     /**
-     * @return array<string, array{0: bool, 1: FakeProject|null, 2: mixed, 3: mixed, 4: mixed, 5: string|null}>
+     * @return array<string, array{0: bool, 1: FakeProject|null, 2: mixed, 3: mixed, 4: mixed, 5: string, 6: string|null}>
+     *         expected, $Proj, project id, record, tag, $instrument, $_GET['page'] (null: absent)
      */
     public static function checkForTagsCases(): array
     {
         $proj = OdmProject::example();
 
         return [
-            'tag on the page form' => [true, $proj, 37, '1', '@DELPHI', 'default_display'],
-            'no tag on the page form' => [false, $proj, 37, '1', '@DELPHI', 'round_1'],
-            'no page: any form has the tag' => [true, $proj, 37, '1', '@DELPHI', null],
-            'other tag found the same way' => [true, $proj, 37, '1', '@DELPHI=', 'bar_matrix_display'],
-            'tag not used anywhere' => [false, $proj, 37, '1', '@HIDDEN', null],
-            'null $Proj' => [false, null, 37, '1', '@DELPHI', 'default_display'],
-            'project id 0' => [false, $proj, 0, '1', '@DELPHI', 'default_display'],
-            'project id ""' => [false, $proj, '', '1', '@DELPHI', 'default_display'],
-            'project id null' => [false, $proj, null, '1', '@DELPHI', 'default_display'],
-            'record null' => [false, $proj, 37, null, '@DELPHI', 'default_display'],
-            'record ""' => [false, $proj, 37, '', '@DELPHI', 'default_display'],
-            'record "0"' => [false, $proj, 37, '0', '@DELPHI', 'default_display'],
-            'tag ""' => [false, $proj, 37, '1', '', 'default_display'],
+            'tag on the instrument form' => [true, $proj, 37, '1', '@DELPHI', 'default_display', null],
+            'no tag on the instrument form' => [false, $proj, 37, '1', '@DELPHI', 'round_1', null],
+            'instrument not a form' => [false, $proj, 37, '1', '@DELPHI', 'no_such_form', null],
+            'instrument ""' => [false, $proj, 37, '1', '@DELPHI', '', null],
+            'page ignored: tag on the page form only' => [false, $proj, 37, '1', '@DELPHI', 'round_1', 'default_display'],
+            'page ignored: tag on the instrument form only' => [true, $proj, 37, '1', '@DELPHI', 'default_display', 'round_1'],
+            'other tag found the same way' => [true, $proj, 37, '1', '@DELPHI=', 'bar_matrix_display', null],
+            'tag not used on the instrument form' => [false, $proj, 37, '1', '@HIDDEN', 'default_display', null],
+            'null $Proj' => [false, null, 37, '1', '@DELPHI', 'default_display', null],
+            'project id 0' => [false, $proj, 0, '1', '@DELPHI', 'default_display', null],
+            'project id ""' => [false, $proj, '', '1', '@DELPHI', 'default_display', null],
+            'project id null' => [false, $proj, null, '1', '@DELPHI', 'default_display', null],
+            'record null' => [false, $proj, 37, null, '@DELPHI', 'default_display', null],
+            'record ""' => [false, $proj, 37, '', '@DELPHI', 'default_display', null],
+            'record "0"' => [false, $proj, 37, '0', '@DELPHI', 'default_display', null],
+            'tag ""' => [false, $proj, 37, '1', '', 'default_display', null],
         ];
     }
 
@@ -158,16 +162,19 @@ final class NoSettingsTest extends CharacterizationTestCase
      * CheckForTags() called directly (it is public). The hook-level tests above cover the same
      * branches as black boxes.
      *
-     * @flip 1B 1B adds a required $instrument parameter and scans that form instead of
-     *          $_GET['page'] (or the whole project without it).
+     * @flip 1B old: CheckForTags($Proj, $project_id, $record, $tag) scanned the form named by
+     *          $_GET['page'], or every field of the project without it (cases "no page: any form
+     *          has the tag" true, "tag not used anywhere" false); new: a required fifth parameter
+     *          $instrument names the form to scan, $_GET['page'] is ignored, and a form that is not
+     *          in the project gives false (cases above).
      */
     #[DataProvider('checkForTagsCases')]
     #[Group('flip-1B')]
-    public function testCheckForTags(bool $expected, ?FakeProject $proj, mixed $projectId, mixed $record, mixed $tag, ?string $page): void
+    public function testCheckForTags(bool $expected, ?FakeProject $proj, mixed $projectId, mixed $record, mixed $tag, string $instrument, ?string $page): void
     {
         $_GET = $page === null ? [] : ['page' => $page];
         $module = HookRunner::newModule();
 
-        $this->assertSame($expected, $module->CheckForTags($proj, $projectId, $record, $tag));
+        $this->assertSame($expected, $module->CheckForTags($proj, $projectId, $record, $tag, $instrument));
     }
 }

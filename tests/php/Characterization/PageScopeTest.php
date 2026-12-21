@@ -8,28 +8,27 @@ use Tests\Support\CharacterizationTestCase;
 use Tests\Support\ExampleExpectations;
 use Tests\Support\OdmProject;
 use Tests\Support\Oracle;
-use TypeError;
 
 /**
- * C-P2b: v2.0 chooses the fields to scan from $_GET['page'], not from the hook's $instrument
- * argument (REDCapDelphi.php lines 42 and 126):
- *   - $_GET['page'] empty or missing -> every field in $Proj->metadata (all forms);
- *   - $_GET['page'] set -> that form, whatever $instrument says;
- *   - $_GET['page'] not a form -> PHP warnings, then a TypeError (no settings).
- * REDCap always sets $_GET['page'] to the current form on data entry and survey pages, so none
- * of this shows on a live page today (C-P1, C-P2).
+ * C-P2b: both hooks choose the fields to scan from their $instrument argument; the request
+ * parameter $_GET['page'] plays no part:
+ *   - $_GET['page'] empty or missing -> the $instrument form's fields only;
+ *   - $_GET['page'] set to another form -> still the $instrument form;
+ *   - $instrument not a form of the project -> scripts only: no settings, no PHP warnings, no
+ *     exception.
+ * REDCap always sets $_GET['page'] to the current form on data entry and survey pages, so live
+ * pages show the same settings as before (C-P1, C-P2). Security tests P2 and P3 check the same.
  *
- * @flip 1B 1B makes both hooks use their $instrument argument (hardening): the fallback to
- *          $Proj->metadata and the $_GET['page'] lookup go away, and an unknown instrument gives
- *          no settings and no warnings.
+ * @flip 1B old (v2.0, REDCapDelphi.php lines 42 and 126): $_GET['page'] chose the form, whatever
+ *          $instrument said; without it every field in $Proj->metadata (all forms) was scanned; a
+ *          page that is not a form gave two warnings, then a TypeError (no settings).
+ *          new: as above (hardening: the hooks use their $instrument argument).
  */
 #[Group('C-P2b')]
 #[Group('flip-1B')]
 final class PageScopeTest extends CharacterizationTestCase
 {
     use ExampleExpectations;
-
-    private const DISPLAY_FORMS = ['default_display', 'default_matrix_display', 'matrix_single_display', 'bar_matrix_display'];
 
     /**
      * @return array<string, array{0: string, 1: string, 2: string|null}>
@@ -46,29 +45,24 @@ final class PageScopeTest extends CharacterizationTestCase
     }
 
     /**
-     * Without $_GET['page'] the settings hold every form's "@DELPHI" fields in metadata order,
-     * with the values each form's data entry page shows (oracle, same record).
+     * Without $_GET['page'] the settings hold the $instrument form's "@DELPHI" fields only, in
+     * form order, with the values that form's data entry page shows (oracle, same record).
+     *
+     * @flip 1B old: testWithoutPageEveryFormsFieldsAreSent, every form's fields (21, metadata
+     *          order); new: the 6 fields of bar_matrix_display.
      */
     #[DataProvider('withoutPage')]
-    public function testWithoutPageEveryFormsFieldsAreSent(string $hook, string $record, ?string $page): void
+    public function testWithoutPageOnlyTheInstrumentFormsFieldsAreSent(string $hook, string $record, ?string $page): void
     {
         $result = $this->exampleRunner()
             ->withGet(['page' => $page])
             ->$hook('bar_matrix_display', $record, OdmProject::ROUND_2);
+        $oracle = Oracle::page('17.3.37', "data-entry-bar_matrix_display-r$record");
 
-        $expected = ['elements' => []];
-        $issues = [];
-        foreach (self::DISPLAY_FORMS as $form) {
-            $oracle = Oracle::page('17.3.37', "data-entry-$form-r$record");
-            $expected['elements'] += $oracle['settings']['elements'];
-            $issues = array_merge($issues, self::v20Issues($form));
-        }
-
-        $this->assertNoException($result);
-        $this->assertIssues($issues, $result);
-        $this->assertCount(21, $result->elementNames());
-        $this->assertSame(array_keys($expected['elements']), $result->elementNames(), 'metadata order');
-        $this->assertSame($expected, $result->settings);
+        $this->assertCompleted($result, self::v20Issues('bar_matrix_display'));
+        $this->assertCount(6, $result->elementNames());
+        $this->assertSame(array_keys($oracle['settings']['elements']), $result->elementNames(), 'form order');
+        $this->assertSame(self::withoutHtmlEscaping($oracle['settings']), $result->settings);
     }
 
     /**
@@ -79,35 +73,44 @@ final class PageScopeTest extends CharacterizationTestCase
         return ['data entry' => ['dataEntry'], 'survey' => ['survey']];
     }
 
-    /** $_GET['page'] wins over the $instrument argument. */
+    /**
+     * The $instrument argument wins over $_GET['page'].
+     *
+     * @flip 1B old: testPageWinsOverTheInstrumentArgument, the page's form (matrix_single_display:
+     *          bar_1..bar_4); new: the instrument's form (bar_matrix_display: mat_bar_01..06),
+     *          byte-identical to its oracle data entry page.
+     */
     #[DataProvider('hooks')]
-    public function testPageWinsOverTheInstrumentArgument(string $hook): void
+    public function testInstrumentArgumentWinsOverThePage(string $hook): void
     {
         $result = $this->exampleRunner()
             ->withGet(['page' => 'matrix_single_display'])
             ->$hook('bar_matrix_display', '1', OdmProject::ROUND_2);
 
-        $this->assertCompleted($result, self::v20Issues('matrix_single_display'));
-        $this->assertSame(['bar_1', 'bar_2', 'bar_3', 'bar_4'], $result->elementNames());
+        $this->assertCompleted($result, self::v20Issues('bar_matrix_display'));
+        $this->assertSame(['mat_bar_01', 'mat_bar_02', 'mat_bar_03', 'mat_bar_04', 'mat_bar_05', 'mat_bar_06'], $result->elementNames());
         $this->assertSame(
-            Oracle::page('17.3.37', 'data-entry-matrix_single_display-r1')['settingsSource'],
+            Oracle::page('17.3.37', 'data-entry-bar_matrix_display-r1')['settingsSource'],
             $result->settingsSource,
         );
     }
 
-    /** A page that is not a form: two warnings, then CheckForTags() throws; scripts only. */
+    /**
+     * An instrument that is not a form of the project (with $_GET['page'] equal to it): scripts
+     * only, no settings, no getData() call, no PHP issues.
+     *
+     * @flip 1B old: testUnknownPageThrows, two warnings ("Undefined array key", "Trying to access
+     *          array offset on null"), then a TypeError from array_keys(null) in CheckForTags();
+     *          new: no warnings, no exception.
+     */
     #[DataProvider('hooks')]
-    public function testUnknownPageThrows(string $hook): void
+    public function testUnknownInstrumentPrintsScriptsOnly(string $hook): void
     {
         $result = $this->exampleRunner()
             ->withGet(['page' => 'no_such_form'])
             ->$hook('no_such_form', '1', OdmProject::ROUND_2);
 
-        $this->assertIssues([
-            'Warning: Undefined array key "no_such_form"',
-            'Warning: Trying to access array offset on null',
-        ], $result);
-        $this->assertThrew(TypeError::class, 'array_keys(): Argument #1 ($array) must be of type array, null given', $result);
+        $this->assertCompleted($result);
         $this->assertModuleScripts($result);
         $this->assertNull($result->settingsSource);
         $this->assertSame([], $result->getDataCalls);
