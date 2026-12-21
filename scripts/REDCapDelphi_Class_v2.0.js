@@ -311,13 +311,13 @@ class REDCapDelphiClass {
     addModuleVersion() {
         let footer = $('#footer');
         if (footer.length) {
-            let moduleDir = 'REDCap_DelphiModule_v2.0';
+            let moduleDir = 'REDCap_DelphiModule_v2.1.0';
             let version = moduleDir.split('_v')[1];
             footer.append('<span> - DelphiModule v' + version + '</span>');
         } else {
             let south = $('#south');
             if (south.length) {
-                let moduleDir = 'REDCap_DelphiModule_v2.0';
+                let moduleDir = 'REDCap_DelphiModule_v2.1.0';
                 let version = moduleDir.split('_v')[1];
                 south.find('td:last').append('<span class="mx-1">-</span><span class="nowrap">DelphiModule v' + version + '</span>');
             }
