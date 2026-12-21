@@ -83,8 +83,10 @@ class REDCapDelphi
                     }
                     //-- Now process groups
                     $groups = [];
-                    $groups['prevscore'] = $lastRoundVal;
-                    $groups['current_score'] = $current_score;
+                    // Stored answers pass through escape(): the JS only compares them with radio
+                    // values, and REDCap codes ([A-Za-z0-9_.-] or numbers) are unchanged by it.
+                    $groups['prevscore'] = $this->escape($lastRoundVal);
+                    $groups['current_score'] = $this->escape($current_score);
                     $groups['highlight_only'] = $onlyHighlight;
                     foreach( $params['groups'] as $grp) {
                         $groups['group'][] = ['name' => $grp['name'], "score" => $grp['score'], "colour" => $grp['colour']];

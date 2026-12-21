@@ -56,15 +56,20 @@ final class EscapingTest extends CharacterizationTestCase
     }
 
     /**
-     * Every string in the settings arrives raw, whichever part of the annotation or data it comes
-     * from, and the JSON text holds no raw < > & ' and no \" escape.
+     * Every string from the annotation arrives raw; the two stored answers (prevscore,
+     * current_score) pass through escape() (see Security/ScoreEscapingTest, P8). The JSON text
+     * holds no raw < > & ' and no \" escape.
      *
      * @flip 1B old: testEveryStringIsHtmlEscaped, every decoded string HTML-escaped (e.g. type
      *          "bar &lt;x&gt;", prevscore "&lt;3 &amp; &quot;4&quot;&gt;", current_score
      *          "&#039;5&#039;", name "Patient &amp;amp; Carers"); new: the original strings.
+     * @flip 2.3 old: testEveryStringIsSentRawWithJsonHexEscapes, prevscore '<3 & "4">' and
+     *          current_score "'5'" raw; new: both HTML-escaped by escape(), so the module
+     *          security scan sees no unescaped project data (no-op for real radio codes).
      */
     #[Group('flip-1B')]
-    public function testEveryStringIsSentRawWithJsonHexEscapes(): void
+    #[Group('flip-2.3')]
+    public function testAnnotationStringsAreRawAndStoredAnswersEscaped(): void
     {
         $result = $this->runTiny(
             ['q' => TinyProject::delphi([
@@ -85,8 +90,8 @@ final class EscapingTest extends CharacterizationTestCase
         $this->assertSame([
             'type' => 'bar <x>',
             'groups' => [
-                'prevscore' => '<3 & "4">',
-                'current_score' => "'5'",
+                'prevscore' => '&lt;3 &amp; &quot;4&quot;&gt;',
+                'current_score' => '&#039;5&#039;',
                 'highlight_only' => false,
                 'group' => [
                     ['name' => 'Tom & "Jerry" \'s <b>group</b>', 'score' => '1 < 2', 'colour' => '#fff" x=\'y\''],
@@ -97,7 +102,7 @@ final class EscapingTest extends CharacterizationTestCase
         $this->assertDoesNotMatchRegularExpression('/[<>&\']/', $result->settingsSource);
         $this->assertStringNotContainsString('\\"', $result->settingsSource);
         $this->assertStringContainsString(
-            '"type":"bar \u003Cx\u003E","groups":{"prevscore":"\u003C3 \u0026 \u00224\u0022\u003E","current_score":"\u00275\u0027"',
+            '"type":"bar \u003Cx\u003E","groups":{"prevscore":"\u0026lt;3 \u0026amp; \u0026quot;4\u0026quot;\u0026gt;","current_score":"\u0026#039;5\u0026#039;"',
             $result->settingsSource,
         );
         $this->assertStringContainsString('"name":"Patient \u0026amp; Carers"', $result->settingsSource);
