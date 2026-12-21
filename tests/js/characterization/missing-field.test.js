@@ -78,7 +78,7 @@ describe('C-J11 configured field missing from the page', () => {
             assert.equal(sig(env, 'after_single').table.length, 5, 'single after it: drawn');
             assert.deepStrictEqual(sig(env, 'after_single').highlighted, ['2'], 'single after it: highlighted');
             assert.equal(sig(env, 'after_bar').charts.length, 1, 'bar after it: drawn');
-            assert.match(env.document.getElementById('south').textContent, /DelphiModule v2\.0$/, 'the footer version was added first');
+            assert.match(env.document.getElementById('south').textContent, /DelphiModule v2\.1\.0$/, 'the footer version was added first');
         });
     }
 
@@ -107,6 +107,6 @@ describe('C-J11 configured field missing from the page', () => {
         assert.equal(f.matrix_single_05.present, false);
         assert.equal(f.matrix_single_01.groupRows.length, 4, 'drawn, as in v2.0');
         assert.equal(f.matrix_single_02.groupRows.length, 4, 'drawn, as in v2.0');
-        assert.equal(delphiFooterPart(out.footerText), '- DelphiModule v2.0');
+        assert.equal(delphiFooterPart(out.footerText), '- DelphiModule v2.1.0'); // [@flip 3.0]
     });
 });

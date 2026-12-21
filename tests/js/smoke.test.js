@@ -38,7 +38,7 @@ test('module loads with settings { elements: {} } and runs its start-up without 
     assert.deepEqual(env.errors, []);
     assert.deepEqual(env.console.warn, []);
     // The ready handler ran: addModuleVersion() appended the module version to the footer.
-    assert.equal(env.$('#footer').text(), 'REDCap - DelphiModule v2.0');
+    assert.equal(env.$('#footer').text(), 'REDCap - DelphiModule v2.1.0'); // [@flip 3.0] v2.0 -> v2.1.0
 });
 
 test('without settings the start-up script warns and does not throw', async (t) => {

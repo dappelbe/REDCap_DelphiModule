@@ -44,13 +44,13 @@ describe('C-J8 start-up without usable settings', () => {
         const { env } = await start(t, { settings: { elements: null } });
         assert.deepStrictEqual(env.console.warn, []);
         assert.deepStrictEqual(env.errors, []);
-        assert.match(env.document.getElementById('south').textContent, /DelphiModule v2\.0$/);
+        assert.match(env.document.getElementById('south').textContent, /DelphiModule v2\.1\.0$/);
         assert.equal(env.document.querySelectorAll('table.nogreen').length, 0);
     });
 
     it('elements: {} gives no warning and only the footer version', async (t) => {
         const { env } = await start(t, { settings: { elements: {} } });
         assert.deepStrictEqual(env.console.warn, []);
-        assert.match(env.document.getElementById('south').textContent, /DelphiModule v2\.0$/);
+        assert.match(env.document.getElementById('south').textContent, /DelphiModule v2\.1\.0$/);
     });
 });
