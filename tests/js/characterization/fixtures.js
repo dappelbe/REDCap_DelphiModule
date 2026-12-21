@@ -67,15 +67,35 @@ function resetAndMdLabel(field) {
 }
 
 /**
+ * The onclick REDCap prints on every radio of FIELD (DataEntry.php, 17.3.37 lines
+ * 8013-8038): it copies the clicked value into the hidden <input name="FIELD"
+ * class="hiddenradio">, which is what REDCap saves, then runs calculate() and
+ * doBranching() when the field feeds a calculation or branching logic.
+ */
+function redcapRadioOnclick(field, { calc = false, branching = false } = {}) {
+    const set = `document.forms['form'].${field}.value=this.value;`;
+    if (!calc && !branching) {
+        return set;
+    }
+    return `${set}${calc ? `window.calculate('${field}');` : ''}doBranching('${field}');`;
+}
+
+/** ` onclick="..."` for a radio, or nothing (REDCap always prints one; old fixtures leave it out). */
+function onclickAttr(onclick) {
+    return onclick === null ? '' : ` onclick="${esc(onclick)}"`;
+}
+
+/**
  * A left-aligned horizontal radio field (single and bar types use these).
  *   codes     choice codes, in order
  *   labels    choice label HTML per code (defaults to the code, as in the example project)
  *   label     field label HTML
  *   checked   code checked by the server (saved value), or null
  *   rowId     false to omit the `<field>-tr` id
+ *   onclick   each radio's onclick (redcapRadioOnclick()), or null for none
  */
-function radioField(field, { codes = CODES_1_TO_5, labels = codes, label = `Label ${field}`, checked = null, rowId = true, hidden = false } = {}) {
-    const choices = codes.map((code, i) => `<span class="choicehoriz"><input type="radio" id="opt-${field}_${code}" tabindex="0" name="${field}___radio" value="${esc(code)}"${code === checked ? ' checked=""' : ''}> `
+function radioField(field, { codes = CODES_1_TO_5, labels = codes, label = `Label ${field}`, checked = null, rowId = true, hidden = false, onclick = null } = {}) {
+    const choices = codes.map((code, i) => `<span class="choicehoriz"><input type="radio" id="opt-${field}_${code}" tabindex="0" name="${field}___radio"${onclickAttr(onclick)} value="${esc(code)}"${code === checked ? ' checked=""' : ''}> `
         + `<label data-mlm-field="${field}" data-mlm-type="enum" data-mlm-value="${esc(code)}" id="label-${field}-${code}" for="opt-${field}_${code}" class="mc">${labels[i]}</label></span>`).join('');
     const rowAttrs = `${rowId ? ` id="${field}-tr"` : ''}${hidden ? ' class="hide row-field-embedded"' : ''} sq_id="${field}" fieldtype="radio"`;
     return `<tr${rowAttrs}><td class="labelrc col-12" colspan="2">${fieldLabel(field, label)}<div class="space"></div>`
@@ -94,8 +114,8 @@ function matrixHeader(group, codes = CODES_1_TO_9_0, { firstField = '' } = {}) {
  * One matrix field row (single-matrix and matrix-bar types use these).
  *   labelCellStyle  style attribute of the outer td.labelmatrix (REDCap prints none)
  */
-function matrixField(field, group, { codes = CODES_1_TO_9_0, label = `Label ${field}`, checked = null, rowId = true, hidden = false, labelCellStyle = null } = {}) {
-    const radios = codes.map((code) => `<td class="data choicematrix" style="width:6.6%;"><input type="radio" id="mtxopt-${field}_${code}" tabindex="0" name="${field}___radio" value="${esc(code)}" label="${esc(code)}"${code === checked ? ' checked=""' : ''}></td>`).join('');
+function matrixField(field, group, { codes = CODES_1_TO_9_0, label = `Label ${field}`, checked = null, rowId = true, hidden = false, labelCellStyle = null, onclick = null } = {}) {
+    const radios = codes.map((code) => `<td class="data choicematrix" style="width:6.6%;"><input type="radio" id="mtxopt-${field}_${code}" tabindex="0" name="${field}___radio"${onclickAttr(onclick)} value="${esc(code)}" label="${esc(code)}"${code === checked ? ' checked=""' : ''}></td>`).join('');
     const rowAttrs = `mtxgrp="${group}" class="${hidden ? 'hide row-field-embedded ' : ''}mtxfld"${rowId ? ` id="${field}-tr"` : ''} sq_id="${field}" fieldtype="radio"`;
     return `<tr ${rowAttrs}><td class="labelmatrix col-12" colspan="2"${labelCellStyle === null ? '' : ` style="${esc(labelCellStyle)}"`}>`
         + `<span data-kind="field-value"><input name="${field}" value="${checked === null ? '' : esc(checked)}" tabindex="-1" class="hiddenradio"></span>`
@@ -218,6 +238,7 @@ module.exports = {
     CLASS_METHODS,
     moduleScripts,
     classScript,
+    redcapRadioOnclick,
     radioField,
     matrixHeader,
     matrixField,

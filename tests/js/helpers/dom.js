@@ -9,7 +9,8 @@
  *   // env = { window, document, $, dom, clock, errors, echarts, console, ... }
  *
  * What it does, in order:
- *   1. Builds `new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true })`.
+ *   1. Builds `new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true })`
+ *      (runScripts: 'dangerously' on request, for REDCap's inline onclick handlers).
  *   2. Installs a deterministic fake clock on the window (setTimeout, clearTimeout,
  *      setInterval, clearInterval, requestAnimationFrame, cancelAnimationFrame)
  *      BEFORE anything else runs, so jQuery and the module only ever see fake timers.
@@ -427,6 +428,10 @@ function describe(err) {
  * @param {Array<string|{filename: string, code: string}>} [options.scripts] module
  *        scripts to load instead of the default v2.0 Class + start-up scripts
  * @param {boolean} [options.forwardConsole=false] also print page console output
+ * @param {'outside-only'|'dangerously'} [options.runScripts='outside-only'] jsdom's
+ *        runScripts. 'dangerously' also compiles inline event-handler attributes such
+ *        as REDCap's radio onclick="document.forms['form'].FIELD.value=this.value;"
+ *        (the page markup the tests use has no <script> elements).
  */
 function createEnv(html = DEFAULT_HTML, options = {}) {
     const {
@@ -435,6 +440,7 @@ function createEnv(html = DEFAULT_HTML, options = {}) {
         withModule = true,
         scripts,
         forwardConsole = false,
+        runScripts = 'outside-only',
     } = options;
 
     const errors = [];
@@ -471,7 +477,7 @@ function createEnv(html = DEFAULT_HTML, options = {}) {
 
     const dom = new JSDOM(html, {
         url,
-        runScripts: 'outside-only',
+        runScripts,
         pretendToBeVisual: true,
         virtualConsole,
     });
@@ -568,8 +574,36 @@ function createEnv(html = DEFAULT_HTML, options = {}) {
     return env;
 }
 
+/* ------------------------------------------------------------------------ */
+/* Browser behaviour jsdom lacks                                             */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * Give each <form> on the page the named access browsers have and jsdom lacks:
+ * `document.forms['form'].FIELD` is the form control named FIELD (HTML: the form
+ * element's supported property names; with several controls of one name, a
+ * RadioNodeList). REDCap's radio onclick handlers rely on it. Each getter looks the
+ * name up when it is read, so controls moved later (field embedding) still resolve.
+ *
+ * @param {Window} window
+ */
+function enableFormNamedAccess(window) {
+    for (const form of Array.from(window.document.forms)) {
+        const names = new Set(Array.from(form.elements, (el) => el.name).filter(Boolean));
+        for (const name of names) {
+            if (!(name in form)) {
+                Object.defineProperty(form, name, {
+                    configurable: true,
+                    get: () => form.elements.namedItem(name),
+                });
+            }
+        }
+    }
+}
+
 module.exports = {
     createEnv,
+    enableFormNamedAccess,
     installFakeClock,
     createEchartsStub,
     flushMicrotasks,

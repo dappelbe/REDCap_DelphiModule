@@ -478,6 +478,9 @@ function recordConsoleCallSites(window) {
  * @param {string} [opts.encoding=SETTINGS_ENCODING] see SETTINGS_ENCODING
  * @param {boolean} [opts.embed=true] run REDCap's field embedding first
  * @param {boolean} [opts.keepEnv=false] return the live env (caller must close it)
+ * @param {'outside-only'|'dangerously'} [opts.runScripts='outside-only'] see createEnv()
+ * @param {(env: object) => void} [opts.prepare] called with the env before field
+ *        embedding and the module scripts (e.g. to stub REDCap globals)
  * @returns {Promise<{signatures, errors, consoleWarnings, footerText, diagnostics, embeddedFields, env?}>}
  *   signatures      JSON round-tripped signatureAll(window) ({fields, footerText, settingsKeys})
  *   errors          comparable errors: [{ name, message, at }] (uncaught, then module console errors)
@@ -492,6 +495,8 @@ async function replay(oracle, opts = {}) {
         encoding = SETTINGS_ENCODING,
         embed = true,
         keepEnv = false,
+        runScripts = 'outside-only',
+        prepare,
     } = opts;
     const meta = oracle.meta || {};
     const isSurveyPage = meta.context === 'survey';
@@ -501,8 +506,12 @@ async function replay(oracle, opts = {}) {
         url: meta.url || 'http://localhost/redcap/',
         settings: source === null ? undefined : source,
         withModule: false,
+        runScripts,
     });
     try {
+        if (prepare) {
+            prepare(env);
+        }
         const calls = recordConsoleCallSites(env.window);
         const embeddedFields = embed ? applyFieldEmbedding(env.window, { isSurveyPage }) : [];
         for (const spec of scripts) {
