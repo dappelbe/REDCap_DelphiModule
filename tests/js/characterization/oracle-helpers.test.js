@@ -36,8 +36,8 @@ function walkStrings(value, fn) {
 }
 
 describe('settings encoding contract', () => {
-    it('SETTINGS_ENCODING is escaped-v2.0 until Phase 1A flips it [@flip 1A]', () => {
-        assert.equal(SETTINGS_ENCODING, 'escaped-v2.0');
+    it('SETTINGS_ENCODING is raw-v2.1 from Phase 1A on (was escaped-v2.0) [@flip 1A]', () => {
+        assert.equal(SETTINGS_ENCODING, 'raw-v2.1');
     });
 
     it('escaped-v2.0 applies htmlspecialchars(ENT_QUOTES): & < > " \' and nothing else', () => {

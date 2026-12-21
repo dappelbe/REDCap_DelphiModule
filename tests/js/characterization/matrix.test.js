@@ -159,12 +159,12 @@ describe('C-J4 delphi_display_results_matrix() (single-matrix types)', () => {
             assert.equal(spacer.getAttribute('style'), 'width: 27%; color: green;');
         });
 
-        it('REDCap prints no style on that td, so the spacer gets style="null" (getAttribute() result concatenated) [@flip 1A]', (t) => {
+        it('REDCap prints no style on that td, so the spacer gets no style attribute (v2.0: style="null", the getAttribute() result concatenated) [@flip 1A]', (t) => {
             // 1A's null guard sets the style only when the source td has one.
             const env = embedded(t);
             call(env, 'delphi_display_results_matrix', 'e1', GROUPS, false, true);
             const spacer = env.document.querySelector('input[name="e1___radio"]').closest('tr').cells[0];
-            assert.equal(spacer.getAttribute('style'), 'null');
+            assert.equal(spacer.hasAttribute('style'), false);
         });
 
         it('the field label went with REDCap\'s embedding, so the label row is empty and there is no "Your rating"', (t) => {

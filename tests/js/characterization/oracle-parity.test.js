@@ -17,7 +17,10 @@
 //     REDCap's own text and another external module's text.
 //
 // The two survey-default_matrix_display pages record finding F1 (a TypeError that
-// stops rendering): Phase 1A changes them, so they are tagged [@flip 1A].
+// stops rendering), tagged [@flip 1A]: old (v2.0) the replay threw it exactly like
+// live REDCap; new (Phase 1A null guard) that page error and jQuery's
+// "jQuery.Deferred exception" warning about it are gone. Signatures, footer and every
+// other error or warning must still equal the live capture.
 
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
@@ -33,6 +36,14 @@ const { moduleScripts } = require('./fixtures');
 
 const FILES = listOracleFiles();
 const F1_PAGES = new Set(['survey-default_matrix_display-r1', 'survey-default_matrix_display-r3']);
+const F1_AT = 'REDCapDelphi_Class_v2.0.js:135:17';
+
+/** [@flip 1A] The live entries without F1: exactly one (the F1 one) must be dropped. */
+function withoutF1(entries, what) {
+    const kept = entries.filter((e) => e.at !== F1_AT);
+    assert.equal(entries.length - kept.length, 1, `live v2.0 recorded exactly one F1 ${what} at ${F1_AT}`);
+    return kept;
+}
 
 describe('C-J1 oracle parity: jsdom replay equals live REDCap', () => {
     it('finds all 28 captured pages (17.3.37: 23, 17.0.8: 5)', () => {
@@ -43,7 +54,8 @@ describe('C-J1 oracle parity: jsdom replay equals live REDCap', () => {
     });
 
     for (const { version, file } of FILES) {
-        const tag = F1_PAGES.has(file) ? ' [@flip 1A]' : '';
+        const isF1 = F1_PAGES.has(file);
+        const tag = isF1 ? ': as live, without the F1 page error and its jQuery.Deferred warning (v2.0: both, as captured) [@flip 1A]' : '';
         it(`${version} ${file}${tag}`, async () => {
             const oracle = loadOracle(version, file);
 
@@ -61,8 +73,10 @@ describe('C-J1 oracle parity: jsdom replay equals live REDCap', () => {
             for (const field of live.settingsKeys) {
                 assert.deepStrictEqual(out.signatures.fields[field], live.fields[field], `signature of ${field}`);
             }
-            assert.deepStrictEqual(out.errors, comparableLiveErrors(oracle.errors), 'page errors');
-            assert.deepStrictEqual(out.consoleWarnings, comparableLiveWarnings(oracle.consoleWarnings), 'module console warnings');
+            const liveErrors = comparableLiveErrors(oracle.errors);
+            const liveWarnings = comparableLiveWarnings(oracle.consoleWarnings);
+            assert.deepStrictEqual(out.errors, isF1 ? withoutF1(liveErrors, 'page error') : liveErrors, 'page errors');
+            assert.deepStrictEqual(out.consoleWarnings, isF1 ? withoutF1(liveWarnings, 'warning') : liveWarnings, 'module console warnings');
             assert.equal(delphiFooterPart(out.footerText), delphiFooterPart(live.footerText), 'module part of the footer');
             assert.deepStrictEqual(out.diagnostics, [], 'jsdom reported nothing it could not do');
         });

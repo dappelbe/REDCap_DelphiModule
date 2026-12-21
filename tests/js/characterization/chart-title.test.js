@@ -5,8 +5,8 @@
 // the name, so `Patient & Carers` is drawn as "Patient &amp; Carers" (finding F5).
 // Tables decode entities (they are built from HTML strings), so they show "&".
 // The example project has no "&" in a chart title, so this is unit-only.
-// Phase 1A flips SETTINGS_ENCODING to 'raw-v2.1'; the [@flip 1A] tests then expect
-// "Patient & Carers".
+// Phase 1A flipped SETTINGS_ENCODING to 'raw-v2.1': the [@flip 1A] tests now expect
+// "Patient & Carers" (v2.0: "Patient &amp; Carers").
 
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
@@ -46,9 +46,9 @@ describe('C-J12 chart titles show the settings string verbatim', () => {
             assert.ok(bold.every((text) => text === 'Your rating'), `no <b> made from the name (found ${JSON.stringify(bold)})`);
         });
 
-        it(`${label}: "Patient & Carers" is drawn as "Patient &amp; Carers" with v2.0 settings [@flip 1A]`, (t) => {
+        it(`${label}: "Patient & Carers" is drawn as "Patient & Carers" with 2.1 raw settings (v2.0: "Patient &amp; Carers") [@flip 1A]`, (t) => {
             const env = render(t, method, rows());
-            assert.deepStrictEqual(sig(env, 'f').charts.map((c) => c.title), ['Patient &amp; Carers']);
+            assert.deepStrictEqual(sig(env, 'f').charts.map((c) => c.title), ['Patient & Carers']);
         });
     }
 

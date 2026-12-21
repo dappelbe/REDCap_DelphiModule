@@ -23,15 +23,19 @@ class REDCapDelphiClass {
         if (!elmt) {
             return;
         }
+        const $radios = $('input[name="' + elmt + '___radio"]');
+        const radioWithValue = function (v) {
+            return $radios.filter(function () { return this.value === String(v); });
+        };
 
         if (current_score !== null && current_score != null && current_score !== '') {
-            $('input[name="' + elmt + '___radio"][value="' + current_score + '"]').prop("checked", true);
+            radioWithValue(current_score).prop('checked', true);
         } else if (previous_score !== null && previous_score != null && previous_score !== '' && highlight_only === false) {
-            $('input[name="' + elmt + '___radio"][value="' + previous_score + '"]').prop("checked", true);
+            radioWithValue(previous_score).prop('checked', true);
         }
 
         if (previous_score !== null && previous_score != null && previous_score !== '') {
-            $('input[name="' + elmt + '___radio"][value="' + previous_score + '"]').parent().css('background-color', '#FFC20A');
+            radioWithValue(previous_score).parent().css('background-color', '#FFC20A');
         }
     }
 
@@ -60,25 +64,22 @@ class REDCapDelphiClass {
          $(rowText).insertBefore($('[name=' + elmt + ']').next('tr'));
 
         $.each(groups, function(key, value){
-            rowText = '<tr><td>' + value.name + '<br/><br/></td>';
+            const $row = $('<tr></tr>').append($('<td></td>').text(value.name).append('<br/><br/>'));
             for (let i = 0; i < tdCtr; i++ ) {
+                const $cell = $('<td style="border: 1px dotted #999;"></td>');
                 if ( values[i] == value.score ) {
-                    rowText += '<td style="border: 1px dotted #999; background-color: ' + value.colour + '"></td>';
-                } else {
-                    rowText += '<td style="border: 1px dotted #999;"></td>';
+                    $cell.css('background-color', value.colour);
                 }
+                $row.append($cell);
             }
-            rowText += '</tr>';
-            $(rowText).insertBefore($('[name='+elmt+']').next('tr'));
+            $row.insertBefore($('[name='+elmt+']').next('tr'));
         });
 
-        let rowText2 = '<tr><td></td>';
+        const $labelRow = $('<tr><td></td></tr>');
         for (let i = 0; i < tdCtr; i++ ) {
-            rowText2 += '<td style="font-weight:normal; text-align: center;">' + values[i] + '</td>';
+            $labelRow.append($('<td style="font-weight:normal; text-align: center;"></td>').text(values[i]));
         }
-        rowText2 += '</tr>';
-
-        $(rowText2).insertBefore($('[name='+elmt+']').next('tr'));
+        $labelRow.insertBefore($('[name='+elmt+']').next('tr'));
         //-- Now wrap in a table
         $('[name='+elmt+']').nextAll('tr').wrapAll('<table class="nogreen"></table>');
 
@@ -102,11 +103,11 @@ class REDCapDelphiClass {
         if (locRow.length === 0) {
             locRow = $('[name="' + elmt + '"]').closest('tr');
         }
-        let labelHtml = $('[data-mlm-field="' + elmt + '"][data-mlm-type="label"]').html();
-        if (typeof labelHtml === 'undefined') {
-            labelHtml = '';
-        }
-        $('<tr class="labelmatrix col-12" style="display: table-row; border-bottom: none;"><td colspan="2">' + labelHtml + '</td></tr>').insertBefore(locRow);
+        const $labelCell = $('<td colspan="2"></td>')
+            .append($('[data-mlm-field="' + elmt + '"][data-mlm-type="label"]').first().contents().clone());
+        $('<tr class="labelmatrix col-12" style="display: table-row; border-bottom: none;"></tr>')
+            .append($labelCell)
+            .insertBefore(locRow);
 
         let tdCtr = $('[name='+elmt+'___radio]').length;
         let values = [];
@@ -115,27 +116,25 @@ class REDCapDelphiClass {
 
         let rowText = '';
         $.each(groups, function(key, value){
-            rowText = '<tr><td style="padding:2px 0;">'
-                + value.name
-                + '</td>';
+            const $row = $('<tr></tr>').append($('<td style="padding:2px 0;"></td>').text(value.name));
             for (let i = 0; i < tdCtr; i++ ) {
                 if ( values[i] == value.score ) {
-                    rowText += '<td  class="" style="border: 1px solid black; background-color: ' + value.colour + '">&#160;</td>';
+                    $row.append($('<td style="border: 1px solid black;">&#160;</td>').css('background-color', value.colour));
                 } else {
-                    rowText += '<td  class="" style="border: 1px dotted black;">&#160;</td>';
+                    $row.append('<td style="border: 1px dotted black;">&#160;</td>');
                 }
             }
-            rowText += '</tr>';
-            $(rowText).insertBefore($('[name="' + elmt + '___radio"]').first().parent().parent());
+            $row.insertBefore($('[name="' + elmt + '___radio"]').first().parent().parent());
         });
 
         if (embedded) {
-            const style = document
-                .querySelector('input[name="' + elmt + '"]')
-                .closest('td')
-                .getAttribute('style');
-
-            $('<td class="data choicematrix" style="' + style + '">&#160;</td>').insertBefore($('[name="' + elmt + '___radio"]').first().parent());
+            const fieldInput = document.querySelector('input[name="' + elmt + '"]');
+            const sourceTd = fieldInput ? fieldInput.closest('td') : null;
+            const $spacer = $('<td class="data choicematrix">&#160;</td>');
+            if (sourceTd && sourceTd.getAttribute('style')) {
+                $spacer.attr('style', sourceTd.getAttribute('style'));
+            }
+            $spacer.insertBefore($('[name="' + elmt + '___radio"]').first().parent());
         }
 
         $('[data-mlm-field="' + elmt + '"][data-mlm-type="label"]').html('Your rating')
@@ -151,7 +150,6 @@ class REDCapDelphiClass {
     }
 
      delphi_display_results_bar(elmt,groups, showPrev = true) {
-        let tdCtr = $('[name='+elmt+'___radio]').length;
         let values = [];
 
         $('[name='+elmt+'___radio]').each( function() { values.push($(this).prop('value'))});
@@ -218,7 +216,6 @@ class REDCapDelphiClass {
     }
 
      delphi_display_results_matrix_bar(elmt,groups, show_prev = true, embed = false) {
-        let tdCtr = $('[name='+elmt+'___radio]').length;
         let values = [];
 
         $('[name='+elmt+'___radio]').each( function() { values.push($(this).prop('value'))});

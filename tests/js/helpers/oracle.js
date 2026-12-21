@@ -66,9 +66,9 @@ const LIVE_SETTLE_MS = 1200;
  *                   `Patient &amp; Carers`. This is what the oracle captured.
  *   'raw-v2.1'      2.1.0 sends raw strings as script-safe JSON
  *                   (JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).
- * Phase 1A flips this constant in its fix commit (@flip 1A).
+ * Phase 1A flipped this constant from 'escaped-v2.0' to 'raw-v2.1' in its fix commit (@flip 1A).
  */
-const SETTINGS_ENCODING = 'escaped-v2.0';
+const SETTINGS_ENCODING = 'raw-v2.1';
 const SETTINGS_ENCODINGS = Object.freeze(['escaped-v2.0', 'raw-v2.1']);
 
 function checkEncoding(encoding) {
