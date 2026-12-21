@@ -1,0 +1,49 @@
+{
+    "$comment": [
+        "Allow-list for tests/capture/compare.mjs v2.0 v2.1.0 (dev-only; see tests/oracle/README.md).",
+        "Each entry names the pages and the aspect it applies to and the expected old -> new transform.",
+        "On a matching page the new capture must equal the transform of the old one: a difference the",
+        "transform does not explain, and a transform that should change something but did not, are both",
+        "UNEXPECTED. requiredOn lists the REDCap versions on which the entry must match at least one page.",
+        "There is deliberately no entry for the survey settings scope: on these REDCap versions v2.0",
+        "already limited survey settings to the survey's own form, so any scope change is a regression."
+    ],
+    "entries": [
+        {
+            "id": "settings-raw-hex-json",
+            "description": "The hook no longer HTML-escapes settings strings. v2.0 sent htmlspecialchars(ENT_QUOTES) strings; 2.1.0 sends the raw strings as json_encode(JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT). The entity-decoded v2.0 values must deep-equal the 2.1.0 values (same keys, order and scope), and the 2.1.0 text must be exactly that encoding of them.",
+            "requiredOn": ["17.3.37", "17.0.8"],
+            "match": { "aspect": "settings" },
+            "transform": { "kind": "settings-raw-v2.1" }
+        },
+        {
+            "id": "chart-title-decoded",
+            "description": "Chart titles show the group name as text: `Patient &amp; Carers` becomes `Patient & Carers`. v2.0 drew the HTML-escaped settings string on the chart canvas, which never decodes entities. Optional: the example project has no chart title containing a character that escaping changes (its `Patient & Carers` groups draw tables), so this entry matches nothing there; the chart-title tests cover it.",
+            "match": { "aspect": "signatures", "path": "fields.*.charts.*.title" },
+            "transform": { "kind": "html-decode" }
+        },
+        {
+            "id": "f1-missing-embed-error-gone",
+            "description": "On the default_matrix_display survey, page 1 does not hold matrix_single_05 (an embedded field that is in the settings). v2.0 threw a TypeError at REDCapDelphi_Class_v2.0.js:135 there, which jQuery also logged as a jQuery.Deferred exception warning; 2.1.0 skips the missing field. Both messages disappear; the signatures stay as captured.",
+            "requiredOn": ["17.3.37"],
+            "match": {
+                "redcapVersions": ["17.3.37"],
+                "pages": ["survey-default_matrix_display-r1", "survey-default_matrix_display-r3"],
+                "aspect": ["errors", "consoleWarnings"]
+            },
+            "transform": {
+                "kind": "remove",
+                "at": "REDCapDelphi_Class_v2.0.js:135:17",
+                "pattern": "Cannot read properties of null \\(reading 'closest'\\)",
+                "count": 1
+            }
+        },
+        {
+            "id": "echarts-6.1.0-script",
+            "description": "The module loads the bundled ECharts 6.1.0 instead of the file named echarts-5.5.6.min.js.",
+            "requiredOn": ["17.3.37", "17.0.8"],
+            "match": { "aspect": "moduleScripts" },
+            "transform": { "kind": "replace", "from": "/scripts/echarts-5.5.6.min.js", "to": "/scripts/echarts-6.1.0.min.js" }
+        }
+    ]
+}

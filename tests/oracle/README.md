@@ -7,6 +7,10 @@ running the unmodified module v2.0 (commit `8142eef`)** with the example project
 
 Dev-only: `tests/` is excluded from release archives.
 
+`v2.1.0/` folders hold the same pages captured with the 2.1.0 code (commit `da6ee78`). They
+are not read by the characterization tests (those read `v2.0/` only); `tests/capture/compare.mjs`
+compares them with `v2.0/` (see [Comparing two versions](#comparing-two-versions-comparemjs)).
+
 ## Layout
 
 ```
@@ -95,6 +99,11 @@ and notes per page) and exits 1 if any page could not be captured. `--forms a,b`
 only some forms; `--headed` shows the browser; `node tests/capture/capture-oracle.mjs --help`
 lists every option.
 
+`--screenshot-dir <dir>` also saves one full-page PNG per captured page in `<dir>`, named like
+its JSON file (`<dir>/survey-default_display-r1.png`), taken after the page was read. The
+screenshots show record data: keep `<dir>` outside the repository. Without the option nothing
+changes.
+
 How it finds the pages: data entry pages come from the links on each record's home page
 (`DataEntry/record_home.php`, `#event_grid_table`); survey forms from the project XML
 (API, metadata only); event ids map to unique event names through the API event export;
@@ -156,12 +165,59 @@ corrects them; write what you see in **Observations**.
   reproduce embedding or narrow those comparisons (0D.4).
 - **`footerText`** contains the REDCap version and the copyright year.
 
+## Comparing two versions: compare.mjs
+
+```bash
+node tests/capture/compare.mjs v2.0 v2.1.0 [--oracle tests/oracle] [--allow tests/capture/intended-changes.json]
+```
+
+For every REDCap version folder that holds both labels, the captures are paired by file name
+and compared on what carries module behaviour:
+
+| Aspect | Compared value |
+|---|---|
+| `identity` | `meta.context`, `form`, `record`, `eventId`, `uniqueEventName` (pairing check) |
+| `moduleFolder` | `meta.moduleFolder` |
+| `moduleScripts` | the module script list |
+| `settings` | `settingsSource` (text) and `settings` (value) |
+| `signatures` | `settingsKeys` and every field signature, leaf by leaf (`fields.single.checked`) |
+| `footer` | `delphiFooterPart(signatures.footerText)` |
+| `errors`, `consoleWarnings` | `comparableLiveErrors()`, `comparableLiveWarnings()` |
+
+The footer, error and warning reductions are the oracle parity test's own (imported from
+`tests/js/helpers/oracle.js`); nothing else is normalised. `formHtml` is REDCap's markup and is
+not compared.
+
+`tests/capture/intended-changes.json` is the allow-list. Each entry has an `id`, a
+`description`, a `match` (`aspect`, optional `path`, `pages`, `redcapVersions`), a `transform`
+(the expected old → new change) and `requiredOn` (REDCap versions where it must match at least
+one page; absent or empty means optional). On a page an entry matches, the new value must equal the transform of the old one.
+A page is **identical**, **allowed** (with the entry ids), or **UNEXPECTED**: any other
+difference, or an intended change that did not happen. The output also lists entries that
+matched nothing. Exit code 0 only when nothing is UNEXPECTED and every required entry matched
+(1 otherwise, 2 for a usage error).
+
+The v2.0 → v2.1.0 entries:
+
+| Entry | Change | Required on |
+|---|---|---|
+| `settings-raw-hex-json` | settings strings: HTML-escaped (v2.0) → raw, sent with `JSON_HEX_TAG\|AMP\|APOS\|QUOT`. Compared by decoding: the decoded v2.0 values must deep-equal the new values, and the new text must be exactly that encoding | 17.3.37, 17.0.8 |
+| `chart-title-decoded` | chart titles `Patient &amp; Carers` → `Patient & Carers` | optional (no chart title in the example project contains `&`; the chart-title tests cover it) |
+| `f1-missing-embed-error-gone` | `survey-default_matrix_display` r1/r3: the F1 `TypeError` (`REDCapDelphi_Class_v2.0.js:135:17`) and its `jQuery.Deferred` warning disappear; signatures unchanged | 17.3.37 |
+| `echarts-6.1.0-script` | script list: `echarts-5.5.6.min.js` → `echarts-6.1.0.min.js` | 17.3.37, 17.0.8 |
+
+There is deliberately no entry for the survey settings scope: v2.0 already limited survey
+settings to the survey's own form on these REDCap versions, so any scope change is a
+regression. Unit tests: `tests/js/capture/compare.test.js` (synthetic captures).
+
 ## Capture log
 
 | Date | REDCap | Module commit | Pages | Tool / browser | By |
 |---|---|---|---|---|---|
 | 2026-12-21 | 17.3.37 | 8142eef | 23 of 23 (15 data entry, 8 survey) | capture-oracle.mjs / chrome 159.0.8154.110 | Claude, run for the maintainer |
 | 2026-12-21 | 17.0.8 | 8142eef | 5 of 5 (data entry, record 1) | capture-oracle.mjs / chrome 159.0.8154.110 | Claude, run for the maintainer |
+| 2026-12-21 | 17.3.37 | da6ee78 (`v2.1.0/`) | 23 of 23 (15 data entry, 8 survey) | capture-oracle.mjs `--module-version 2.1.0` / chrome 159.0.8154.110 | Claude, run for the maintainer |
+| 2026-12-21 | 17.0.8 | da6ee78 (`v2.1.0/`) | 5 of 5 (data entry, record 1) | capture-oracle.mjs `--module-version 2.1.0` / chrome 159.0.8154.110 | Claude, run for the maintainer |
 
 ## Observations
 
@@ -184,4 +240,6 @@ the capture shows it was wrong.
 | jsdom replay: errors and warnings | Compared as name + message (warnings: first line) + first module stack frame `file:line:column`; F1 matches live to the column (`REDCapDelphi_Class_v2.0.js:135:17`), the round_1 warning too (`REDCapDelphi_jQuery_v2.0.js:15:17`) | | **Narrowed**: full stacks differ in URLs and in REDCap's bundled jQuery frames. Playwright console locations are 0-based, so the comparison adds 1. Live console errors from other resources (e.g. a 404) would be dropped; there were none |
 | `default_display` (C-J3) | `single` group rows are drawn in **reverse** settings order (each row is inserted at the top of the table) | Settings order (assumed before the capture) | Module behaviour (`@quirk`), confirmed by every `single` signature in the oracle |
 | `bar_matrix_display` (C-J6) | `matrix-bar*` never shows "Your rating" (it targets the td after the value input, and REDCap's matrix markup has none); non-embedded charts are in reverse order, embedded ones in settings order | A "Your rating" cell (assumed before the capture) | Module behaviour (`@quirk`), matches `yourRating: false` and the chart order in the oracle |
+| `v2.1.0/`, all 28 pages | `meta.moduleFolder` is `REDCap_DelphiModule_v2.0` and `captureNotes` says it does not match `--module-version 2.1.0` | | Expected: the enabled `v2.0` folder is this repository, which served the 2.1.0 code (`da6ee78`); no version switch in REDCap |
+| `v2.1.0/` vs `v2.0/` (compare.mjs) | 0 UNEXPECTED on both versions; every page `allowed`: `echarts-6.1.0-script` on all 28, `settings-raw-hex-json` on the 12 pages whose settings hold `Patient &amp; Carers`, `f1-missing-embed-error-gone` on `survey-default_matrix_display` r1/r3 (no page errors or Delphi warnings left there). Signatures, settings keys, footer part and module folder unchanged everywhere | | `chart-title-decoded` matched nothing: the example project's chart titles are only `Blah` and `Oops`; `Patient & Carers` is a `single`/`single-matrix` group name, drawn in tables, which show `&` in both versions. Chart titles with `&` are covered by C-J12 only |
 | `default_matrix_display` data entry, embedded `matrix_single_05/06` (C-J4) | The embed spacer td gets `style="null"`: REDCap prints no `style` on the td holding the value input, and v2.0 concatenates `getAttribute('style')` | | Module behaviour, not visible in `signature()`. Phase 1A's null guard drops the attribute, so the C-J4 test is tagged `@flip 1A` (add it to 1A's flip list) |

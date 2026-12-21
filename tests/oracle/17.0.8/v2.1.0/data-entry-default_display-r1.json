@@ -1,0 +1,1106 @@
+{
+  "meta": {
+    "redcapVersion": "17.0.8",
+    "moduleVersion": "2.1.0",
+    "moduleFolder": "REDCap_DelphiModule_v2.0",
+    "context": "data-entry",
+    "form": "default_display",
+    "record": "1",
+    "eventId": 523,
+    "uniqueEventName": "round_2__with_grap_arm_1",
+    "url": "http://localhost/redcap_v17.0.8/DataEntry/index.php?pid=37&id=1&event_id=523&page=default_display",
+    "capturedAt": "2026-12-21T15:42:44.645Z",
+    "browser": "chrome 159.0.8154.110",
+    "captureTool": "tests/capture/capture-oracle.mjs",
+    "captureNotes": [
+      "module folder REDCap_DelphiModule_v2.0 does not match --module-version 2.1.0"
+    ]
+  },
+  "settings": {
+    "elements": {
+      "single": {
+        "type": "single",
+        "groups": {
+          "prevscore": "3",
+          "current_score": "5",
+          "highlight_only": false,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "5",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Patient & Carers",
+              "score": "3",
+              "colour": "#00FF00"
+            },
+            {
+              "name": "Consultants",
+              "score": "1",
+              "colour": "#FF0000"
+            },
+            {
+              "name": "Allied Health Professionals and Cancer specialist nurses",
+              "score": "4",
+              "colour": "#F0FFF0"
+            }
+          ]
+        }
+      },
+      "single_3": {
+        "type": "single",
+        "groups": {
+          "prevscore": "3",
+          "current_score": "",
+          "highlight_only": true,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "5",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Patient & Carers",
+              "score": "3",
+              "colour": "#00FF00"
+            },
+            {
+              "name": "Consultants",
+              "score": "1",
+              "colour": "#FF0000"
+            },
+            {
+              "name": "Allied Health Professionals and Cancer specialist nurses",
+              "score": "4",
+              "colour": "#F0FFFF"
+            }
+          ]
+        }
+      },
+      "single_4": {
+        "type": "single",
+        "groups": {
+          "prevscore": "3",
+          "current_score": "",
+          "highlight_only": true,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "5",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Patient & Carers",
+              "score": "3",
+              "colour": "#00FF00"
+            },
+            {
+              "name": "Consultants",
+              "score": "1",
+              "colour": "#FF0000"
+            },
+            {
+              "name": "Allied Health Professionals and Cancer specialist nurses",
+              "score": "4",
+              "colour": "#F0FFFF"
+            }
+          ]
+        }
+      },
+      "single_2": {
+        "type": "single-noprev",
+        "groups": {
+          "prevscore": null,
+          "current_score": "",
+          "highlight_only": false,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "5",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Patient & Carers",
+              "score": "3",
+              "colour": "#00FF00"
+            },
+            {
+              "name": "Consultants",
+              "score": "1",
+              "colour": "#FF0000"
+            },
+            {
+              "name": "Allied Health Professionals and Cancer specialist nurses",
+              "score": "4",
+              "colour": "#F0FFFF"
+            }
+          ]
+        }
+      },
+      "single_5": {
+        "type": "single-noprev",
+        "groups": {
+          "prevscore": "3",
+          "current_score": "",
+          "highlight_only": true,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "5",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Patient & Carers",
+              "score": "3",
+              "colour": "#00FF00"
+            },
+            {
+              "name": "Consultants",
+              "score": "1",
+              "colour": "#FF0000"
+            },
+            {
+              "name": "Allied Health Professionals and Cancer specialist nurses",
+              "score": "4",
+              "colour": "#F0FFFF"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "settingsSource": "{\"elements\":{\"single\":{\"type\":\"single\",\"groups\":{\"prevscore\":\"3\",\"current_score\":\"5\",\"highlight_only\":false,\"group\":[{\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},{\"name\":\"Patient \\u0026 Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},{\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},{\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFF0\"}]}},\"single_3\":{\"type\":\"single\",\"groups\":{\"prevscore\":\"3\",\"current_score\":\"\",\"highlight_only\":true,\"group\":[{\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},{\"name\":\"Patient \\u0026 Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},{\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},{\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFFF\"}]}},\"single_4\":{\"type\":\"single\",\"groups\":{\"prevscore\":\"3\",\"current_score\":\"\",\"highlight_only\":true,\"group\":[{\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},{\"name\":\"Patient \\u0026 Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},{\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},{\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFFF\"}]}},\"single_2\":{\"type\":\"single-noprev\",\"groups\":{\"prevscore\":null,\"current_score\":\"\",\"highlight_only\":false,\"group\":[{\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},{\"name\":\"Patient \\u0026 Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},{\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},{\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFFF\"}]}},\"single_5\":{\"type\":\"single-noprev\",\"groups\":{\"prevscore\":\"3\",\"current_score\":\"\",\"highlight_only\":true,\"group\":[{\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},{\"name\":\"Patient \\u0026 Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},{\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},{\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFFF\"}]}}}}",
+  "formHtml": "<form action=\"/redcap_v17.0.8/DataEntry/index.php?pid=37&amp;event_id=523&amp;page=default_display&amp;instance=1\" enctype=\"multipart/form-data\" target=\"_self\" method=\"post\" name=\"form\" id=\"form\"><input type=\"hidden\" name=\"redcap_csrf_token\" value=\"\"><div style=\"max-width:800px;\">\n\n            \n            <span id=\"maxchecked_tag_label\" class=\"\" style=\"display:none;z-index:1000;\" data-rc-lang=\"data_entry_421\">Cannot select choice! The maximum number of choices has been selected.</span><span id=\"matrix_rank_remove_label\" class=\"opacity75\" style=\"display:none;\" data-rc-lang=\"data_entry_203\">Value removed!</span>                \n                <div id=\"questiontable_loading\">\n                        <img alt=\"Loading...\" src=\"/redcap_v17.0.8/Resources/images/progress_circle.gif\"> <span data-rc-lang=\"data_entry_64\">Loading...</span>\n                    </div>\n                    <div id=\"formtop-div\" class=\"formtop-div d-print-none\"><div class=\"clear\"></div></div>\n\n<div id=\"inviteFollowupSurveyBtn\" class=\"d-print-none\">\n\t<div style=\"float:right;\">\n\t\t<span>\n\t\t\t<button id=\"SurveyActionDropDown\" onclick=\"showBtnDropdownList(this,event,'SurveyActionDropDownDiv');return false;\" class=\"jqbuttonmed \">\n\t\t\t\t<i style=\"color:#0f7b0f;\" class=\"fa-solid fa-clipboard-user me-1\"></i><span style=\"margin-right:40px;\" data-rc-lang=\"survey_649\">Survey options</span><img src=\"/redcap_v17.0.8/Resources/images/arrow_state_grey_expanded.png\" style=\"margin-left:2px;position:relative;top:-1px;\">\n\t\t\t</button>\n\t\t\t<div id=\"SurveyActionDropDownDiv\" style=\"display:none;position:absolute;z-index:1000;\">\n\t\t\t\t<ul id=\"SurveyActionDropDownUl\">\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-openSurvey\" href=\"javascript:;\" style=\"display:block;text-decoration:none;color:green;\" onclick=\"surveyOpen('http://localhost/surveys/?s=REDACTED',0);simpleDialog(window.lang.data_entry_371,window.lang.data_entry_370,null,570,null,window.lang.data_entry_192,function(){\n\t\t\t\t\t\t                                                dataEntryFormValuesChanged = false;\n\t\t\t\t\t\t                                                window.location.href = $('#record-home-link').attr('href');\n\t\t\t\t\t\t                                            },window.lang.data_entry_191);return false;\"><img src=\"/redcap_v17.0.8/Resources/images/arrow_right_curve.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_220\">Open survey</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-openSurvey\" href=\"javascript:;\" style=\"display:block;text-decoration:none;\" onclick=\"surveyOpen('http://localhost/surveys/?s=REDACTED',0);window.location.href=window.location.href+'&amp;logout=1';return false;\"><span class=\"fas fa-sign-out-alt\" style=\"margin-left:2px;\"></span><span style=\"margin-left:4px;\" data-rc-lang=\"bottom_02\">Log out</span><span style=\"margin:0 2px 0 5px;\">+</span><span style=\"color:green;\">\n\t\t\t\t\t\t\t<img src=\"/redcap_v17.0.8/Resources/images/arrow_right_curve.png\">\n\t\t\t\t\t\t\t<span data-rc-lang=\"survey_220\">Open survey</span>\n\t\t\t\t\t\t</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-composeInvite\" href=\"javascript:;\" style=\"display:block;text-decoration:none;\" onclick=\"inviteFollowupSurveyPopup(59,'default_display','1','523','1');return false;\"><img src=\"/redcap_v17.0.8/Resources/images/email.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_278\">Compose survey invitation</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-accessCode\" href=\"javascript:;\" style=\"display:block;text-decoration:none;color:#000;\" onclick=\"getAccessCode('iX6PIB7vkcc4RRF7');return false;\"><img src=\"/redcap_v17.0.8/Resources/images/ticket_arrow.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_628\">Survey Access Code</span><span style=\"margin:0 3px 0 3px;\">+</span><img src=\"/redcap_v17.0.8/Resources/images/qrcode.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_664\">QR Code</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t\t</div>\n\t\t</span>\n\t</div>\n\t<div style=\"float:right;color:#777;padding:3px 20px 0 0;\">\n\t\t<span data-rc-lang=\"survey_413\">Invitation status:</span> &nbsp;<img src=\"/redcap_v17.0.8/Resources/images/email_gray.gif\" data-rc-lang-attrs=\"title=survey_412\" title=\"No invites sent yet\">\n\t</div>\n\t<div class=\"clear\"></div>\n</div>\n<table role=\"presentation\" class=\"form_border container-fluid\" id=\"questiontable\" datatable=\"redcap_data3\" style=\"display:none;\"><tbody class=\"formtbody\"><tr><td class=\"context_msg\" colspan=\"2\"><div data-mlm-field=\"\" data-mlm-type=\"header\"><div id=\"contextMsg\"><div class=\"blue\">\n\t\t<i class=\"fa-solid fa-pencil me-1 text-primaryrc\"></i><span data-rc-lang=\"data_entry_507\" data-rc-lang-values=\"eyIwIjoiPHNwYW4gZGF0YS1tbG0tZmllbGQ9XCJyZWNvcmRfaWRcIiBkYXRhLW1sbS10eXBlPVwibGFiZWxcIj5SZWNvcmQgSUQ8XC9zcGFuPiIsIjEiOiIxIn0=\">Editing existing <span data-mlm-field=\"record_id\" data-mlm-type=\"label\">Record ID</span> <b>1</b>.</span></div><div class=\"yellow\">\n                             <img src=\"/redcap_v17.0.8/Resources/images/spacer.gif\" style=\"width:16px;height:1px;\">\n                             <span data-rc-lang=\"bottom_23\">Event:</span> \n                             <span style=\"font-weight:bold;color:#800000;margin-right:10px\" data-mlm=\"event-name\" data-mlm-name=\"523\">Round 2 - With graphs</span><span class=\"custom_event_label\" data-mlm=\"\" data-mlm-name=\"523\" data-mlm-type=\"event-custom_event_label\"></span>\n                              \n                             </div></div></div></td></tr>\n<input type=\"hidden\" name=\"submit-action\" id=\"submit-action\" value=\"Save Record\">\n<input type=\"hidden\" name=\"hidden_edit_flag\" value=\"1\"><tr id=\"record_id-tr\" sq_id=\"record_id\" fieldtype=\"static\" hasval=\"1\"><td class=\"labelrc col-7\"><div data-kind=\"field-label\"><div data-mlm-field=\"record_id\" data-mlm-type=\"label\">Record ID</div></div></td>\n                            <td class=\"data col-5\"><span data-kind=\"field-value\">1</span></td></tr><tr id=\"desc_single01-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"desc_single01\" data-mlm-type=\"header\">Single Display</div></td></tr><tr id=\"desc_single01-tr\" sq_id=\"desc_single01\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc_single01\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Single\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">&nbsp; &nbsp; \"type\": \"single\",<br role=\"presentation\">&nbsp; &nbsp; \"preRound\":\"3\",&nbsp;<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFF0\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">  &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">single</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">preRound</span></td> <td><em><span style=\"font-weight: normal;\">The field in the previous round holding the participants score to this question in the format [event][field]</span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">3</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td><em><span style=\"font-weight: normal;\">The average score to display (this should be in the same range as that used for the radio button list), it also must equate to one of the keys in the radio button list, if it does not then no display will be coloured in.</span></em></td> <td><em><span style=\"font-weight: normal;\">5</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"single-tr\" sq_id=\"single\" fieldtype=\"radio\" hasval=\"1\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-single\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"single\" data-mlm-type=\"label\">Single display<br role=\"presentation\">\n<br role=\"presentation\">\n</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('single',523,750);return false;\"><img src=\"/redcap_v17.0.8/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('single',523,null,null,null,1);return false;\"><img id=\"dc-icon-single\" src=\"/redcap_v17.0.8/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"single\" value=\"5\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-single\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_1\" tabindex=\"0\" name=\"single___radio\" aria-labelledby=\"label-single label-single-1\" onclick=\"document.forms['form'].single.value=this.value;\" value=\"1\"> <label data-mlm-field=\"single\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-single-1\" for=\"opt-single_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_2\" tabindex=\"0\" name=\"single___radio\" aria-labelledby=\"label-single label-single-2\" onclick=\"document.forms['form'].single.value=this.value;\" value=\"2\"> <label data-mlm-field=\"single\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-single-2\" for=\"opt-single_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_3\" tabindex=\"0\" name=\"single___radio\" aria-labelledby=\"label-single label-single-3\" onclick=\"document.forms['form'].single.value=this.value;\" value=\"3\"> <label data-mlm-field=\"single\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-single-3\" for=\"opt-single_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_4\" tabindex=\"0\" name=\"single___radio\" aria-labelledby=\"label-single label-single-4\" onclick=\"document.forms['form'].single.value=this.value;\" value=\"4\"> <label data-mlm-field=\"single\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-single-4\" for=\"opt-single_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_5\" tabindex=\"0\" name=\"single___radio\" aria-labelledby=\"label-single label-single-5\" onclick=\"document.forms['form'].single.value=this.value;\" value=\"5\" checked=\"\"> <label data-mlm-field=\"single\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-single-5\" for=\"opt-single_5\" class=\"mc\">5</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('single','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"single_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"5\" label=\"\"></div></td></tr><tr id=\"desc_single03-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"desc_single03\" data-mlm-type=\"header\">Only highlight the previous score</div></td></tr><tr id=\"desc_single03-tr\" sq_id=\"desc_single03\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc_single03\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Single (only highlight the previous score)\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">  &nbsp; \"type\": \"single\",<br role=\"presentation\">    \"preRound\":\"3\", <br role=\"presentation\">    \"onlyHighlightprevious\": \"1\",<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFFF\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">&nbsp; &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">single</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">preRound</span></td> <td><em><span style=\"font-weight: normal;\">The variable holding the participants score from the previous round</span></em></td> <td><em><span style=\"font-weight: normal;\">3</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">&nbsp;onlyHighlightprevious</span></td> <td><em><span style=\"font-weight: normal;\">If set to one only highlight the previous score, else highlight and select&nbsp;</span></em></td> <td><em><span style=\"font-weight: normal;\">1&nbsp;</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td><em><span style=\"font-weight: normal;\">The average score to display (this should be in the same range as that used for the radio button list), it also must equate to one of the keys in the radio button list, if it does not then no display will be coloured in.</span></em></td> <td><em><span style=\"font-weight: normal;\">5</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"single_3-tr\" sq_id=\"single_3\" fieldtype=\"radio\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-single_3\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"single_3\" data-mlm-type=\"label\">Single display - No previous<br role=\"presentation\">\n<br role=\"presentation\">\n</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('single_3',523,750);return false;\"><img src=\"/redcap_v17.0.8/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('single_3',523,null,null,null,1);return false;\"><img id=\"dc-icon-single_3\" src=\"/redcap_v17.0.8/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"single_3\" value=\"\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-single_3\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_3_1\" tabindex=\"0\" name=\"single_3___radio\" aria-labelledby=\"label-single_3 label-single_3-1\" onclick=\"document.forms['form'].single_3.value=this.value;\" value=\"1\"> <label data-mlm-field=\"single_3\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-single_3-1\" for=\"opt-single_3_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_3_2\" tabindex=\"0\" name=\"single_3___radio\" aria-labelledby=\"label-single_3 label-single_3-2\" onclick=\"document.forms['form'].single_3.value=this.value;\" value=\"2\"> <label data-mlm-field=\"single_3\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-single_3-2\" for=\"opt-single_3_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_3_3\" tabindex=\"0\" name=\"single_3___radio\" aria-labelledby=\"label-single_3 label-single_3-3\" onclick=\"document.forms['form'].single_3.value=this.value;\" value=\"3\"> <label data-mlm-field=\"single_3\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-single_3-3\" for=\"opt-single_3_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_3_4\" tabindex=\"0\" name=\"single_3___radio\" aria-labelledby=\"label-single_3 label-single_3-4\" onclick=\"document.forms['form'].single_3.value=this.value;\" value=\"4\"> <label data-mlm-field=\"single_3\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-single_3-4\" for=\"opt-single_3_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_3_5\" tabindex=\"0\" name=\"single_3___radio\" aria-labelledby=\"label-single_3 label-single_3-5\" onclick=\"document.forms['form'].single_3.value=this.value;\" value=\"5\"> <label data-mlm-field=\"single_3\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-single_3-5\" for=\"opt-single_3_5\" class=\"mc\">5</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('single_3','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"single_3_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"\" label=\"\"></div></td></tr><tr id=\"desc_single04-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"desc_single04\" data-mlm-type=\"header\">Single display, embedded in a descriptive field</div></td></tr><tr id=\"desc_single04-tr\" sq_id=\"desc_single04\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc_single04\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Single\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">&nbsp; &nbsp; \"type\": \"single\",<br role=\"presentation\">&nbsp; &nbsp; \"preRound\":\"3\",&nbsp;<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFF0\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">  &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">single</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">preRound</span></td> <td><em><span style=\"font-weight: normal;\">The field in the previous round holding the participants score to this question in the format [event][field]</span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">3</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td><em><span style=\"font-weight: normal;\">The average score to display (this should be in the same range as that used for the radio button list), it also must equate to one of the keys in the radio button list, if it does not then no display will be coloured in.</span></em></td> <td><em><span style=\"font-weight: normal;\">5</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"desc05-tr\" sq_id=\"desc05\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc05\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">This is where we have an embedded field</span><br role=\"presentation\"><br role=\"presentation\"></p> <table style=\"border-collapse: collapse; width: 100%;\" border=\"1\"><colgroup><col style=\"width: 49.9291%;\"><col style=\"width: 49.9291%;\"></colgroup> <tbody> <tr> <td>Question</td> <td><span class=\"rc-field-embed\" var=\"single_4\" req=\"0\"></span></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr class=\"hide row-field-embedded\" id=\"single_4-tr\" sq_id=\"single_4\" fieldtype=\"radio\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-single_4\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"single_4\" data-mlm-type=\"label\">Single display - Embedded<br role=\"presentation\">\n<br role=\"presentation\">\n</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('single_4',523,750);return false;\"><img src=\"/redcap_v17.0.8/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('single_4',523,null,null,null,1);return false;\"><img id=\"dc-icon-single_4\" src=\"/redcap_v17.0.8/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"single_4\" value=\"\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-single_4\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_4_1\" tabindex=\"0\" name=\"single_4___radio\" aria-labelledby=\"label-single_4 label-single_4-1\" onclick=\"document.forms['form'].single_4.value=this.value;\" value=\"1\"> <label data-mlm-field=\"single_4\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-single_4-1\" for=\"opt-single_4_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_4_2\" tabindex=\"0\" name=\"single_4___radio\" aria-labelledby=\"label-single_4 label-single_4-2\" onclick=\"document.forms['form'].single_4.value=this.value;\" value=\"2\"> <label data-mlm-field=\"single_4\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-single_4-2\" for=\"opt-single_4_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_4_3\" tabindex=\"0\" name=\"single_4___radio\" aria-labelledby=\"label-single_4 label-single_4-3\" onclick=\"document.forms['form'].single_4.value=this.value;\" value=\"3\"> <label data-mlm-field=\"single_4\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-single_4-3\" for=\"opt-single_4_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_4_4\" tabindex=\"0\" name=\"single_4___radio\" aria-labelledby=\"label-single_4 label-single_4-4\" onclick=\"document.forms['form'].single_4.value=this.value;\" value=\"4\"> <label data-mlm-field=\"single_4\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-single_4-4\" for=\"opt-single_4_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_4_5\" tabindex=\"0\" name=\"single_4___radio\" aria-labelledby=\"label-single_4 label-single_4-5\" onclick=\"document.forms['form'].single_4.value=this.value;\" value=\"5\"> <label data-mlm-field=\"single_4\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-single_4-5\" for=\"opt-single_4_5\" class=\"mc\">5</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('single_4','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"single_4_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"\" label=\"\"></div></td></tr><tr id=\"desc_single02-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"desc_single02\" data-mlm-type=\"header\">Single Display - no previous score</div></td></tr><tr id=\"desc_single02-tr\" sq_id=\"desc_single02\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc_single02\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Single (no previous)\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">&nbsp; &nbsp; \"type\": \"single-noprev\",<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFFF\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">&nbsp; &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">single-noprev</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td><em><span style=\"font-weight: normal;\">The average score to display (this should be in the same range as that used for the radio button list), it also must equate to one of the keys in the radio button list, if it does not then no display will be coloured in.</span></em></td> <td><em><span style=\"font-weight: normal;\">5</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"single_2-tr\" sq_id=\"single_2\" fieldtype=\"radio\" hasval=\"1\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-single_2\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"single_2\" data-mlm-type=\"label\">Single display - No previous<br role=\"presentation\">\n<br role=\"presentation\">\n</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('single_2',523,750);return false;\"><img src=\"/redcap_v17.0.8/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('single_2',523,null,null,null,1);return false;\"><img id=\"dc-icon-single_2\" src=\"/redcap_v17.0.8/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"single_2\" value=\"2\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-single_2\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_2_1\" tabindex=\"0\" name=\"single_2___radio\" aria-labelledby=\"label-single_2 label-single_2-1\" onclick=\"document.forms['form'].single_2.value=this.value;\" value=\"1\"> <label data-mlm-field=\"single_2\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-single_2-1\" for=\"opt-single_2_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_2_2\" tabindex=\"0\" name=\"single_2___radio\" aria-labelledby=\"label-single_2 label-single_2-2\" onclick=\"document.forms['form'].single_2.value=this.value;\" value=\"2\" checked=\"\"> <label data-mlm-field=\"single_2\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-single_2-2\" for=\"opt-single_2_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_2_3\" tabindex=\"0\" name=\"single_2___radio\" aria-labelledby=\"label-single_2 label-single_2-3\" onclick=\"document.forms['form'].single_2.value=this.value;\" value=\"3\"> <label data-mlm-field=\"single_2\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-single_2-3\" for=\"opt-single_2_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_2_4\" tabindex=\"0\" name=\"single_2___radio\" aria-labelledby=\"label-single_2 label-single_2-4\" onclick=\"document.forms['form'].single_2.value=this.value;\" value=\"4\"> <label data-mlm-field=\"single_2\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-single_2-4\" for=\"opt-single_2_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_2_5\" tabindex=\"0\" name=\"single_2___radio\" aria-labelledby=\"label-single_2 label-single_2-5\" onclick=\"document.forms['form'].single_2.value=this.value;\" value=\"5\"> <label data-mlm-field=\"single_2\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-single_2-5\" for=\"opt-single_2_5\" class=\"mc\">5</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('single_2','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"single_2_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"2\" label=\"\"></div></td></tr><tr id=\"desc_single05-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"desc_single05\" data-mlm-type=\"header\">Single, embedded field, no previous</div></td></tr><tr id=\"desc_single05-tr\" sq_id=\"desc_single05\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc_single05\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Single\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">  &nbsp; \"type\": \"single-noprev\",<br role=\"presentation\">&nbsp; &nbsp; \"preRound\":\"3\",&nbsp;<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Consultants\",\"score\":\"1\",\"colour\":\"#FF0000\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Allied Health Professionals and Cancer specialist nurses\",\"score\":\"4\",\"colour\":\"#F0FFF0\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">  &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">single-noprev</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">preRound</span></td> <td><em><span style=\"font-weight: normal;\">The field in the previous round holding the participants score to this question in the format [event][field]</span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">3</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"5\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"3\",\"colour\":\"#00FF00\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td><em><span style=\"font-weight: normal;\">The average score to display (this should be in the same range as that used for the radio button list), it also must equate to one of the keys in the radio button list, if it does not then no display will be coloured in.</span></em></td> <td><em><span style=\"font-weight: normal;\">5</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"desc06-tr\" sq_id=\"desc06\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc06\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">This is where we have an embedded field, with no previous</span><br role=\"presentation\"><br role=\"presentation\"></p> <table style=\"border-collapse: collapse; width: 100%;\" border=\"1\"><colgroup><col style=\"width: 49.9291%;\"><col style=\"width: 49.9291%;\"></colgroup> <tbody> <tr> <td>Question</td> <td><span class=\"rc-field-embed\" var=\"single_5\" req=\"0\"></span></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr class=\"hide row-field-embedded\" id=\"single_5-tr\" sq_id=\"single_5\" fieldtype=\"radio\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-single_5\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"single_5\" data-mlm-type=\"label\">Single display - Embedded<br role=\"presentation\">\n<br role=\"presentation\">\n</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('single_5',523,750);return false;\"><img src=\"/redcap_v17.0.8/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('single_5',523,null,null,null,1);return false;\"><img id=\"dc-icon-single_5\" src=\"/redcap_v17.0.8/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"single_5\" value=\"\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-single_5\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_5_1\" tabindex=\"0\" name=\"single_5___radio\" aria-labelledby=\"label-single_5 label-single_5-1\" onclick=\"document.forms['form'].single_5.value=this.value;\" value=\"1\"> <label data-mlm-field=\"single_5\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-single_5-1\" for=\"opt-single_5_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_5_2\" tabindex=\"0\" name=\"single_5___radio\" aria-labelledby=\"label-single_5 label-single_5-2\" onclick=\"document.forms['form'].single_5.value=this.value;\" value=\"2\"> <label data-mlm-field=\"single_5\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-single_5-2\" for=\"opt-single_5_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_5_3\" tabindex=\"0\" name=\"single_5___radio\" aria-labelledby=\"label-single_5 label-single_5-3\" onclick=\"document.forms['form'].single_5.value=this.value;\" value=\"3\"> <label data-mlm-field=\"single_5\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-single_5-3\" for=\"opt-single_5_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_5_4\" tabindex=\"0\" name=\"single_5___radio\" aria-labelledby=\"label-single_5 label-single_5-4\" onclick=\"document.forms['form'].single_5.value=this.value;\" value=\"4\"> <label data-mlm-field=\"single_5\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-single_5-4\" for=\"opt-single_5_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-single_5_5\" tabindex=\"0\" name=\"single_5___radio\" aria-labelledby=\"label-single_5 label-single_5-5\" onclick=\"document.forms['form'].single_5.value=this.value;\" value=\"5\"> <label data-mlm-field=\"single_5\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-single_5-5\" for=\"opt-single_5_5\" class=\"mc\">5</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('single_5','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"single_5_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"\" label=\"\"></div></td></tr><tr id=\"default_display_complete-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"default_display_complete\" data-mlm-type=\"header\">Form Status</div></td></tr><tr id=\"default_display_complete-tr\" sq_id=\"default_display_complete\" fieldtype=\"select\" hasval=\"1\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-default_display_complete\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"default_display_complete\" data-mlm-type=\"label\">Complete?</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('default_display_complete',523,750);return false;\"><img src=\"/redcap_v17.0.8/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('default_display_complete',523,null,null,null,1);return false;\"><img id=\"dc-icon-default_display_complete\" src=\"/redcap_v17.0.8/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label></td><td class=\"data col-5\"><span data-kind=\"field-value\"><span><select realvalue=\"0\" aria-labelledby=\"label-default_display_complete\" class=\"x-form-text x-form-field   \" name=\"default_display_complete\" tabindex=\"0\"><option data-mlm-field=\"default_display_complete\" data-mlm-type=\"enum\" data-mlm-value=\"0\" value=\"0\" selected=\"\">Incomplete</option><option data-mlm-field=\"default_display_complete\" data-mlm-type=\"enum\" data-mlm-value=\"1\" value=\"1\">Unverified</option><option data-mlm-field=\"default_display_complete\" data-mlm-type=\"enum\" data-mlm-value=\"2\" value=\"2\">Complete</option></select></span></span> </td></tr>\n<input type=\"hidden\" name=\"record_id\" value=\"1\"><tr id=\"__LOCKRECORD__-tr\" sq_id=\"__LOCKRECORD__\" fieldtype=\"lock_record\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-__LOCKRECORD__\"><div data-kind=\"field-label\"><div data-mlm-field=\"__LOCKRECORD__\" data-mlm-type=\"label\"><div style=\"color:#A86700;\"><span data-rc-lang=\"data_entry_493\">Lock this instrument?</span></div><div style=\"font-size:7pt;padding-top:7px;color:#555\"><span data-rc-lang=\"data_entry_494\">If locked, no user will be able to modify this instrument for this record until someone with Instrument Level Lock/Unlock privileges unlocks it.</span></div></div></div></label></td>\n                            <td class=\"data col-5 \" style=\"padding:5px;\"><input type=\"checkbox\" style=\"vertical-align:-2px;\" id=\"__LOCKRECORD__\"><label for=\"__LOCKRECORD__\" style=\"color:#A86700;cursor:pointer;\" class=\"font-weight-bold ms-2\"><i style=\"color:#e7af07 !important;\" class=\"fa-solid fa-lock text-warning me-1\"></i><span data-rc-lang=\"form_renderer_18\">Lock</span></label></td></tr><tr id=\"__SUBMITBUTTONS__-tr\" sq_id=\"__SUBMITBUTTONS__\" fieldtype=\"static\" hasval=\"1\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-__SUBMITBUTTONS__\"></label></td>\n                            <td class=\"data col-5\"><span data-kind=\"field-value\"><div id=\"__SUBMITBUTTONS__-div\" style=\"margin:5px 0;\">\n\t\t\t\t\t\t<button class=\"btn btn-primaryrc\" id=\"submit-btn-saverecord\" name=\"submit-btn-saverecord\" onclick=\"dataEntrySubmit(this);return false;\" style=\"margin-bottom:2px;font-size:13px !important;padding:6px 8px;\" tabindex=\"0\"><span data-rc-lang=\"data_entry_288\">Save &amp; Exit Form</span></button>&nbsp;\n\t\t\t\t\t\t<div class=\"btn-group nowrap\"><button id=\"submit-btn-placeholder\" data-trigger=\"click\" data-toggle=\"popover\" data-placement=\"top\" class=\"btn btn-primaryrc btn-saveand\" onclick=\"return false;\" style=\"margin-bottom:2px;font-size:13px !important;padding:6px 8px;\" tabindex=\"0\"><span data-rc-lang=\"data_entry_289\">Save &amp; ...</span></button><button id=\"submit-btn-dropdown\" title=\"More save options\" class=\"btn btn-primaryrc btn-savedropdown dropdown-toggle\" style=\"margin-bottom:2px;font-size:13px !important;padding:6px 8px;\" tabindex=\"0\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\" onclick=\"openSaveBtnDropDown(this,event);return false;\">\n\t\t\t\t\t\t\t\t<span class=\"visually-hidden\"></span>\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t<div class=\"dropdown-menu\"><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savecontinue\" onclick=\"dataEntrySubmit('submit-btn-savecontinue');return false;\"><span data-rc-lang=\"data_entry_292\">Save &amp; Stay</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savenextform\" onclick=\"dataEntrySubmit('submit-btn-savenextform');return false;\"><span data-rc-lang=\"data_entry_210\">Save &amp; Go To Next Form</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savecompresp\" onclick=\"dataEntrySubmit('submit-btn-savecompresp');return false;\"><span data-rc-lang=\"data_entry_212\">Save &amp; Mark Survey as Complete</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-saveexitrecord\" onclick=\"dataEntrySubmit('submit-btn-saveexitrecord');return false;\"><span data-rc-lang=\"data_entry_409\">Save &amp; Exit Record</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savenextrecord\" onclick=\"dataEntrySubmit('submit-btn-savenextrecord');return false;\"><span data-rc-lang=\"data_entry_410\">Save &amp; Go To Next Record</span></a></div></div>\n\t\t\t\t\t\t<button class=\"btn btn-defaultrc btn-sm\" style=\"display:block;margin-top:15px;font-size:13px;color:#000;white-space:nowrap;\" name=\"submit-btn-cancel\" onclick=\"if(!dataEntryFormValuesChanged || (dataEntryFormValuesChanged &amp;&amp; confirm(window.lang.data_entry_469))){dataEntrySubmit(this);}return false;\" tabindex=\"0\">–&nbsp;<span data-rc-lang=\"global_53\">Cancel</span>&nbsp;–</button>\n\t\t\t\t\t</div></span></td></tr><tr id=\"__DELETEBUTTONS__-tr\" sq_id=\"__DELETEBUTTONS__\" fieldtype=\"static\" hasval=\"1\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-__DELETEBUTTONS__\"></label></td>\n                            <td class=\"data col-5\"><span data-kind=\"field-value\"><div id=\"__DELETEBUTTONS__-div\" style=\"padding:10px 0 5px;\">\n\t\t\t\t\t\t<span title=\"\"><button class=\"btn btn-defaultrc btn-xs\" name=\"submit-btn-deleteform\" onclick=\"simpleDialog(\n\t\t\t\t'&lt;div style=\\'margin:10px 0;font-size:13px;\\'&gt;&lt;span data-rc-lang=&quot;data_entry_243&quot;&gt;Are you sure you wish to PERMANENTLY delete this record\\'s data on THIS INSTRUMENT ONLY for THIS EVENT ONLY?&lt;/span&gt;&lt;div style=&quot;margin-top:15px;color:#C00000;font-weight:bold;&quot;&gt;&lt;span data-rc-lang=&quot;data_entry_190&quot;&gt;This process is permanent and CANNOT BE REVERSED.&lt;/span&gt;&lt;/div&gt; &lt;/div&gt;',\n\t\t\t\t'DELETE ALL DATA ON THIS FORM FOR RECORD &quot;1&quot;?',\n\t\t\t\t'delFormOnClickConfirmation',\n\t\t\t\t600,\n\t\t\t\tnull,\n\t\t\t\twindow.lang.global_53,\n\t\t\t\tfunction(){ dataEntryFormValuesChanged=true; dataEntrySubmit( document.getElementsByName('submit-btn-deleteform')[0] );return false; },\n\t\t\t\twindow.lang.data_entry_234); if(window.REDCap &amp;&amp; window.REDCap.MultiLanguage) { setTimeout(function(){window.REDCap.MultiLanguage.translateRcLang('#delFormOnClickConfirmation');}, 0); }; return false;\" style=\"color:#C00000;margin:3px 0 1px;padding:2px 8px;\" tabindex=\"0\"><span data-rc-lang=\"data_entry_234\">Delete data for THIS FORM only</span></button></span><br>\n\t\t\t\t\t\t<div style=\"margin:10px 0 2px;color:#666;font-size:11px;\"><span data-rc-lang=\"data_entry_560\" data-rc-lang-values=\"eyIwIjoiPGEgY2xhc3M9XCJvcGFjaXR5NzVcIiBzdHlsZT1cImZvbnQtc2l6ZToxMXB4O3RleHQtZGVjb3JhdGlvbjp1bmRlcmxpbmU7XCIgaHJlZj1cIlwvcmVkY2FwX3YxNy4wLjhcL0RhdGFFbnRyeVwvcmVjb3JkX2hvbWUucGhwP3BpZD0zNyZpZD0xXCI+PHNwYW4gZGF0YS1yYy1sYW5nPVwiZ3JpZF80MlwiPlJlY29yZCBIb21lIFBhZ2U8XC9zcGFuPjxcL2E+In0=\">NOTE: To delete the entire record (all forms/events), see the record action drop-down at top of the <a class=\"opacity75\" style=\"font-size:11px;text-decoration:underline;\" href=\"/redcap_v17.0.8/DataEntry/record_home.php?pid=37&amp;id=1\"><span data-rc-lang=\"grid_42\">Record Home Page</span></a>.</span></div>\n\t\t\t\t\t\t<div style=\"margin:5px 0 2px;color:#666;font-size:11px;\"><span data-rc-lang=\"data_entry_561\" data-rc-lang-values=\"eyIwIjoiIDxhIGNsYXNzPVwib3BhY2l0eTc1XCIgc3R5bGU9XCJmb250LXNpemU6MTFweDt0ZXh0LWRlY29yYXRpb246dW5kZXJsaW5lO1wiIGhyZWY9XCJcL3JlZGNhcF92MTcuMC44XC9EYXRhRW50cnlcL3JlY29yZF9ob21lLnBocD9waWQ9MzcmaWQ9MVwiPjxzcGFuIGRhdGEtcmMtbGFuZz1cImdyaWRfNDJcIj5SZWNvcmQgSG9tZSBQYWdlPFwvc3Bhbj48XC9hPiJ9\">Also, to delete all the data from THIS EVENT only, see the bottom row of the status table on the  <a class=\"opacity75\" style=\"font-size:11px;text-decoration:underline;\" href=\"/redcap_v17.0.8/DataEntry/record_home.php?pid=37&amp;id=1\"><span data-rc-lang=\"grid_42\">Record Home Page</span></a>.</span></div>\n\t\t\t\t\t  </div></span></td></tr></tbody></table></div></form>",
+  "moduleScripts": [
+    "/modules/Redcap_System_Audit_Module_v0.1/resources/js/footer-injector.js",
+    "/modules/REDCap_DelphiModule_v2.0/scripts/echarts-6.1.0.min.js",
+    "/modules/REDCap_DelphiModule_v2.0/scripts/REDCapDelphi_Class_v2.0.js",
+    "/modules/REDCap_DelphiModule_v2.0/scripts/REDCapDelphi_jQuery_v2.0.js"
+  ],
+  "signatures": {
+    "fields": {
+      "single": {
+        "present": true,
+        "checked": "5",
+        "highlighted": [
+          "3"
+        ],
+        "yourRating": true,
+        "labelText": "Single display",
+        "table": [
+          [
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Allied Health Professionals and Cancer specialist nurses",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(240, 255, 240)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Consultants",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(255, 0, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Patient & Carers",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 255, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Blah",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 0, 255)"
+            }
+          ],
+          [
+            {
+              "text": "You previously rated this topic as follows:",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Your rating",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Please now consider your previous rating; if you wish to change this, please select your new rating. Please then click 'next page' to move to the next topic",
+              "bg": ""
+            }
+          ]
+        ],
+        "groupRows": [],
+        "charts": [],
+        "introText": true,
+        "instructionText": true
+      },
+      "single_3": {
+        "present": true,
+        "checked": null,
+        "highlighted": [
+          "3"
+        ],
+        "yourRating": true,
+        "labelText": "Single display - No previous",
+        "table": [
+          [
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Allied Health Professionals and Cancer specialist nurses",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(240, 255, 255)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Consultants",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(255, 0, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Patient & Carers",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 255, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Blah",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 0, 255)"
+            }
+          ],
+          [
+            {
+              "text": "You previously rated this topic as follows:",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Your rating",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Please now consider your previous rating; if you wish to change this, please select your new rating. Please then click 'next page' to move to the next topic",
+              "bg": ""
+            }
+          ]
+        ],
+        "groupRows": [],
+        "charts": [],
+        "introText": true,
+        "instructionText": true
+      },
+      "single_4": {
+        "present": true,
+        "checked": null,
+        "highlighted": [
+          "3"
+        ],
+        "yourRating": true,
+        "labelText": "Single display - Embedded",
+        "table": [
+          [
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Allied Health Professionals and Cancer specialist nurses",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(240, 255, 255)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Consultants",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(255, 0, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Patient & Carers",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 255, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Blah",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 0, 255)"
+            }
+          ],
+          [
+            {
+              "text": "You previously rated this topic as follows:",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Your rating",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Please now consider your previous rating; if you wish to change this, please select your new rating. Please then click 'next page' to move to the next topic",
+              "bg": ""
+            }
+          ]
+        ],
+        "groupRows": [],
+        "charts": [],
+        "introText": true,
+        "instructionText": true
+      },
+      "single_2": {
+        "present": true,
+        "checked": "2",
+        "highlighted": [],
+        "yourRating": true,
+        "labelText": "Single display - No previous",
+        "table": [
+          [
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Allied Health Professionals and Cancer specialist nurses",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(240, 255, 255)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Consultants",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(255, 0, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Patient & Carers",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 255, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Blah",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 0, 255)"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Your rating",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "",
+              "bg": ""
+            }
+          ]
+        ],
+        "groupRows": [],
+        "charts": [],
+        "introText": false,
+        "instructionText": false
+      },
+      "single_5": {
+        "present": true,
+        "checked": null,
+        "highlighted": [],
+        "yourRating": true,
+        "labelText": "Single display - Embedded",
+        "table": [
+          [
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Allied Health Professionals and Cancer specialist nurses",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(240, 255, 255)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Consultants",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(255, 0, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Patient & Carers",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 255, 0)"
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Blah",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": ""
+            },
+            {
+              "text": "",
+              "bg": "rgb(0, 0, 255)"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "Your rating",
+              "bg": ""
+            },
+            {
+              "text": "1",
+              "bg": ""
+            },
+            {
+              "text": "2",
+              "bg": ""
+            },
+            {
+              "text": "3",
+              "bg": ""
+            },
+            {
+              "text": "4",
+              "bg": ""
+            },
+            {
+              "text": "5",
+              "bg": ""
+            }
+          ],
+          [
+            {
+              "text": "",
+              "bg": ""
+            }
+          ]
+        ],
+        "groupRows": [],
+        "charts": [],
+        "introText": false,
+        "instructionText": false
+      }
+    },
+    "footerText": "Kadoorie Audit Module v0.5.0Change log (opens in a new tab)Validation status (opens in a new tab)Configuration check (opens in a new tab)-DelphiModule v2.0",
+    "settingsKeys": [
+      "single",
+      "single_3",
+      "single_4",
+      "single_2",
+      "single_5"
+    ]
+  },
+  "errors": [],
+  "consoleWarnings": []
+}

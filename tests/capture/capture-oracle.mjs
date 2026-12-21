@@ -36,6 +36,10 @@
  * which includes event_id. Survey-enabled forms and the record-id field: from the API
  * project XML export with returnMetadataOnly=true (both read-only).
  *
+ * Screenshots (optional, --screenshot-dir <dir>): one full-page PNG per captured page,
+ * <dir>/<same name as the JSON file>.png, taken after the page was read. They show
+ * record data, so keep the directory outside the repository.
+ *
  * Secrets: the password and API token are read from the env file and never printed or
  * written. Every string written is scrubbed of the survey hash (s=REDACTED), CSRF
  * tokens, survey response hashes, the password and the API token. No cookies or
@@ -78,6 +82,8 @@ Options:
   --headed                   show the browser window
   --dry-run                  log in, build the page list, print it and stop
                              (read-only: no survey links are requested)
+  --screenshot-dir <dir>     also save a full-page PNG of each captured page in <dir>,
+                             named like its JSON file (keep <dir> outside the repository)
   --timeout <ms>             navigation/request timeout (default: 60000)
   --settle <ms>              wait after the page is idle, before reading it
                              (default: 1200; the module clears highlights after 500)
@@ -101,6 +107,7 @@ const OPTIONS = {
     'executable-path': { type: 'string' },
     headed: { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
+    'screenshot-dir': { type: 'string' },
     timeout: { type: 'string', default: '60000' },
     settle: { type: 'string', default: '1200' },
     help: { type: 'boolean', short: 'h', default: false },
@@ -141,6 +148,9 @@ function parseCli(argv) {
     if (!v['module-version'] || !/^[0-9A-Za-z][0-9A-Za-z._-]*$/.test(v['module-version'])) {
         throw new UsageError('--module-version is required, e.g. --module-version 2.0');
     }
+    if (v['screenshot-dir'] !== undefined && v['screenshot-dir'].trim() === '') {
+        throw new UsageError('--screenshot-dir needs a directory');
+    }
     return {
         help: false,
         envFile: v.env,
@@ -154,6 +164,7 @@ function parseCli(argv) {
         executablePath: v['executable-path'] || null,
         headed: v.headed,
         dryRun: v['dry-run'],
+        screenshotDir: v['screenshot-dir'] === undefined ? null : path.resolve(process.cwd(), v['screenshot-dir']),
         timeout: positiveInt(v.timeout, 'timeout'),
         settleMs: positiveInt(v.settle, 'settle'),
     };
@@ -605,6 +616,9 @@ async function capturePage(context, target, run) {
         if (!live.loaded) {
             throw new Error('tests/js/helpers/signature.js did not load into the page');
         }
+        if (run.screenshotDir) {
+            await page.screenshot({ path: path.join(run.screenshotDir, target.fileName.replace(/\.json$/, '.png')), fullPage: true });
+        }
 
         const rawResponse = await page.request.get(target.url, { timeout: run.timeout, failOnStatusCode: false });
         if (!rawResponse.ok()) {
@@ -744,6 +758,9 @@ async function main(argv) {
         const nDataEntry = targets.filter((t) => t.context === 'data-entry').length;
         log(`Pages: ${nDataEntry} data entry + ${targets.length - nDataEntry} survey (survey forms: ${surveyForms.join(', ') || 'none'})`);
         log(`Output: ${outDir}`);
+        if (args.screenshotDir) {
+            log(`Screenshots: ${args.screenshotDir}`);
+        }
 
         if (args.dryRun) {
             log('Dry run: nothing captured.');
@@ -758,8 +775,12 @@ async function main(argv) {
             timeout: args.timeout,
             settleMs: args.settleMs,
             secrets: [cfg.token, cfg.password],
+            screenshotDir: args.screenshotDir,
         };
         fs.mkdirSync(outDir, { recursive: true });
+        if (args.screenshotDir) {
+            fs.mkdirSync(args.screenshotDir, { recursive: true });
+        }
         const summary = [];
         for (const [i, target] of targets.entries()) {
             const row = { '#': i + 1, context: target.context, form: target.form, record: target.record, keys: '', present: '', charts: '', errors: '', notes: '', status: '' };
