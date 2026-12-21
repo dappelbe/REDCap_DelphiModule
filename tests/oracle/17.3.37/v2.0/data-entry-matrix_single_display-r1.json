@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "redcapVersion": "17.3.37",
+    "moduleVersion": "2.0",
+    "moduleFolder": "REDCap_DelphiModule_v2.0",
+    "context": "data-entry",
+    "form": "matrix_single_display",
+    "record": "1",
+    "eventId": 523,
+    "uniqueEventName": "round_2__with_grap_arm_1",
+    "url": "http://localhost:8081/redcap_v17.3.37/DataEntry/index.php?pid=37&id=1&event_id=523&page=matrix_single_display",
+    "capturedAt": "2026-12-21T14:20:21.440Z",
+    "browser": "chrome 159.0.8154.110",
+    "captureTool": "tests/capture/capture-oracle.mjs",
+    "captureNotes": []
+  },
+  "settings": {
+    "elements": {
+      "bar_1": {
+        "type": "bar",
+        "groups": {
+          "prevscore": "3",
+          "current_score": "7",
+          "highlight_only": false,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "9,8,7,6,5,4,3,2,1",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Oops",
+              "score": "1,2,3,4,5,4,3,2,1",
+              "colour": "#0FF0FF"
+            }
+          ]
+        }
+      },
+      "bar_2": {
+        "type": "bar",
+        "groups": {
+          "prevscore": "3",
+          "current_score": "",
+          "highlight_only": true,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "9,8,7,6,5,4,3,2,1",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Oops",
+              "score": "1,2,3,4,5,4,3,2,1",
+              "colour": "#0FF0FF"
+            }
+          ]
+        }
+      },
+      "bar_3": {
+        "type": "bar",
+        "groups": {
+          "prevscore": "3",
+          "current_score": "",
+          "highlight_only": true,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "9,8,7,6,5,4,3,2,1",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Oops",
+              "score": "1,2,3,4,5,4,3,2,1",
+              "colour": "#0FF0FF"
+            }
+          ]
+        }
+      },
+      "bar_4": {
+        "type": "bar-noprev",
+        "groups": {
+          "prevscore": null,
+          "current_score": "",
+          "highlight_only": false,
+          "group": [
+            {
+              "name": "Blah",
+              "score": "9,8,7,6,5,4,3,2,1",
+              "colour": "#0000FF"
+            },
+            {
+              "name": "Oops",
+              "score": "1,2,3,4,5,4,3,2,1",
+              "colour": "#0FF0FF"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "settingsSource": "{\"elements\":{\"bar_1\":{\"type\":\"bar\",\"groups\":{\"prevscore\":\"3\",\"current_score\":\"7\",\"highlight_only\":false,\"group\":[{\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},{\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}]}},\"bar_2\":{\"type\":\"bar\",\"groups\":{\"prevscore\":\"3\",\"current_score\":\"\",\"highlight_only\":true,\"group\":[{\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},{\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}]}},\"bar_3\":{\"type\":\"bar\",\"groups\":{\"prevscore\":\"3\",\"current_score\":\"\",\"highlight_only\":true,\"group\":[{\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},{\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}]}},\"bar_4\":{\"type\":\"bar-noprev\",\"groups\":{\"prevscore\":null,\"current_score\":\"\",\"highlight_only\":false,\"group\":[{\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},{\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}]}}}}",
+  "formHtml": "<form action=\"/redcap_v17.3.37/DataEntry/index.php?pid=37&amp;event_id=523&amp;page=matrix_single_display&amp;instance=1\" enctype=\"multipart/form-data\" target=\"_self\" method=\"post\" name=\"form\" id=\"form\"><input type=\"hidden\" name=\"redcap_csrf_token\" value=\"\"><div style=\"max-width:800px;\">\n\n            \n            <span id=\"maxchecked_tag_label\" class=\"\" style=\"display:none;z-index:1000;\" data-rc-lang=\"data_entry_421\">Cannot select choice! The maximum number of choices has been selected.</span><span id=\"matrix_rank_remove_label\" class=\"opacity75\" style=\"display:none;\" data-rc-lang=\"data_entry_203\">Value removed!</span>                \n                <div id=\"questiontable_loading\">\n                        <img alt=\"Loading...\" src=\"/redcap_v17.3.37/Resources/images/progress_circle.gif\"> <span data-rc-lang=\"data_entry_64\">Loading...</span>\n                    </div>\n                    <div id=\"formtop-div\" class=\"formtop-div d-print-none\"><div class=\"clear\"></div></div>\n\n<div id=\"inviteFollowupSurveyBtn\" class=\"d-print-none\">\n\t<div style=\"float:right;\">\n\t\t<span>\n\t\t\t<button id=\"SurveyActionDropDown\" onclick=\"showBtnDropdownList(this,event,'SurveyActionDropDownDiv');return false;\" class=\"jqbuttonmed \">\n\t\t\t\t<i style=\"color:#0f7b0f;\" class=\"fa-solid fa-clipboard-user me-1\"></i><span style=\"margin-right:40px;\" data-rc-lang=\"survey_649\">Survey options</span><img src=\"/redcap_v17.3.37/Resources/images/arrow_state_grey_expanded.png\" style=\"margin-left:2px;position:relative;top:-1px;\">\n\t\t\t</button>\n\t\t\t<div id=\"SurveyActionDropDownDiv\" style=\"display:none;position:absolute;z-index:1000;\">\n\t\t\t\t<ul id=\"SurveyActionDropDownUl\">\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-openSurvey\" href=\"javascript:;\" style=\"display:block;text-decoration:none;color:green;\" onclick=\"surveyOpen('http://localhost:8081/surveys/?s=REDACTED',0);simpleDialog(window.lang.data_entry_371,window.lang.data_entry_370,null,570,null,window.lang.data_entry_192,function(){\n\t\t\t\t\t\t                                                dataEntryFormValuesChanged = false;\n\t\t\t\t\t\t                                                window.location.href = $('#record-home-link').attr('href');\n\t\t\t\t\t\t                                            },window.lang.data_entry_191);return false;\"><img src=\"/redcap_v17.3.37/Resources/images/arrow_right_curve.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_220\">Open survey</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-openSurvey\" href=\"javascript:;\" style=\"display:block;text-decoration:none;\" onclick=\"surveyOpen('http://localhost:8081/surveys/?s=REDACTED',0);window.location.href=window.location.href+'&amp;logout=1';return false;\"><span class=\"fas fa-sign-out-alt\" style=\"margin-left:2px;\"></span><span style=\"margin-left:4px;\" data-rc-lang=\"bottom_02\">Log out</span><span style=\"margin:0 2px 0 5px;\">+</span><span style=\"color:green;\">\n\t\t\t\t\t\t\t<img src=\"/redcap_v17.3.37/Resources/images/arrow_right_curve.png\">\n\t\t\t\t\t\t\t<span data-rc-lang=\"survey_220\">Open survey</span>\n\t\t\t\t\t\t</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-composeInvite\" href=\"javascript:;\" style=\"display:block;text-decoration:none;\" onclick=\"inviteFollowupSurveyPopup(61,'matrix_single_display',&quot;1&quot;,'523','1');return false;\"><img src=\"/redcap_v17.3.37/Resources/images/email.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_278\">Compose survey invitation</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li>\n\t\t\t\t\t\t<a id=\"surveyoption-accessCode\" href=\"javascript:;\" style=\"display:block;text-decoration:none;color:#000;\" onclick=\"getAccessCode('PfzZjRbWh27JtfGf');return false;\"><img src=\"/redcap_v17.3.37/Resources/images/ticket_arrow.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_628\">Survey Access Code</span><span style=\"margin:0 3px 0 3px;\">+</span><img src=\"/redcap_v17.3.37/Resources/images/qrcode.png\">\n\t\t\t\t\t\t<span data-rc-lang=\"survey_664\">QR Code</span></a>\n\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t\t</div>\n\t\t</span>\n\t</div>\n\t<div style=\"float:right;color:#777;padding:3px 20px 0 0;\">\n\t\t<span data-rc-lang=\"survey_413\">Invitation status:</span> &nbsp;<img src=\"/redcap_v17.3.37/Resources/images/email_gray.gif\" data-rc-lang-attrs=\"title=survey_412\" title=\"No invites sent yet\">\n\t</div>\n\t<div class=\"clear\"></div>\n</div>\n<table role=\"presentation\" class=\"form_border container-fluid\" id=\"questiontable\" datatable=\"redcap_data3\" style=\"display:none;\"><tbody class=\"formtbody\"><tr><td class=\"context_msg\" colspan=\"2\"><div data-mlm-field=\"\" data-mlm-type=\"header\"><div id=\"contextMsg\"><div class=\"blue\">\n\t\t<i class=\"fa-solid fa-pencil me-1 text-primaryrc\"></i><span data-rc-lang=\"data_entry_507\" data-rc-lang-values=\"eyIwIjoiPHNwYW4gZGF0YS1tbG0tZmllbGQ9XCJyZWNvcmRfaWRcIiBkYXRhLW1sbS10eXBlPVwibGFiZWxcIj5SZWNvcmQgSUQ8XC9zcGFuPiIsIjEiOiIxIn0=\">Editing existing <span data-mlm-field=\"record_id\" data-mlm-type=\"label\">Record ID</span> <b>1</b>.</span></div><div class=\"yellow\">\n                             <img src=\"/redcap_v17.3.37/Resources/images/spacer.gif\" style=\"width:16px;height:1px;\">\n                             <span data-rc-lang=\"bottom_23\">Event:</span> \n                             <span style=\"font-weight:bold;color:#800000;margin-right:10px\" data-mlm=\"event-name\" data-mlm-name=\"523\">Round 2 - With graphs</span><span class=\"custom_event_label\" data-mlm=\"\" data-mlm-name=\"523\" data-mlm-type=\"event-custom_event_label\"></span>\n                              \n                             </div></div></div></td></tr>\n<input type=\"hidden\" name=\"submit-action\" id=\"submit-action\" value=\"Save Record\">\n<input type=\"hidden\" name=\"hidden_edit_flag\" value=\"1\"><tr id=\"record_id-tr\" sq_id=\"record_id\" fieldtype=\"static\" hasval=\"1\"><td class=\"labelrc col-7\"><div data-kind=\"field-label\"><div data-mlm-field=\"record_id\" data-mlm-type=\"label\">Record ID</div></div></td>\n                            <td class=\"data col-5\"><span data-kind=\"field-value\">1</span></td></tr><tr id=\"dsec_bar01-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"dsec_bar01\" data-mlm-type=\"header\">Bar graph display, single radio button</div></td></tr><tr id=\"dsec_bar01-tr\" sq_id=\"dsec_bar01\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"dsec_bar01\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Bar\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">&nbsp; &nbsp; \"type\": \"bar\",<br role=\"presentation\">&nbsp; &nbsp; \"preRound\":\"3\",&nbsp;<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">&nbsp; &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">bar</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">preRound</span></td> <td><em><span style=\"font-weight: normal;\">The field in the previous round holding the participants score to this question in the format [event][field]</span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">3</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td> <p><em><span style=\"font-weight: normal;\">The value of the scores to be displayed, the code assumes that the first score is for the radio button with a value of 1, etc. In the example here:<br role=\"presentation\">1 =&gt; 9, 2=&gt;8, 3=&gt;7, 4=&gt;6 .....</span></em></p> </td> <td><em><span style=\"font-weight: normal;\">9,8,7,6,5,4,3,2,1</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"bar_1-tr\" sq_id=\"bar_1\" fieldtype=\"radio\" hasval=\"1\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-bar_1\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"bar_1\" data-mlm-type=\"label\">Bar display</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('bar_1',523,750);return false;\"><img src=\"/redcap_v17.3.37/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('bar_1',523,null,null,null,1);return false;\"><img id=\"dc-icon-bar_1\" src=\"/redcap_v17.3.37/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"bar_1\" value=\"7\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-bar_1\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_1\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-1\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"1\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-bar_1-1\" for=\"opt-bar_1_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_2\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-2\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"2\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-bar_1-2\" for=\"opt-bar_1_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_3\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-3\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"3\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-bar_1-3\" for=\"opt-bar_1_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_4\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-4\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"4\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-bar_1-4\" for=\"opt-bar_1_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_5\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-5\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"5\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-bar_1-5\" for=\"opt-bar_1_5\" class=\"mc\">5</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_6\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-6\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"6\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"6\" id=\"label-bar_1-6\" for=\"opt-bar_1_6\" class=\"mc\">6</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_7\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-7\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"7\" checked=\"\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"7\" id=\"label-bar_1-7\" for=\"opt-bar_1_7\" class=\"mc\">7</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_8\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-8\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"8\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"8\" id=\"label-bar_1-8\" for=\"opt-bar_1_8\" class=\"mc\">8</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_9\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-9\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"9\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"9\" id=\"label-bar_1-9\" for=\"opt-bar_1_9\" class=\"mc\">9</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_1_0\" tabindex=\"0\" name=\"bar_1___radio\" aria-labelledby=\"label-bar_1 label-bar_1-0\" onclick=\"document.forms['form'].bar_1.value=this.value;\" value=\"0\"> <label data-mlm-field=\"bar_1\" data-mlm-type=\"enum\" data-mlm-value=\"0\" id=\"label-bar_1-0\" for=\"opt-bar_1_0\" class=\"mc\">0</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('bar_1','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"bar_1_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"7\" label=\"\"></div></td></tr><tr id=\"dsec_bar02-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"dsec_bar02\" data-mlm-type=\"header\">Graph display, only highlight the previous score</div></td></tr><tr id=\"dsec_bar02-tr\" sq_id=\"dsec_bar02\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"dsec_bar02\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Bar\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">&nbsp; &nbsp; \"type\": \"bar\",<br role=\"presentation\">&nbsp; &nbsp; \"preRound\":\"3\",&nbsp;<br role=\"presentation\"> &nbsp; &nbsp;\"onlyHighlightprevious\": \"1\",<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">&nbsp; &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">bar</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">preRound</span></td> <td><em><span style=\"font-weight: normal;\">The field in the previous round holding the participants score to this question in the format [event][field]</span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">3</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">onlyHighlightprevious<br role=\"presentation\"></span></td> <td><em><span style=\"font-weight: normal;\">If set to one only highlight the previous score, else highlight and select&nbsp;<br role=\"presentation\"></span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">1</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td> <p><em><span style=\"font-weight: normal;\">The value of the scores to be displayed, the code assumes that the first score is for the radio button with a value of 1, etc. In the example here:<br role=\"presentation\">1 =&gt; 9, 2=&gt;8, 3=&gt;7, 4=&gt;6 .....</span></em></p> </td> <td><em><span style=\"font-weight: normal;\">9,8,7,6,5,4,3,2,1</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"bar_2-tr\" sq_id=\"bar_2\" fieldtype=\"radio\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-bar_2\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"bar_2\" data-mlm-type=\"label\">Bar display</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('bar_2',523,750);return false;\"><img src=\"/redcap_v17.3.37/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('bar_2',523,null,null,null,1);return false;\"><img id=\"dc-icon-bar_2\" src=\"/redcap_v17.3.37/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"bar_2\" value=\"\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-bar_2\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_1\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-1\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"1\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-bar_2-1\" for=\"opt-bar_2_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_2\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-2\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"2\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-bar_2-2\" for=\"opt-bar_2_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_3\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-3\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"3\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-bar_2-3\" for=\"opt-bar_2_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_4\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-4\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"4\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-bar_2-4\" for=\"opt-bar_2_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_5\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-5\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"5\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-bar_2-5\" for=\"opt-bar_2_5\" class=\"mc\">5</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_6\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-6\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"6\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"6\" id=\"label-bar_2-6\" for=\"opt-bar_2_6\" class=\"mc\">6</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_7\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-7\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"7\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"7\" id=\"label-bar_2-7\" for=\"opt-bar_2_7\" class=\"mc\">7</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_8\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-8\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"8\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"8\" id=\"label-bar_2-8\" for=\"opt-bar_2_8\" class=\"mc\">8</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_9\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-9\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"9\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"9\" id=\"label-bar_2-9\" for=\"opt-bar_2_9\" class=\"mc\">9</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_2_0\" tabindex=\"0\" name=\"bar_2___radio\" aria-labelledby=\"label-bar_2 label-bar_2-0\" onclick=\"document.forms['form'].bar_2.value=this.value;\" value=\"0\"> <label data-mlm-field=\"bar_2\" data-mlm-type=\"enum\" data-mlm-value=\"0\" id=\"label-bar_2-0\" for=\"opt-bar_2_0\" class=\"mc\">0</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('bar_2','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"bar_2_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"\" label=\"\"></div></td></tr><tr id=\"dsec_bar03-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"dsec_bar03\" data-mlm-type=\"header\">Graph display in an embedded field</div></td></tr><tr id=\"dsec_bar03-tr\" sq_id=\"dsec_bar03\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"dsec_bar03\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Bar\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">&nbsp; &nbsp; \"type\": \"bar\",<br role=\"presentation\">&nbsp; &nbsp; \"preRound\":\"3\",&nbsp;<br role=\"presentation\"> &nbsp; &nbsp;\"onlyHighlightprevious\": \"1\",<br role=\"presentation\">&nbsp; &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">&nbsp; &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">bar</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">preRound</span></td> <td><em><span style=\"font-weight: normal;\">The field in the previous round holding the participants score to this question in the format [event][field]</span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">3</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">onlyHighlightprevious<br role=\"presentation\"></span></td> <td><em><span style=\"font-weight: normal;\">If set to one only highlight the previous score, else highlight and select&nbsp;<br role=\"presentation\"></span></em></td> <td> <div> <p><em><span style=\"font-weight: normal;\">1</span></em></p> </div> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td> <p><em><span style=\"font-weight: normal;\">The value of the scores to be displayed, the code assumes that the first score is for the radio button with a value of 1, etc. In the example here:<br role=\"presentation\">1 =&gt; 9, 2=&gt;8, 3=&gt;7, 4=&gt;6 .....</span></em></p> </td> <td><em><span style=\"font-weight: normal;\">9,8,7,6,5,4,3,2,1</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"desc_bar04-tr\" sq_id=\"desc_bar04\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"desc_bar04\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">This is where we have embedded the field</span></p> <table style=\"border-collapse: collapse; width: 100%;\" border=\"1\"><colgroup><col style=\"width: 19.5035%;\"><col style=\"width: 80.4965%;\"></colgroup> <tbody> <tr> <td>Question</td> <td><span class=\"rc-field-embed\" var=\"bar_3\" req=\"0\"></span></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr class=\"hide row-field-embedded\" id=\"bar_3-tr\" sq_id=\"bar_3\" fieldtype=\"radio\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-bar_3\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"bar_3\" data-mlm-type=\"label\">Bar display</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('bar_3',523,750);return false;\"><img src=\"/redcap_v17.3.37/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('bar_3',523,null,null,null,1);return false;\"><img id=\"dc-icon-bar_3\" src=\"/redcap_v17.3.37/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"bar_3\" value=\"\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-bar_3\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_1\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-1\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"1\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-bar_3-1\" for=\"opt-bar_3_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_2\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-2\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"2\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-bar_3-2\" for=\"opt-bar_3_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_3\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-3\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"3\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-bar_3-3\" for=\"opt-bar_3_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_4\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-4\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"4\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-bar_3-4\" for=\"opt-bar_3_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_5\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-5\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"5\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-bar_3-5\" for=\"opt-bar_3_5\" class=\"mc\">5</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_6\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-6\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"6\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"6\" id=\"label-bar_3-6\" for=\"opt-bar_3_6\" class=\"mc\">6</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_7\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-7\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"7\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"7\" id=\"label-bar_3-7\" for=\"opt-bar_3_7\" class=\"mc\">7</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_8\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-8\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"8\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"8\" id=\"label-bar_3-8\" for=\"opt-bar_3_8\" class=\"mc\">8</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_9\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-9\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"9\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"9\" id=\"label-bar_3-9\" for=\"opt-bar_3_9\" class=\"mc\">9</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_3_0\" tabindex=\"0\" name=\"bar_3___radio\" aria-labelledby=\"label-bar_3 label-bar_3-0\" onclick=\"document.forms['form'].bar_3.value=this.value;\" value=\"0\"> <label data-mlm-field=\"bar_3\" data-mlm-type=\"enum\" data-mlm-value=\"0\" id=\"label-bar_3-0\" for=\"opt-bar_3_0\" class=\"mc\">0</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('bar_3','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"bar_3_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"\" label=\"\"></div></td></tr><tr id=\"dsec_bar04-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"dsec_bar04\" data-mlm-type=\"header\">Graph display - no previous</div></td></tr><tr id=\"dsec_bar04-tr\" sq_id=\"dsec_bar04\" fieldtype=\"descriptive\"><td class=\"labelrc col-12\" colspan=\"2\"><div data-kind=\"field-label\"><div data-mlm-field=\"dsec_bar04\" data-mlm-type=\"label\"><div class=\"rich-text-field-label\"><p><span style=\"font-weight: normal;\">The display below shows the \"Bar (no previous)\" display option.</span></p> <p><span style=\"font-weight: normal;\">The input must be a radio button, and in this case justified as LH.&nbsp;</span></p> <p><span style=\"font-weight: normal;\">The ACTIONTAG annotation is:</span></p> <pre><span style=\"font-weight: normal;\">@DELPHI={<br role=\"presentation\">  &nbsp; \"type\": \"bar-noprev\",<br role=\"presentation\">  &nbsp; \"groups\":[<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Oops\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}<br role=\"presentation\">&nbsp; &nbsp; &nbsp; &nbsp; ]<br role=\"presentation\">&nbsp; &nbsp; }<br role=\"presentation\"></span></pre> <p><span style=\"font-weight: normal;\">Where:</span></p> <table style=\"border-collapse: collapse; width: 99.8555%;\" border=\"1\"><colgroup><col style=\"width: 12.218%;\"><col style=\"width: 54.122%;\"><col style=\"width: 33.66%;\"></colgroup> <tbody> <tr> <td>Key</td> <td>Description</td> <td>Example</td> </tr> <tr> <td><span style=\"font-weight: normal;\">type</span></td> <td><em><span style=\"font-weight: normal;\">The type of display being offered</span></em></td> <td><em><span style=\"font-weight: normal;\">bar</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">groups</span></td> <td><em><span style=\"font-weight: normal;\">An array of the stakeholder groups, score to be assigned and colour to display the score in.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">\"groups\":[</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Blah\",\"score\":\"9,8,7,6,5,4,3,2,1\",\"colour\":\"#0000FF\"},</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\":\"Patient &amp; Carers\",\"score\":\"1,2,3,4,5,4,3,2,1\",\"colour\":\"#0FF0FF\"}</span></em><br role=\"presentation\"><em><span style=\"font-weight: normal;\"> &nbsp; &nbsp; &nbsp; ]</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">name</span></td> <td><em><span style=\"font-weight: normal;\">The name of the stakeholder group, used as a label in the table of previous scores.</span></em></td> <td> <p><em><span style=\"font-weight: normal;\">Blah</span></em></p> </td> </tr> <tr> <td><span style=\"font-weight: normal;\">score</span></td> <td> <p><em><span style=\"font-weight: normal;\">The value of the scores to be displayed, the code assumes that the first score is for the radio button with a value of 1, etc. In the example here:<br role=\"presentation\">1 =&gt; 9, 2=&gt;8, 3=&gt;7, 4=&gt;6 .....</span></em></p> </td> <td><em><span style=\"font-weight: normal;\">9,8,7,6,5,4,3,2,1</span></em></td> </tr> <tr> <td><span style=\"font-weight: normal;\">colour</span></td> <td><em><span style=\"font-weight: normal;\">The colour to fill the table cell in with, as a HEX code</span></em></td> <td><em><span style=\"font-weight: normal;\">#0000FF</span></em></td> </tr> </tbody> </table> <p>&nbsp;</p></div></div></div></td></tr><tr id=\"bar_4-tr\" sq_id=\"bar_4\" fieldtype=\"radio\"><td class=\"labelrc col-12\" colspan=\"2\"><label class=\"label-fl fl\" id=\"label-bar_4\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"bar_4\" data-mlm-type=\"label\">Bar display</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('bar_4',523,750);return false;\"><img src=\"/redcap_v17.3.37/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('bar_4',523,null,null,null,1);return false;\"><img id=\"dc-icon-bar_4\" src=\"/redcap_v17.3.37/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label><div class=\"space\"></div><span data-kind=\"field-value\"><input name=\"bar_4\" value=\"\" tabindex=\"-1\" class=\"hiddenradio\" aria-labelledby=\"label-bar_4\"><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_1\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-1\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"1\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"1\" id=\"label-bar_4-1\" for=\"opt-bar_4_1\" class=\"mc\">1</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_2\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-2\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"2\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"2\" id=\"label-bar_4-2\" for=\"opt-bar_4_2\" class=\"mc\">2</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_3\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-3\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"3\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"3\" id=\"label-bar_4-3\" for=\"opt-bar_4_3\" class=\"mc\">3</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_4\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-4\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"4\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"4\" id=\"label-bar_4-4\" for=\"opt-bar_4_4\" class=\"mc\">4</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_5\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-5\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"5\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"5\" id=\"label-bar_4-5\" for=\"opt-bar_4_5\" class=\"mc\">5</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_6\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-6\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"6\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"6\" id=\"label-bar_4-6\" for=\"opt-bar_4_6\" class=\"mc\">6</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_7\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-7\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"7\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"7\" id=\"label-bar_4-7\" for=\"opt-bar_4_7\" class=\"mc\">7</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_8\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-8\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"8\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"8\" id=\"label-bar_4-8\" for=\"opt-bar_4_8\" class=\"mc\">8</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_9\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-9\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"9\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"9\" id=\"label-bar_4-9\" for=\"opt-bar_4_9\" class=\"mc\">9</label></span><span class=\"choicehoriz\"><input type=\"radio\" id=\"opt-bar_4_0\" tabindex=\"0\" name=\"bar_4___radio\" aria-labelledby=\"label-bar_4 label-bar_4-0\" onclick=\"document.forms['form'].bar_4.value=this.value;\" value=\"0\"> <label data-mlm-field=\"bar_4\" data-mlm-type=\"enum\" data-mlm-value=\"0\" id=\"label-bar_4-0\" for=\"opt-bar_4_0\" class=\"mc\">0</label></span></span><div data-kind=\"reset-link\" class=\"resetLinkParent d-print-none\"><a href=\"javascript:;\" class=\"smalllink \" tabindex=\"0\" style=\"display:;\" onclick=\"radioResetVal('bar_4','form');return false;\"><span data-rc-lang=\"form_renderer_20\">reset</span></a></div><div id=\"bar_4_MDLabel\" class=\"MDLabel\" style=\"display:none\" code=\"\" label=\"\"></div></td></tr><tr id=\"matrix_single_display_complete-sh-tr\" sq_id=\"{}\"><td class=\"header\" colspan=\"2\"><div data-mlm-field=\"matrix_single_display_complete\" data-mlm-type=\"header\">Form Status</div></td></tr><tr id=\"matrix_single_display_complete-tr\" sq_id=\"matrix_single_display_complete\" fieldtype=\"select\" hasval=\"1\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-matrix_single_display_complete\"><table class=\"form-label-table\" role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\">\n                                <tbody><tr>\n                                    <td>\n                                        <div data-kind=\"field-label\"><div data-mlm-field=\"matrix_single_display_complete\" data-mlm-type=\"label\">Complete?</div></div>\n                                    </td>\n    \n                                    <td style=\"width:40px;padding-left:5px;text-align:right;\" class=\"rc-field-icons invisible_in_print\"><a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataHist('matrix_single_display_complete',523,750);return false;\"><img src=\"/redcap_v17.3.37/Resources/images/history.png\" data-rc-lang-attrs=\"title=data_entry_181\" title=\"View data history\" onmouseover=\"dh1(this)\" onmouseout=\"dh2(this)\" style=\"margin-bottom:1px;\"></a><br>\t<a href=\"javascript:;\" tabindex=\"-1\" onclick=\"dataResPopup('matrix_single_display_complete',523,null,null,null,1);return false;\"><img id=\"dc-icon-matrix_single_display_complete\" src=\"/redcap_v17.3.37/Resources/images/balloon_left_bw2.gif\" data-rc-lang-attrs=\"title=dataqueries_145\" title=\"View comment log\" onmouseover=\"dc1(this)\" onmouseout=\"dc2(this)\"></a>\t\t</td>\n                                </tr>\n                            </tbody></table></label></td><td class=\"data col-5\"><span data-kind=\"field-value\"><span><select realvalue=\"0\" aria-labelledby=\"label-matrix_single_display_complete\" class=\"x-form-text x-form-field   \" name=\"matrix_single_display_complete\" tabindex=\"0\"><option data-mlm-field=\"matrix_single_display_complete\" data-mlm-type=\"enum\" data-mlm-value=\"0\" data-piping-label-html=\"Incomplete\" value=\"0\" selected=\"\">Incomplete</option><option data-mlm-field=\"matrix_single_display_complete\" data-mlm-type=\"enum\" data-mlm-value=\"1\" data-piping-label-html=\"Unverified\" value=\"1\">Unverified</option><option data-mlm-field=\"matrix_single_display_complete\" data-mlm-type=\"enum\" data-mlm-value=\"2\" data-piping-label-html=\"Complete\" value=\"2\">Complete</option></select></span></span> </td></tr>\n<input type=\"hidden\" name=\"record_id\" value=\"1\"><tr id=\"__LOCKRECORD__-tr\" sq_id=\"__LOCKRECORD__\" fieldtype=\"lock_record\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-__LOCKRECORD__\"><div data-kind=\"field-label\"><div data-mlm-field=\"__LOCKRECORD__\" data-mlm-type=\"label\"><div style=\"color:#A86700;\"><span data-rc-lang=\"data_entry_493\">Lock this instrument?</span></div><div style=\"font-size:7pt;padding-top:7px;color:#555\"><span data-rc-lang=\"data_entry_494\">If locked, no user will be able to modify this instrument for this record until someone with Instrument Level Lock/Unlock privileges unlocks it.</span></div></div></div></label></td>\n                            <td class=\"data col-5 \" style=\"padding:5px;\"><input type=\"checkbox\" style=\"vertical-align:-2px;\" id=\"__LOCKRECORD__\"><label for=\"__LOCKRECORD__\" style=\"color:#A86700;cursor:pointer;\" class=\"font-weight-bold ms-2\"><i style=\"color:#e7af07 !important;\" class=\"fa-solid fa-lock text-warning me-1\"></i><span data-rc-lang=\"form_renderer_18\">Lock</span></label></td></tr><tr id=\"__SUBMITBUTTONS__-tr\" sq_id=\"__SUBMITBUTTONS__\" fieldtype=\"static\" hasval=\"1\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-__SUBMITBUTTONS__\"></label></td>\n                            <td class=\"data col-5\"><span data-kind=\"field-value\"><div id=\"__SUBMITBUTTONS__-div\" style=\"margin:5px 0;\">\n\t\t\t\t\t\t<button class=\"btn btn-primaryrc\" id=\"submit-btn-saverecord\" name=\"submit-btn-saverecord\" onclick=\"dataEntrySubmit(this);return false;\" style=\"margin-bottom:2px;font-size:13px !important;padding:6px 8px;\" tabindex=\"0\"><span data-rc-lang=\"data_entry_288\">Save &amp; Exit Form</span></button>&nbsp;\n\t\t\t\t\t\t<div class=\"btn-group nowrap\"><button id=\"submit-btn-placeholder\" data-trigger=\"click\" data-toggle=\"popover\" data-placement=\"top\" class=\"btn btn-primaryrc btn-saveand\" onclick=\"return false;\" style=\"margin-bottom:2px;font-size:13px !important;padding:6px 8px;\" tabindex=\"0\"><span data-rc-lang=\"data_entry_289\">Save &amp; ...</span></button><button id=\"submit-btn-dropdown\" title=\"More save options\" class=\"btn btn-primaryrc btn-savedropdown dropdown-toggle\" style=\"margin-bottom:2px;font-size:13px !important;padding:6px 8px;\" tabindex=\"0\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\" onclick=\"openSaveBtnDropDown(this,event);return false;\">\n\t\t\t\t\t\t\t\t<span class=\"visually-hidden\"></span>\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t<div class=\"dropdown-menu\"><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savecontinue\" onclick=\"dataEntrySubmit('submit-btn-savecontinue');return false;\"><span data-rc-lang=\"data_entry_292\">Save &amp; Stay</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savenextform\" onclick=\"dataEntrySubmit('submit-btn-savenextform');return false;\"><span data-rc-lang=\"data_entry_210\">Save &amp; Go To Next Form</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savecompresp\" onclick=\"dataEntrySubmit('submit-btn-savecompresp');return false;\"><span data-rc-lang=\"data_entry_212\">Save &amp; Mark Survey as Complete</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-saveexitrecord\" onclick=\"dataEntrySubmit('submit-btn-saveexitrecord');return false;\"><span data-rc-lang=\"data_entry_409\">Save &amp; Exit Record</span></a><a class=\"dropdown-item\" href=\"javascript:;\" id=\"submit-btn-savenextrecord\" onclick=\"dataEntrySubmit('submit-btn-savenextrecord');return false;\"><span data-rc-lang=\"data_entry_410\">Save &amp; Go To Next Record</span></a></div></div>\n\t\t\t\t\t\t<button class=\"btn btn-defaultrc btn-sm\" style=\"display:block;margin-top:15px;font-size:13px;color:#000;white-space:nowrap;\" name=\"submit-btn-cancel\" onclick=\"if(!dataEntryFormValuesChanged || (dataEntryFormValuesChanged &amp;&amp; confirm(window.lang.data_entry_469))){dataEntrySubmit(this);}return false;\" tabindex=\"0\">–&nbsp;<span data-rc-lang=\"global_53\">Cancel</span>&nbsp;–</button>\n\t\t\t\t\t</div></span></td></tr><tr id=\"__DELETEBUTTONS__-tr\" sq_id=\"__DELETEBUTTONS__\" fieldtype=\"static\" hasval=\"1\"><td class=\"labelrc col-7\"><label class=\"label-fl fl\" id=\"label-__DELETEBUTTONS__\"></label></td>\n                            <td class=\"data col-5\"><span data-kind=\"field-value\"><div id=\"__DELETEBUTTONS__-div\" style=\"padding:10px 0 5px;\">\n\t\t\t\t\t\t<span title=\"\"><button class=\"btn btn-defaultrc btn-xs\" name=\"submit-btn-deleteform\" onclick=\"simpleDialog(\n\t\t\t\t&quot;\\u003Cdiv style=\\u0027margin:10px 0;font-size:13px;\\u0027\\u003E\\u003Cspan data-rc-lang=\\u0022data_entry_243\\u0022\\u003EAre you sure you wish to PERMANENTLY delete this record\\u0027s data on THIS INSTRUMENT ONLY for THIS EVENT ONLY?\\u003C\\/span\\u003E\\u003Cdiv style=\\u0022margin-top:15px;color:#C00000;font-weight:bold;\\u0022\\u003E\\u003Cspan data-rc-lang=\\u0022data_entry_190\\u0022\\u003EThis process is permanent and CANNOT BE REVERSED.\\u003C\\/span\\u003E\\u003C\\/div\\u003E\\n\\u003C\\/div\\u003E&quot;,\n\t\t\t\t&quot;DELETE ALL DATA ON THIS FORM FOR RECORD \\u00221\\u0022?&quot;,\n\t\t\t\t'delFormOnClickConfirmation',\n\t\t\t\t600,\n\t\t\t\tnull,\n\t\t\t\twindow.lang.global_53,\n\t\t\t\tfunction(){ dataEntryFormValuesChanged=true; dataEntrySubmit( document.getElementsByName('submit-btn-deleteform')[0] );return false; },\n\t\t\t\twindow.lang.data_entry_234); if(window.REDCap &amp;&amp; window.REDCap.MultiLanguage) { setTimeout(function(){window.REDCap.MultiLanguage.translateRcLang('#delFormOnClickConfirmation');}, 0); }; return false;\" style=\"color:#C00000;margin:3px 0 1px;padding:2px 8px;\" tabindex=\"0\"><span data-rc-lang=\"data_entry_234\">Delete data for THIS FORM only</span></button></span><br>\n\t\t\t\t\t\t<div style=\"margin:10px 0 2px;color:#666;font-size:11px;\"><span data-rc-lang=\"data_entry_560\" data-rc-lang-values=\"eyIwIjoiPGEgY2xhc3M9XCJvcGFjaXR5NzVcIiBzdHlsZT1cImZvbnQtc2l6ZToxMXB4O3RleHQtZGVjb3JhdGlvbjp1bmRlcmxpbmU7XCIgaHJlZj1cIlwvcmVkY2FwX3YxNy4zLjM3XC9EYXRhRW50cnlcL3JlY29yZF9ob21lLnBocD9waWQ9MzcmYW1wO2lkPTFcIj48c3BhbiBkYXRhLXJjLWxhbmc9XCJncmlkXzQyXCI+UmVjb3JkIEhvbWUgUGFnZTxcL3NwYW4+PFwvYT4ifQ==\">NOTE: To delete the entire record (all forms/events), see the record action drop-down at top of the <a class=\"opacity75\" style=\"font-size:11px;text-decoration:underline;\" href=\"/redcap_v17.3.37/DataEntry/record_home.php?pid=37&amp;id=1\"><span data-rc-lang=\"grid_42\">Record Home Page</span></a>.</span></div>\n\t\t\t\t\t\t<div style=\"margin:5px 0 2px;color:#666;font-size:11px;\"><span data-rc-lang=\"data_entry_561\" data-rc-lang-values=\"eyIwIjoiIDxhIGNsYXNzPVwib3BhY2l0eTc1XCIgc3R5bGU9XCJmb250LXNpemU6MTFweDt0ZXh0LWRlY29yYXRpb246dW5kZXJsaW5lO1wiIGhyZWY9XCJcL3JlZGNhcF92MTcuMy4zN1wvRGF0YUVudHJ5XC9yZWNvcmRfaG9tZS5waHA/cGlkPTM3JmFtcDtpZD0xXCI+PHNwYW4gZGF0YS1yYy1sYW5nPVwiZ3JpZF80MlwiPlJlY29yZCBIb21lIFBhZ2U8XC9zcGFuPjxcL2E+In0=\">Also, to delete all the data from THIS EVENT only, see the bottom row of the status table on the  <a class=\"opacity75\" style=\"font-size:11px;text-decoration:underline;\" href=\"/redcap_v17.3.37/DataEntry/record_home.php?pid=37&amp;id=1\"><span data-rc-lang=\"grid_42\">Record Home Page</span></a>.</span></div>\n\t\t\t\t\t  </div></span></td></tr></tbody></table></div></form>",
+  "moduleScripts": [
+    "/modules/Redcap_System_Audit_Module_v0.1/resources/js/footer-injector.js",
+    "/modules/REDCap_DelphiModule_v2.0/scripts/echarts-5.5.6.min.js",
+    "/modules/REDCap_DelphiModule_v2.0/scripts/REDCapDelphi_Class_v2.0.js",
+    "/modules/REDCap_DelphiModule_v2.0/scripts/REDCapDelphi_jQuery_v2.0.js"
+  ],
+  "signatures": {
+    "fields": {
+      "bar_1": {
+        "present": true,
+        "checked": "7",
+        "highlighted": [
+          "3"
+        ],
+        "yourRating": true,
+        "labelText": "Bar display",
+        "table": [],
+        "groupRows": [],
+        "charts": [
+          {
+            "title": "Oops",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(15, 240, 255)"
+          },
+          {
+            "title": "Blah",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "9",
+              "8",
+              "7",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(0, 0, 255)"
+          }
+        ],
+        "introText": false,
+        "instructionText": true
+      },
+      "bar_2": {
+        "present": true,
+        "checked": null,
+        "highlighted": [
+          "3"
+        ],
+        "yourRating": true,
+        "labelText": "Bar display",
+        "table": [],
+        "groupRows": [],
+        "charts": [
+          {
+            "title": "Oops",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(15, 240, 255)"
+          },
+          {
+            "title": "Blah",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "9",
+              "8",
+              "7",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(0, 0, 255)"
+          }
+        ],
+        "introText": false,
+        "instructionText": true
+      },
+      "bar_3": {
+        "present": true,
+        "checked": null,
+        "highlighted": [
+          "3"
+        ],
+        "yourRating": true,
+        "labelText": "Bar display",
+        "table": [],
+        "groupRows": [],
+        "charts": [
+          {
+            "title": "Oops",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(15, 240, 255)"
+          },
+          {
+            "title": "Blah",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "9",
+              "8",
+              "7",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(0, 0, 255)"
+          }
+        ],
+        "introText": false,
+        "instructionText": true
+      },
+      "bar_4": {
+        "present": true,
+        "checked": null,
+        "highlighted": [],
+        "yourRating": true,
+        "labelText": "Bar display",
+        "table": [],
+        "groupRows": [],
+        "charts": [
+          {
+            "title": "Oops",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(15, 240, 255)"
+          },
+          {
+            "title": "Blah",
+            "xAxis": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "0"
+            ],
+            "data": [
+              "9",
+              "8",
+              "7",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "colour": "rgb(0, 0, 255)"
+          }
+        ],
+        "introText": false,
+        "instructionText": false
+      }
+    },
+    "footerText": "Kadoorie Audit Module v0.5.0Change log (opens in a new tab)Validation status (opens in a new tab)Configuration check (opens in a new tab)-DelphiModule v2.0",
+    "settingsKeys": [
+      "bar_1",
+      "bar_2",
+      "bar_3",
+      "bar_4"
+    ]
+  },
+  "errors": [],
+  "consoleWarnings": []
+}

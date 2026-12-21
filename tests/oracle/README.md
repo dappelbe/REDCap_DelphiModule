@@ -1,0 +1,180 @@
+# Oracle: v2.0 behaviour captured from live REDCap
+
+The characterization tests (PHP and JS) take their expected values from **real REDCap
+running the unmodified module v2.0 (commit `8142eef`)** with the example project
+`ExampleDelphiProject_v2.0_02Jun2026.REDCap.xml` and the seed records in
+`tests/fixtures/example-records.csv`. This folder holds those captures.
+
+Dev-only: `tests/` is excluded from release archives.
+
+## Layout
+
+```
+tests/oracle/<redcapVersion>/v<moduleVersion>/<context>-<form>-r<record>.json
+```
+
+`context` is `data-entry` or `survey`. Each file is written by
+`tests/capture/capture-oracle.mjs`:
+
+| Key | Content |
+|---|---|
+| `meta` | `redcapVersion`, `moduleVersion`, `moduleFolder` (from the module script paths), `context`, `form`, `record`, `eventId`, `uniqueEventName`, `url` (survey hash shown as `s=REDACTED`), `capturedAt`, `browser`, `captureTool`, `captureNotes` (anything odd the tool noticed: HTTP status, missing `#form`, module folder not matching `--module-version`, origin rewrite of a survey link) |
+| `settings` | deep copy of `window.REDCapDelphi` after the page loaded (`null` if the hook printed none) |
+| `settingsSource` | the literal JSON text the hook printed after `REDCapDelphi = ` (before `;</script>`) |
+| `formHtml` | the server's `<form id="form">` from a second GET of the same URL in the same session: all `<script>` elements removed, `redcap_csrf_token` and `__response_hash__` values blanked |
+| `moduleScripts` | paths of the `<script src>` tags in `modules/<folder>/` (the `?<filemtime>` cache-buster is dropped) |
+| `signatures` | `signatureAll(window)` from `tests/js/helpers/signature.js` (see its header for the exact definition of every part) |
+| `errors` | uncaught page errors (`source: "pageerror"`) and console errors (`source: "console"`) in order. Chrome reports failed resource loads (e.g. a 404) as console errors too, so not every entry comes from the module |
+| `consoleWarnings` | console warnings, e.g. the module's `REDCapDelphi or REDCapDelphi.elements object is missing.` |
+
+## One-time set-up, per REDCap instance
+
+Both local instances load modules from the shared `modules` folder:
+
+| Instance | URL | Serves | Version path |
+|---|---|---|---|
+| `17.3.32` docker | `http://localhost:8081` | REDCap 17.3.37 | `/redcap_v17.3.37/` |
+| `15.0.27` docker | `http://localhost` | **REDCap 17.0.8** (the container is named 15.0.27 but has been upgraded) | `/redcap_v17.0.8/` |
+
+So the "LTS spot check" in the plan runs on 17.0.8 and its files go in `tests/oracle/17.0.8/`.
+
+1. **Module exactly at `8142eef`.** In this repo, put the uncommitted `config.json` change
+   (framework 11 → 16) aside if it is still there, and check:
+   ```bash
+   git stash push -- config.json        # only if `git status` shows config.json modified
+   git diff --quiet 8142eef -- REDCapDelphi.php config.json scripts/ && echo "module = 8142eef"
+   ```
+2. **Enable the module system-wide:** Control Center → External Modules → Manage →
+   *Enable a module* → `REDCapDelphi` **v2.0** (folder `REDCap_DelphiModule_v2.0`).
+3. **Create the project:** New Project → *Upload a REDCap project XML file* →
+   `ExampleDelphiProject_v2.0_02Jun2026.REDCap.xml`; title `Delphi oracle 17.3`
+   (or `Delphi oracle 17.0`). Note the `pid=` in the project URL.
+4. **Import the seed records:** Data Import Tool → upload `tests/fixtures/example-records.csv`
+   (CSV, "rows are records", do **not** force auto-numbering) → check the preview → Import.
+   Expect 3 records: record 1 in both events, records 2 and 3 in round 1 only.
+5. **Enable the module in the project:** External Modules → Manage → *Enable a module* →
+   `REDCapDelphi` v2.0. It has no project settings.
+6. **Check surveys:** Online Designer shows the four display forms (`default_display`,
+   `default_matrix_display`, `matrix_single_display`, `bar_matrix_display`) as surveys.
+   They come enabled from the XML.
+7. **API token:** User Rights → your user → tick **API Export**, **Survey Distribution
+   Tools** (needed by `content=surveyLink`) and Data Exports **Full Data Set** → Save. Then
+   API → create (or request) a token for this project.
+8. **Env file** in the repo root, one per instance (`.env.oracle*` is git-ignored; never commit it):
+   ```ini
+   # .env.oracle.17.3
+   REDCAP_URL=http://localhost:8081
+   REDCAP_USER=<your REDCap username>
+   REDCAP_PASSWORD=<your REDCap password>
+   REDCAP_API_TOKEN=<32-character token from step 7>
+   REDCAP_PID=<pid from step 3>
+   ```
+   Plain `KEY=VALUE` lines; `#` starts a comment only at the start of a line; surrounding
+   quotes are removed. The tool never prints the password or the token.
+
+## Capture
+
+Google Chrome must be installed: `playwright-core` drives it with `--channel chrome`
+(nothing is downloaded). Use `--executable-path <path>` for another Chromium.
+
+```bash
+# 1. log in and print the page list only (read-only: no survey links are requested)
+npm run capture -- --env .env.oracle.17.3 --module-version 2.0 --dry-run
+# 2. capture
+npm run capture -- --env .env.oracle.17.3 --module-version 2.0
+npm run capture -- --env .env.oracle.17.0 --module-version 2.0 --records 1 --survey-records ''
+```
+
+| Instance | Data entry | Survey | Files |
+|---|---|---|---|
+| 17.3.37 | 5 forms × records 1, 2, 3 = 15 | 4 survey forms × records 1, 3 = 8 | 23 in `17.3.37/v2.0/` |
+| 17.0.8 | 5 forms × record 1 = 5 | none | 5 in `17.0.8/v2.0/` |
+
+The tool prints a summary table at the end (settings keys, fields present, charts, errors
+and notes per page) and exits 1 if any page could not be captured. `--forms a,b` re-captures
+only some forms; `--headed` shows the browser; `node tests/capture/capture-oracle.mjs --help`
+lists every option.
+
+How it finds the pages: data entry pages come from the links on each record's home page
+(`DataEntry/record_home.php`, `#event_grid_table`); survey forms from the project XML
+(API, metadata only); event ids map to unique event names through the API event export;
+survey URLs come from the API (`content=surveyLink`), which creates an empty participant
+and response placeholder in REDCap but no record data. The tool **never clicks submit or
+next** on a survey.
+
+**Fallback without Playwright:** open one page, wait until it has settled, paste
+`tests/capture/console-snippet.js` into the DevTools console and move the downloaded file
+into place. Its `errors` and `consoleWarnings` are `null` (they cannot be read back after
+the fact).
+
+## After capturing: checks
+
+```bash
+# 28 files, each with form markup and signatures
+node -e "const fs=require('fs'),p=require('path');for(const d of ['17.3.37','17.0.8']){const dir=p.join('tests/oracle',d,'v2.0');const f=fs.existsSync(dir)?fs.readdirSync(dir).filter(x=>x.endsWith('.json')):[];console.log(d,f.length,'files');for(const x of f){const j=JSON.parse(fs.readFileSync(p.join(dir,x)));if(!j.formHtml||!j.signatures||!Object.keys(j.signatures.fields).length)console.log('  check',x)}}"
+# no CSRF token or survey hash values: both must print nothing
+# (the blanked input keeps its name, so a plain `grep -ri csrf tests/oracle` is never empty)
+grep -rlE 'redcap_csrf_token[^>]*value=\\"[^\\"]+' tests/oracle --include='*.json'
+grep -rhoE '[?&](amp;)?s=[A-Za-z0-9]+' tests/oracle --include='*.json' | grep -v '=REDACTED$'
+# the module under test really was the v2.0 folder: only REDCap_DelphiModule_v2.0 may appear
+grep -rh '"moduleFolder"' tests/oracle --include='*.json' | sort | uniq -c
+```
+
+Then open the record 1 pages in REDCap and compare them with `Documents/*.png` by eye.
+
+## What to expect
+
+These come from reading the module and REDCap source. The first capture confirms or
+corrects them; write what you see in **Observations**.
+
+- **Survey pages show page 1 only.** The surveys use one page per section
+  (`question_by_section=1`) and REDCap does not render other pages' fields at all
+  (`Surveys/index.php`, 17.3.37 ≈3392–3397). Page 1 holds `single`
+  (`default_display`), `matrix_single_01/02` (`default_matrix_display`), `bar_1`
+  (`matrix_single_display`) and `mat_bar_01/02` (`bar_matrix_display`). Every other
+  configured field has `present: false`.
+- **F1 (plan):** if survey settings include other instruments' fields, the embed path of
+  `matrix_single_05` (`single-matrix-noprev-embed`) throws a `TypeError` before the
+  survey's own fields are drawn, so the `matrix_single_display` and `bar_matrix_display`
+  surveys have **no charts**.
+- **But:** REDCap 17.0.8 and 17.3.37 set `$_GET['page']` to the survey's instrument before
+  calling `redcap_survey_page` (`Surveys/index.php` 17.3.37:1190, 17.0.8:990), so v2.0 may
+  already limit survey settings to the current instrument on these versions. In that case
+  F1 shows up differently: a `TypeError` on the **`default_matrix_display`** survey
+  (`matrix_single_05` is in its settings but not on page 1), after `matrix_single_01/02`
+  were drawn, with `matrix_single_03` to `06` not processed. Check `settings` keys and
+  `errors` in the four survey files.
+- **Survey record:** REDCap passes the record to the survey hook only when a response row
+  exists (`Surveys/index.php` 17.3.37 ≈4262). API survey links for existing records create
+  one, so settings are expected. `settings: null` plus the module's console warning means
+  the hook got no record.
+- **Embedded fields** (`single_4`, `single_5`, `bar_3`, `matrix_single_05/06`,
+  `mat_bar_05/06`): REDCap's own `doFieldEmbedding()` moves them into the host
+  descriptive field before the module runs; `formHtml` is the server markup *before* that.
+  For embedded matrix fields REDCap also drops the field label, so `labelText` and
+  `yourRating` differ from a non-embedded field. The jsdom replay (Phase 0D) has to
+  reproduce embedding or narrow those comparisons (0D.4).
+- **`footerText`** contains the REDCap version and the copyright year.
+
+## Capture log
+
+| Date | REDCap | Module commit | Pages | Tool / browser | By |
+|---|---|---|---|---|---|
+| 2026-12-21 | 17.3.37 | 8142eef | 23 of 23 (15 data entry, 8 survey) | capture-oracle.mjs / chrome 159.0.8154.110 | Claude, run for the maintainer |
+| 2026-12-21 | 17.0.8 | 8142eef | 5 of 5 (data entry, record 1) | capture-oracle.mjs / chrome 159.0.8154.110 | Claude, run for the maintainer |
+
+## Observations
+
+Record anomalies here: page, what was seen, what was expected, and whether it is a REDCap
+or a module behaviour. Do not "fix" an expectation to make a test pass; change it only if
+the capture shows it was wrong.
+
+| Page | Observation | Expected | Notes |
+|---|---|---|---|
+| `17.0.8` vs `17.3.37`, record 1 data entry | `settings`, `settingsSource`, every field signature, the Delphi footer, errors and warnings are identical on all 5 pages | Same module behaviour on both versions | Only REDCap's own `formHtml` differs (about 230 characters per page), so tests must not compare raw `formHtml` across versions |
+| All 4 surveys | `settings.elements` holds exactly the survey form's own `@DELPHI` fields, the same keys as its data entry page | Scoped to the current form | REDCap sets `$_GET['page']` to the survey's form before `redcap_survey_page` (`Surveys/index.php` 1190 in 17.3.37). Settings still cover fields on later survey pages |
+| Surveys, page 1 only | Rendered fields: `single`; `matrix_single_01/02`; `bar_1`; `mat_bar_01/02`. Every other field has `present: false` | Question-by-section surveys show one section per page | The tool never clicks Next, so later pages are not captured |
+| `survey-default_matrix_display-r1/r3` | `TypeError: Cannot read properties of null (reading 'closest')` at `REDCapDelphi_Class_v2.0.js:135` in `delphi_display_results_matrix`; also logged as a `jQuery.Deferred exception` warning | No page error | Module bug: `matrix_single_05` (`single-matrix-noprev-embed`) is in the settings but not on page 1, so the embed lookup returns null and the `$.each` loop stops. `matrix_single_01/02` (processed before it) still render; `_06` is never processed. The version footer still renders |
+| `data-entry-round_1-r1..r3` | The three module scripts and ECharts load; console warning `REDCapDelphi or REDCapDelphi.elements object is missing.`; no settings, no footer | Module inactive on a form without `@DELPHI` fields | Characterises the start-up warning path on a real page |
+| All pages | Another external module (`Redcap_System_Audit_Module_v0.1`) also loads a script and adds its own text to `#footer` | Not part of this module | Compare footers on the `DelphiModule v2.0` part only. The capture tool now reports the Delphi folder in `meta.moduleFolder` even when another module's script comes first |
+| Bar chart pages | No chart title contains `&`, `<`, `>` or quotes | | The example project's labels do not exercise entity encoding of titles; the characterization tests need their own fixture for that |
