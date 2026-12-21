@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:redcap="https://projectredcap.org" xsi:schemaLocation="http://www.cdisc.org/ns/odm/v1.3 schema/odm/ODM1-3-1.xsd" ODMVersion="1.3.1" FileOID="000-00-0000" FileType="Snapshot" Description="Delphi security test" AsOfDateTime="2026-12-21T12:00:00" CreationDateTime="2026-12-21T12:00:00" SourceSystem="REDCap" SourceSystemVersion="17.0.8">
+<Study OID="Project.DelphiSecurityTest">
+<GlobalVariables>
+	<StudyName>Delphi security test</StudyName>
+	<StudyDescription>This file contains the metadata, events, and data for REDCap project "Delphi security test".</StudyDescription>
+	<ProtocolName>Delphi security test</ProtocolName>
+	<redcap:RecordAutonumberingEnabled>1</redcap:RecordAutonumberingEnabled>
+	<redcap:CustomRecordLabel></redcap:CustomRecordLabel>
+	<redcap:SecondaryUniqueField></redcap:SecondaryUniqueField>
+	<redcap:SecondaryUniqueFieldDisplayValue>1</redcap:SecondaryUniqueFieldDisplayValue>
+	<redcap:SecondaryUniqueFieldDisplayLabel>1</redcap:SecondaryUniqueFieldDisplayLabel>
+	<redcap:SchedulingEnabled>0</redcap:SchedulingEnabled>
+	<redcap:SurveysEnabled>1</redcap:SurveysEnabled>
+	<redcap:SurveyInvitationEmailField></redcap:SurveyInvitationEmailField>
+	<redcap:RandomizationEnabled>0</redcap:RandomizationEnabled>
+	<redcap:DisplayTodayNowButton>1</redcap:DisplayTodayNowButton>
+	<redcap:PreventBranchingEraseValues>0</redcap:PreventBranchingEraseValues>
+	<redcap:RequireChangeReason>0</redcap:RequireChangeReason>
+	<redcap:DataHistoryPopup>1</redcap:DataHistoryPopup>
+	<redcap:OrderRecordsByField></redcap:OrderRecordsByField>
+	<redcap:taskCompleteStatus>2</redcap:taskCompleteStatus>
+	<redcap:DataResolutionWorkflowEnabled>1</redcap:DataResolutionWorkflowEnabled>
+	<redcap:FieldCommentLogOptionEditDelete>1</redcap:FieldCommentLogOptionEditDelete>
+	<redcap:DataResolutionWorkflowHideClosedQueries>1</redcap:DataResolutionWorkflowHideClosedQueries>
+	<redcap:MyCapEnabled>0</redcap:MyCapEnabled>
+	<redcap:Purpose>0</redcap:Purpose>
+	<redcap:PurposeOther></redcap:PurposeOther>
+	<redcap:ProjectNotes>Test project for the REDCap Delphi module: choice labels, piped answers and group names that contain markup or ampersands.</redcap:ProjectNotes>
+	<redcap:SurveyAuthEnabled>0</redcap:SurveyAuthEnabled>
+	<redcap:SurveyAuthField1></redcap:SurveyAuthField1>
+	<redcap:SurveyAuthEvent1></redcap:SurveyAuthEvent1>
+	<redcap:SurveyAuthField2></redcap:SurveyAuthField2>
+	<redcap:SurveyAuthEvent2></redcap:SurveyAuthEvent2>
+	<redcap:SurveyAuthField3></redcap:SurveyAuthField3>
+	<redcap:SurveyAuthEvent3></redcap:SurveyAuthEvent3>
+	<redcap:SurveyAuthMinFields></redcap:SurveyAuthMinFields>
+	<redcap:SurveyAuthApplyAllSurveys>1</redcap:SurveyAuthApplyAllSurveys>
+	<redcap:SurveyAuthCustomMessage></redcap:SurveyAuthCustomMessage>
+	<redcap:SurveyAuthFailLimit></redcap:SurveyAuthFailLimit>
+	<redcap:SurveyAuthFailWindow></redcap:SurveyAuthFailWindow>
+	<redcap:MissingDataCodes></redcap:MissingDataCodes>
+	<redcap:ProtectedEmailMode>0</redcap:ProtectedEmailMode>
+	<redcap:ProtectedEmailModeCustomText></redcap:ProtectedEmailModeCustomText>
+	<redcap:ProtectedEmailModeTrigger>ALL</redcap:ProtectedEmailModeTrigger>
+	<redcap:ProtectedEmailModeLogo></redcap:ProtectedEmailModeLogo>
+	<redcap:SurveysGroup>
+		<redcap:Surveys form_name="round_1" title="Round 1" instructions="&lt;p&gt;Test survey for the REDCap Delphi module.&lt;/p&gt;" offline_instructions="" acknowledgement="&lt;p&gt;Thank you.&lt;/p&gt;" stop_action_acknowledgement="" stop_action_delete_response="0" question_by_section="0" display_page_number="0" question_auto_numbering="0" survey_enabled="1" save_and_return="0" save_and_return_code_bypass="0" logo="" hide_title="0" view_results="0" min_responses_view_results="10" check_diversity_view_results="0" end_survey_redirect_url="" survey_expiration="" promis_skip_question="0" survey_auth_enabled_single="0" edit_completed_response="0" hide_back_button="0" show_required_field_text="1" confirmation_email_subject="" confirmation_email_content="" confirmation_email_from="" confirmation_email_from_display="" confirmation_email_attach_pdf="0" confirmation_email_attachment="" text_to_speech="0" text_to_speech_language="en" end_survey_redirect_next_survey="0" end_survey_redirect_next_survey_logic="" theme="" text_size="1" font_family="16" custom_css="" theme_text_buttons="" theme_bg_page="" theme_text_title="" theme_bg_title="" theme_text_sectionheader="" theme_bg_sectionheader="" theme_text_question="" theme_bg_question="" enhanced_choices="0" repeat_survey_enabled="0" repeat_survey_btn_text="" repeat_survey_btn_location="BEFORE_SUBMIT" response_limit="" response_limit_include_partials="1" response_limit_custom_text="&lt;p&gt;Thank you for your interest; however, the survey is closed because the maximum number of responses has been reached.&lt;/p&gt;" survey_time_limit_days="" survey_time_limit_hours="" survey_time_limit_minutes="" email_participant_field="" end_of_survey_pdf_download="0" pdf_save_to_field="" pdf_save_to_event_id="" pdf_save_translated="0" pdf_auto_archive="0" pdf_econsent_version="" pdf_econsent_type="" pdf_econsent_firstname_field="" pdf_econsent_firstname_event_id="" pdf_econsent_lastname_field="" pdf_econsent_lastname_event_id="" pdf_econsent_dob_field="" pdf_econsent_dob_event_id="" pdf_econsent_allow_edit="0" pdf_econsent_signature_field1="" pdf_econsent_signature_field2="" pdf_econsent_signature_field3="" pdf_econsent_signature_field4="" pdf_econsent_signature_field5="" survey_width_percent="" survey_show_font_resize="1" survey_btn_text_prev_page="" survey_btn_text_next_page="" survey_btn_text_submit="" survey_btn_hide_submit="0" survey_btn_hide_submit_logic=""/>
+		<redcap:Surveys form_name="round_2" title="Round 2" instructions="&lt;p&gt;Test survey for the REDCap Delphi module.&lt;/p&gt;" offline_instructions="" acknowledgement="&lt;p&gt;Thank you.&lt;/p&gt;" stop_action_acknowledgement="" stop_action_delete_response="0" question_by_section="0" display_page_number="0" question_auto_numbering="0" survey_enabled="1" save_and_return="0" save_and_return_code_bypass="0" logo="" hide_title="0" view_results="0" min_responses_view_results="10" check_diversity_view_results="0" end_survey_redirect_url="" survey_expiration="" promis_skip_question="0" survey_auth_enabled_single="0" edit_completed_response="0" hide_back_button="0" show_required_field_text="1" confirmation_email_subject="" confirmation_email_content="" confirmation_email_from="" confirmation_email_from_display="" confirmation_email_attach_pdf="0" confirmation_email_attachment="" text_to_speech="0" text_to_speech_language="en" end_survey_redirect_next_survey="0" end_survey_redirect_next_survey_logic="" theme="" text_size="1" font_family="16" custom_css="" theme_text_buttons="" theme_bg_page="" theme_text_title="" theme_bg_title="" theme_text_sectionheader="" theme_bg_sectionheader="" theme_text_question="" theme_bg_question="" enhanced_choices="0" repeat_survey_enabled="0" repeat_survey_btn_text="" repeat_survey_btn_location="BEFORE_SUBMIT" response_limit="" response_limit_include_partials="1" response_limit_custom_text="&lt;p&gt;Thank you for your interest; however, the survey is closed because the maximum number of responses has been reached.&lt;/p&gt;" survey_time_limit_days="" survey_time_limit_hours="" survey_time_limit_minutes="" email_participant_field="" end_of_survey_pdf_download="0" pdf_save_to_field="" pdf_save_to_event_id="" pdf_save_translated="0" pdf_auto_archive="0" pdf_econsent_version="" pdf_econsent_type="" pdf_econsent_firstname_field="" pdf_econsent_firstname_event_id="" pdf_econsent_lastname_field="" pdf_econsent_lastname_event_id="" pdf_econsent_dob_field="" pdf_econsent_dob_event_id="" pdf_econsent_allow_edit="0" pdf_econsent_signature_field1="" pdf_econsent_signature_field2="" pdf_econsent_signature_field3="" pdf_econsent_signature_field4="" pdf_econsent_signature_field5="" survey_width_percent="" survey_show_font_resize="1" survey_btn_text_prev_page="" survey_btn_text_next_page="" survey_btn_text_submit="" survey_btn_hide_submit="0" survey_btn_hide_submit_logic=""/>
+	</redcap:SurveysGroup>
+</GlobalVariables>
+<MetaDataVersion OID="Metadata.DelphiSecurityTest_2026-12-21_1200" Name="Delphi security test" redcap:RecordIdField="record_id">
+	<FormDef OID="Form.round_1" Name="Round 1" Repeating="No" redcap:FormName="round_1">
+		<ItemGroupRef ItemGroupOID="round_1.record_id" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="round_1.round_1_complete" Mandatory="No"/>
+	</FormDef>
+	<FormDef OID="Form.round_2" Name="Round 2" Repeating="No" redcap:FormName="round_2">
+		<ItemGroupRef ItemGroupOID="round_2.r2_choice" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="round_2.round_2_complete" Mandatory="No"/>
+	</FormDef>
+	<FormDef OID="Form.round_3" Name="Round 3" Repeating="No" redcap:FormName="round_3">
+		<ItemGroupRef ItemGroupOID="round_3.r3_choice" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="round_3.round_3_complete" Mandatory="No"/>
+	</FormDef>
+	<ItemGroupDef OID="round_1.record_id" Name="Round 1" Repeating="No">
+		<ItemRef ItemOID="record_id" Mandatory="No" redcap:Variable="record_id"/>
+		<ItemRef ItemOID="r1_suggestion" Mandatory="No" redcap:Variable="r1_suggestion"/>
+		<ItemRef ItemOID="r1_deep" Mandatory="No" redcap:Variable="r1_deep"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="round_1.round_1_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="round_1_complete" Mandatory="No" redcap:Variable="round_1_complete"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="round_2.r2_choice" Name="Round 2" Repeating="No">
+		<ItemRef ItemOID="r2_choice" Mandatory="No" redcap:Variable="r2_choice"/>
+		<ItemRef ItemOID="r2_label_test" Mandatory="No" redcap:Variable="r2_label_test"/>
+		<ItemRef ItemOID="r2_deep_label" Mandatory="No" redcap:Variable="r2_deep_label"/>
+		<ItemRef ItemOID="r2_deep_piping" Mandatory="No" redcap:Variable="r2_deep_piping"/>
+		<ItemRef ItemOID="r2_amp" Mandatory="No" redcap:Variable="r2_amp"/>
+		<ItemRef ItemOID="r2_amp_single" Mandatory="No" redcap:Variable="r2_amp_single"/>
+		<ItemRef ItemOID="r2_save" Mandatory="No" redcap:Variable="r2_save"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="round_2.round_2_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="round_2_complete" Mandatory="No" redcap:Variable="round_2_complete"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="round_3.r3_choice" Name="Round 3" Repeating="No">
+		<ItemRef ItemOID="r3_choice" Mandatory="No" redcap:Variable="r3_choice"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="round_3.round_3_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="round_3_complete" Mandatory="No" redcap:Variable="round_3_complete"/>
+	</ItemGroupDef>
+	<ItemDef OID="record_id" Name="record_id" DataType="text" Length="999" redcap:Variable="record_id" redcap:FieldType="text">
+		<Question><TranslatedText>Record ID</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="r1_suggestion" Name="r1_suggestion" DataType="text" Length="999" redcap:Variable="r1_suggestion" redcap:FieldType="text">
+		<Question><TranslatedText>Suggest one outcome that matters most to you</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="r1_deep" Name="r1_deep" DataType="text" Length="999" redcap:Variable="r1_deep" redcap:FieldType="text">
+		<Question><TranslatedText>Deep-encoding test answer</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="round_1_complete" Name="round_1_complete" DataType="text" Length="1" redcap:Variable="round_1_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="round_1_complete.choices"/>
+	</ItemDef>
+	<ItemDef OID="r2_choice" Name="r2_choice" DataType="text" Length="1" redcap:Variable="r2_choice" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;single&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;Patients&quot;,&quot;score&quot;:&quot;1&quot;,&quot;colour&quot;:&quot;#FF0000&quot;},{&quot;name&quot;:&quot;Clinicians&quot;,&quot;score&quot;:&quot;2&quot;,&quot;colour&quot;:&quot;#0000FF&quot;}]}">
+		<Question><TranslatedText>Which outcome matters most to you?</TranslatedText></Question>
+		<CodeListRef CodeListOID="r2_choice.choices"/>
+	</ItemDef>
+	<ItemDef OID="r2_label_test" Name="r2_label_test" DataType="text" Length="1" redcap:Variable="r2_label_test" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;single&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;Patients&quot;,&quot;score&quot;:&quot;1&quot;,&quot;colour&quot;:&quot;#FF0000&quot;},{&quot;name&quot;:&quot;Clinicians&quot;,&quot;score&quot;:&quot;2&quot;,&quot;colour&quot;:&quot;#0000FF&quot;}]}">
+		<Question><TranslatedText>Label test</TranslatedText></Question>
+		<CodeListRef CodeListOID="r2_label_test.choices"/>
+	</ItemDef>
+	<ItemDef OID="r2_deep_label" Name="r2_deep_label" DataType="text" Length="1" redcap:Variable="r2_deep_label" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;single&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;Patients&quot;,&quot;score&quot;:&quot;1&quot;,&quot;colour&quot;:&quot;#FF0000&quot;},{&quot;name&quot;:&quot;Clinicians&quot;,&quot;score&quot;:&quot;2&quot;,&quot;colour&quot;:&quot;#0000FF&quot;}]}">
+		<Question><TranslatedText>Deep-encoding label test</TranslatedText></Question>
+		<CodeListRef CodeListOID="r2_deep_label.choices"/>
+	</ItemDef>
+	<ItemDef OID="r2_deep_piping" Name="r2_deep_piping" DataType="text" Length="1" redcap:Variable="r2_deep_piping" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;single&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;Patients&quot;,&quot;score&quot;:&quot;1&quot;,&quot;colour&quot;:&quot;#FF0000&quot;},{&quot;name&quot;:&quot;Clinicians&quot;,&quot;score&quot;:&quot;2&quot;,&quot;colour&quot;:&quot;#0000FF&quot;}]}">
+		<Question><TranslatedText>Deep-encoding piping test</TranslatedText></Question>
+		<CodeListRef CodeListOID="r2_deep_piping.choices"/>
+	</ItemDef>
+	<ItemDef OID="r2_amp" Name="r2_amp" DataType="text" Length="1" redcap:Variable="r2_amp" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;bar&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;Patient &amp; Carers&quot;,&quot;score&quot;:&quot;3,5,2&quot;,&quot;colour&quot;:&quot;#FF8800&quot;},{&quot;name&quot;:&quot;Clinicians&quot;,&quot;score&quot;:&quot;1,4,6&quot;,&quot;colour&quot;:&quot;#0000FF&quot;}]}">
+		<Question><TranslatedText>Ampersand test (bar chart title)</TranslatedText></Question>
+		<CodeListRef CodeListOID="r2_amp.choices"/>
+	</ItemDef>
+	<ItemDef OID="r2_amp_single" Name="r2_amp_single" DataType="text" Length="1" redcap:Variable="r2_amp_single" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;single&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;Patient &amp; Carers&quot;,&quot;score&quot;:&quot;1&quot;,&quot;colour&quot;:&quot;#FF8800&quot;},{&quot;name&quot;:&quot;Clinicians&quot;,&quot;score&quot;:&quot;3&quot;,&quot;colour&quot;:&quot;#0000FF&quot;}]}">
+		<Question><TranslatedText>Ampersand test (results table)</TranslatedText></Question>
+		<CodeListRef CodeListOID="r2_amp_single.choices"/>
+	</ItemDef>
+	<ItemDef OID="r2_save" Name="r2_save" DataType="text" Length="1" redcap:Variable="r2_save" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;single&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;Patients&quot;,&quot;score&quot;:&quot;2&quot;,&quot;colour&quot;:&quot;#FF0000&quot;},{&quot;name&quot;:&quot;Clinicians&quot;,&quot;score&quot;:&quot;4&quot;,&quot;colour&quot;:&quot;#0000FF&quot;}]}">
+		<Question><TranslatedText>Save test</TranslatedText></Question>
+		<CodeListRef CodeListOID="r2_save.choices"/>
+	</ItemDef>
+	<ItemDef OID="round_2_complete" Name="round_2_complete" DataType="text" Length="1" redcap:Variable="round_2_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="round_2_complete.choices"/>
+	</ItemDef>
+	<ItemDef OID="r3_choice" Name="r3_choice" DataType="text" Length="1" redcap:Variable="r3_choice" redcap:FieldType="radio" redcap:CustomAlignment="RH" redcap:FieldAnnotation="@DELPHI={&quot;type&quot;:&quot;single&quot;,&quot;groups&quot;:[{&quot;name&quot;:&quot;ROUND-3-RESULTS&quot;,&quot;score&quot;:&quot;1&quot;,&quot;colour&quot;:&quot;#00FF00&quot;}]}">
+		<Question><TranslatedText>Round 3 question</TranslatedText></Question>
+		<CodeListRef CodeListOID="r3_choice.choices"/>
+	</ItemDef>
+	<ItemDef OID="round_3_complete" Name="round_3_complete" DataType="text" Length="1" redcap:Variable="round_3_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="round_3_complete.choices"/>
+	</ItemDef>
+	<CodeList OID="round_1_complete.choices" Name="round_1_complete" DataType="text" redcap:Variable="round_1_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r2_choice.choices" Name="r2_choice" DataType="text" redcap:Variable="r2_choice">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Quality of life</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Pain</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Your suggestion: [r1_suggestion]</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r2_label_test.choices" Name="r2_label_test" DataType="text" redcap:Variable="r2_label_test">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Option A</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>&amp;lt;img src=x onerror=alert('XSS-label')&amp;gt;</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r2_deep_label.choices" Name="r2_deep_label" DataType="text" redcap:Variable="r2_deep_label">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Option A</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>&amp;amp;amp;amp;amp;amp;amp;lt;img src=x onerror=alert(&amp;amp;amp;amp;amp;amp;amp;quot;XSS-deep&amp;amp;amp;amp;amp;amp;amp;quot;)&amp;amp;amp;amp;amp;amp;amp;gt;</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r2_deep_piping.choices" Name="r2_deep_piping" DataType="text" redcap:Variable="r2_deep_piping">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Quality of life</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Pain</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Your suggestion: [r1_deep]</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r2_amp.choices" Name="r2_amp" DataType="text" redcap:Variable="r2_amp">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Low</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Medium</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>High</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r2_amp_single.choices" Name="r2_amp_single" DataType="text" redcap:Variable="r2_amp_single">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>1</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>2</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>3</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r2_save.choices" Name="r2_save" DataType="text" redcap:Variable="r2_save">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>1</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>2</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>3</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>4</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="5"><Decode><TranslatedText>5</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="round_2_complete.choices" Name="round_2_complete" DataType="text" redcap:Variable="round_2_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="r3_choice.choices" Name="r3_choice" DataType="text" redcap:Variable="r3_choice">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Yes</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>No</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="round_3_complete.choices" Name="round_3_complete" DataType="text" redcap:Variable="round_3_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+</MetaDataVersion>
+</Study>
+<ClinicalData StudyOID="Project.DelphiSecurityTest" MetaDataVersionOID="Metadata.DelphiSecurityTest_2026-12-21_1200">
+	<SubjectData SubjectKey="1" redcap:RecordIdField="record_id">
+			<FormData FormOID="Form.round_1" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="round_1.record_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="record_id" Value="1"/>
+					<ItemData ItemOID="r1_suggestion" Value="&lt;img src=x onerror=alert(&#039;XSS-piping&#039;)&gt;"/>
+					<ItemData ItemOID="r1_deep" Value="&amp;amp;amp;amp;amp;amp;amp;lt;img src=x onerror=alert(&amp;amp;amp;amp;amp;amp;amp;quot;XSS-deep&amp;amp;amp;amp;amp;amp;amp;quot;)&amp;amp;amp;amp;amp;amp;amp;gt;"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="round_1.round_1_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="round_1_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+	</SubjectData>
+	<SubjectData SubjectKey="2" redcap:RecordIdField="record_id">
+			<FormData FormOID="Form.round_1" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="round_1.record_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="record_id" Value="2"/>
+					<ItemData ItemOID="r1_suggestion" Value="Fewer side effects"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="round_1.round_1_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="round_1_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+	</SubjectData>
+</ClinicalData>
+</ODM>
