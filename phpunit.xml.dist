@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/php/bootstrap.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         failOnWarning="true"
+         failOnNotice="true"
+         failOnDeprecation="false"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnTestsThatTriggerErrors="true">
+    <!--
+        failOnDeprecation is false until Phase 1B: the v2.0 hook signatures put
+        optional parameters before required ones, which PHP 8 reports as
+        E_DEPRECATED when REDCapDelphi.php is compiled (covered by plan test P6).
+    -->
+    <testsuites>
+        <testsuite name="smoke">
+            <file>tests/php/SmokeTest.php</file>
+        </testsuite>
+        <testsuite name="characterization">
+            <directory>tests/php/Characterization</directory>
+        </testsuite>
+        <testsuite name="security">
+            <directory>tests/php/Security</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <file>REDCapDelphi.php</file>
+        </include>
+    </source>
+</phpunit>

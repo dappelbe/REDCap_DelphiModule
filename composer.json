@@ -1,0 +1,17 @@
+{
+    "name": "octru/redcap-delphi-dev",
+    "description": "Dev-only tooling (PHPUnit harness) for the REDCap Delphi External Module. Not shipped.",
+    "type": "project",
+    "require-dev": {
+        "phpunit/phpunit": "^12"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/php/"
+        }
+    },
+    "config": {
+        "platform-check": false,
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "redcap-delphi-dev",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dev-only tooling (tests, lint, oracle capture) for the REDCap Delphi External Module. Not shipped.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/js",
+    "lint": "eslint tests eslint.config.js",
+    "lint:module": "eslint scripts/REDCapDelphi_Class_v2.0.js scripts/REDCapDelphi_jQuery_v2.0.js",
+    "capture": "node tests/capture/capture-oracle.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-no-unsanitized": "^4.1.5",
+    "globals": "^17.15.0",
+    "jquery": "3.7.1",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1"
+  }
+}

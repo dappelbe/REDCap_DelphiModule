@@ -1,0 +1,14 @@
+# Keep dev-only files out of release archives (git archive / GitHub release zips),
+# so a release ships only the runtime module files.
+/tests              export-ignore
+/docs               export-ignore
+/bin                export-ignore
+/.idea              export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+/composer.json      export-ignore
+/composer.lock      export-ignore
+/phpunit.xml.dist   export-ignore
+/eslint.config.js   export-ignore
+/.gitignore         export-ignore
+/.gitattributes     export-ignore

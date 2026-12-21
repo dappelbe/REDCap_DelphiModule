@@ -1,0 +1,11 @@
+# Dev tooling (not shipped)
+node_modules/
+vendor/
+.phpunit.cache/
+test-results/
+
+# Local REDCap oracle credentials
+.env.oracle*
+
+# Red/green test evidence (kept locally, never committed)
+docs/evidence/
