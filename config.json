@@ -9,11 +9,10 @@
       "institution": "OxfordTrauma, OCTRU, NDORMS, The University of Oxford"
     }
   ],
-  "framework-version": 11,
-  "permissions": ["redcap_data_entry_form", "redcap_survey_page"],
+  "framework-version": 16,
   "enable-every-page-hooks-on-system-pages": false,
   "compatibility": {
     "php-version-min": "7.1",
-    "redcap-version-min": "10.6.17"
+    "redcap-version-min": "14.6.4"
   }
 }

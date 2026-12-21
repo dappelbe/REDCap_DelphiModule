@@ -6,6 +6,9 @@ by stakeholder group and pre-populates a radio button group with the participant
 ## ToDo
 - Auto calculate the values to display
 
+# Requirements
+- REDCap 14.6.4 or later (standard release track), or REDCap 15.0.9 or later (LTS track). The module uses External Module framework version 16.
+
 # Installation
 ## REDCap Modules directory
 As a REDCap Administrator:
@@ -114,9 +117,22 @@ Barber, V.S., Calvert, C. & Appelbe, D.E. Novel way of displaying Delphi respons
 # Troubleshooting
 In the first instance please check the formatting of your JSON actiontag. If you are using embedded fields, ensure that the actiontag is correctly formatted and that the field names are correct. If you are still experiencing issues, please contact the support team.
 
+# Third-party
+This module ships the following third-party library, unmodified.
+
+| Library | Version | Licence | Source | Shipped as |
+| ------- | ------- | ------- | ------ | ---------- |
+| Apache ECharts | 6.1.0 | Apache License 2.0 | npm package `echarts@6.1.0`, file `dist/echarts.min.js` | `scripts/echarts-6.1.0.min.js` |
+
+- npm integrity of `echarts@6.1.0`: `sha512-q0yaFPggC9FUdsWH4blavRWFmxdrIodbkoKNAjJudAI6CA9gNPxHtV2RcZNEepZVlk4yvBYkOkbk6HIVpIyHZA==`
+- SHA-256 of `scripts/echarts-6.1.0.min.js`: `b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0` (check with `shasum -a 256 scripts/echarts-6.1.0.min.js`)
+- Licence text: shipped unmodified from the npm package in `licenses/echarts-6.1.0/`: `LICENSE` (Apache License 2.0, including the list of subcomponents), `NOTICE`, and `LICENSE-d3` (BSD 3-Clause licence of the d3.js code embedded in ECharts; the package keeps it at `licenses/LICENSE-d3`). The licence header is also kept at the top of the shipped file.
+- Notice: Apache ECharts, Copyright 2017-2026 The Apache Software Foundation. This product includes software developed at The Apache Software Foundation (https://www.apache.org/).
+
 # Changelog
 | Version | Date        | Description                                                                                            |
 | ------- |-------------|--------------------------------------------------------------------------------------------------------|
+| 2.1.0 | 21Dec2026 | Security and compatibility update; all users should upgrade. Updated ECharts to 6.1.0, moved to External Module framework 16, removed the unused legacy scripts delphi.js and delphi2.js, and raised the minimum REDCap version to 14.6.4 |
 | 2.0 | 02Jun2026 | Added code to facilitate using these features in embedded fields and an option to display the previous selected value but NOT select it | 
 | 1.3 | 27Jun2025 | Multiple bar charts and display in a Matrix question. Added in the ability not to show previous values |
 | 1.2 | 03 Mar 2025 | Added a bar chart                                                                                      |
