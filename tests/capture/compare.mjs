@@ -48,7 +48,8 @@
  *                      transform.at and whose message (errors) or text (warnings) matches
  *                      transform.pattern; with transform.count, only when exactly that
  *                      many are found.
- *   replace            moduleScripts: replace transform.from with transform.to in each path.
+ *   replace            moduleScripts: replace transform.from with transform.to in each path;
+ *                      footer: the same in the module's footer part (null stays null).
  *
  * Exit code: 0 when nothing is UNEXPECTED and every required entry was used;
  * 1 otherwise; 2 for a usage or input error.
@@ -264,14 +265,15 @@ const TRANSFORMS = {
         },
     },
     replace: {
-        aspects: ['moduleScripts'],
+        aspects: ['moduleScripts', 'footer'],
         validate(t, where) {
             if (typeof t.from !== 'string' || t.from === '' || typeof t.to !== 'string') {
                 throw new InputError(`${where}: transform "replace" needs a non-empty string "from" and a string "to"`);
             }
         },
-        apply(list, t) {
-            return list.map((s) => (typeof s === 'string' ? s.split(t.from).join(t.to) : s));
+        apply(value, t) {
+            const swap = (s) => (typeof s === 'string' ? s.split(t.from).join(t.to) : s);
+            return Array.isArray(value) ? value.map(swap) : swap(value);
         },
     },
 };

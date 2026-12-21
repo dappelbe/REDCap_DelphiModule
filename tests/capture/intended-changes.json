@@ -44,6 +44,13 @@
             "requiredOn": ["17.3.37", "17.0.8"],
             "match": { "aspect": "moduleScripts" },
             "transform": { "kind": "replace", "from": "/scripts/echarts-5.5.6.min.js", "to": "/scripts/echarts-6.1.0.min.js" }
+        },
+        {
+            "id": "footer-version-2.1.0",
+            "description": "The module's footer note names the installed version: v2.0 showed `DelphiModule v2.0` (hard-coded in REDCapDelphi_Class_v2.0.js), 2.1.0 shows `DelphiModule v2.1.0`. Pages where the module does not start have no footer note on either side.",
+            "requiredOn": ["17.3.37", "17.0.8"],
+            "match": { "aspect": "footer" },
+            "transform": { "kind": "replace", "from": "DelphiModule v2.0", "to": "DelphiModule v2.1.0" }
         }
     ]
 }

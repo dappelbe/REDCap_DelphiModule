@@ -28,6 +28,7 @@ const SETTINGS_ID = 'settings-raw-hex-json';
 const TITLE_ID = 'chart-title-decoded';
 const F1_ID = 'f1-missing-embed-error-gone';
 const ECHARTS_ID = 'echarts-6.1.0-script';
+const FOOTER_ID = 'footer-version-2.1.0';
 const F1_PAGE = 'survey-default_matrix_display-r1';
 
 /* ------------------------------------------------------------------------ */
@@ -101,7 +102,9 @@ function capture(file, opts = {}) {
         source = PLAIN_SOURCE,
         scripts = [],
         fields = { single: field() },
-        footer = 'REDCap 17.3.37 - Cookie policy -DelphiModule v2.0',
+        // A module version the footer entry leaves alone, so pages compare as identical
+        // unless a test sets the v2.0 -> v2.1.0 footers itself.
+        footer = 'REDCap 17.3.37 - Cookie policy -DelphiModule vX',
         errors = [],
         warnings = [],
     } = opts;
@@ -194,7 +197,7 @@ describe('compare.mjs: identical captures', () => {
         const result = run(pages);
         assert.equal(result.unexpectedCount, 0);
         assert.equal(result.pass, false);
-        assert.deepStrictEqual(result.requiredUnmatched.map((r) => r.id).sort(), [ECHARTS_ID, F1_ID, SETTINGS_ID].sort(), 'the chart-title entry is optional');
+        assert.deepStrictEqual(result.requiredUnmatched.map((r) => r.id).sort(), [ECHARTS_ID, F1_ID, FOOTER_ID, SETTINGS_ID].sort(), 'the chart-title entry is optional');
     });
 
     it('REDCap noise is normalised as in the oracle parity test (other resources, other modules, stack URLs)', () => {
@@ -202,8 +205,8 @@ describe('compare.mjs: identical captures', () => {
         const otherWarning = { source: 'console', type: 'warning', text: 'other module', url: 'http://localhost/modules/Other_v1/x.js', line: 1, column: 1 };
         const moved = { ...MODULE_WARNING, url: MODULE_WARNING.url.replace('1780411154', '1799999999') };
         const { page: p } = onlyPage([[NEW, 'data-entry-round_1-r1',
-            { source: null, fields: {}, footer: 'REDCap 17.3.37 - Audit A -DelphiModule v2.0', warnings: [MODULE_WARNING] },
-            { source: null, fields: {}, footer: 'REDCap 17.3.38 - Audit B -DelphiModule v2.0', warnings: [otherWarning, moved], errors: [otherError] },
+            { source: null, fields: {}, footer: 'REDCap 17.3.37 - Audit A -DelphiModule vX', warnings: [MODULE_WARNING] },
+            { source: null, fields: {}, footer: 'REDCap 17.3.38 - Audit B -DelphiModule vX', warnings: [otherWarning, moved], errors: [otherError] },
         ]]);
         assert.equal(p.status, 'identical', JSON.stringify(p.unexpected));
     });
@@ -295,21 +298,50 @@ describe('compare.mjs: each allow-list entry', () => {
         assert.equal(page(result, NEW, 'data-entry-round_1-r2').status, 'UNEXPECTED');
     });
 
-    it('all four entries used on the pages they target: the comparison passes', () => {
-        const de = { source: V20_SOURCE, scripts: V20_SCRIPTS };
-        const deNew = { source: V21_SOURCE, scripts: V21_SCRIPTS };
+    it(`${FOOTER_ID}: the module's footer note DelphiModule v2.0 -> DelphiModule v2.1.0`, () => {
+        const result = run([
+            [NEW, 'data-entry-default_display-r1', { footer: 'REDCap 17.3.37 -DelphiModule v2.0' }, { footer: 'REDCap 17.3.37 -DelphiModule v2.1.0' }],
+            [NEW, 'survey-default_display-r1', { footer: 'Powered by REDCap - DelphiModule v2.0' }, { footer: 'Powered by REDCap - DelphiModule v2.1.0' }],
+        ]);
+        for (const file of ['data-entry-default_display-r1', 'survey-default_display-r1']) {
+            const p = page(result, NEW, file);
+            assert.equal(p.status, 'allowed', JSON.stringify(p.unexpected));
+            assert.deepStrictEqual(p.entries, [FOOTER_ID]);
+        }
+        assert.deepStrictEqual(entry(result, FOOTER_ID).usedOn, { [NEW]: ['data-entry-default_display-r1', 'survey-default_display-r1'] });
+    });
+
+    it(`${FOOTER_ID}: still v2.0, or another version, is UNEXPECTED; no footer note on either side stays identical`, () => {
+        const v20 = { footer: 'REDCap 17.3.37 -DelphiModule v2.0' };
+        const result = run([
+            [NEW, 'data-entry-default_display-r1', v20, v20],
+            [NEW, 'data-entry-default_display-r2', v20, { footer: 'REDCap 17.3.37 -DelphiModule v2.2' }],
+            [NEW, 'data-entry-round_1-r1', { source: null, fields: {}, footer: 'REDCap 17.3.37' }, { source: null, fields: {}, footer: 'REDCap 17.3.37' }],
+        ]);
+        const unchanged = page(result, NEW, 'data-entry-default_display-r1');
+        assert.equal(unchanged.status, 'UNEXPECTED');
+        assert.match(unchanged.unexpected[0].note, /intended change did not happen/);
+        assert.deepStrictEqual(page(result, NEW, 'data-entry-default_display-r2').unexpected.map((u) => u.aspect), ['footer']);
+        assert.equal(page(result, NEW, 'data-entry-round_1-r1').status, 'identical');
+    });
+
+    it('all five entries used on the pages they target: the comparison passes', () => {
+        const footers = { footer: 'REDCap 17.3.37 -DelphiModule v2.0' };
+        const footersNew = { footer: 'REDCap 17.3.37 -DelphiModule v2.1.0' };
+        const de = { source: V20_SOURCE, scripts: V20_SCRIPTS, ...footers };
+        const deNew = { source: V21_SOURCE, scripts: V21_SCRIPTS, ...footersNew };
         const bar = (title) => ({ fields: { mat_bar_01: field({ charts: [chart(title)] }) } });
         const result = run([
             [NEW, 'data-entry-default_display-r1', de, deNew],
-            [NEW, 'data-entry-bar_matrix_display-r1', { ...bar('Patient &amp; Carers'), scripts: V20_SCRIPTS }, { ...bar('Patient & Carers'), scripts: V21_SCRIPTS }],
+            [NEW, 'data-entry-bar_matrix_display-r1', { ...bar('Patient &amp; Carers'), scripts: V20_SCRIPTS, ...footers }, { ...bar('Patient & Carers'), scripts: V21_SCRIPTS, ...footersNew }],
             [NEW, F1_PAGE, { ...de, errors: [F1_ERROR], warnings: [F1_WARNING] }, deNew],
             [OLD, 'data-entry-default_display-r1', { ...de, version: OLD }, { ...deNew, version: OLD }],
-            [OLD, 'data-entry-bar_matrix_display-r1', { ...bar('Patient &amp; Carers'), scripts: V20_SCRIPTS }, { ...bar('Patient & Carers'), scripts: V21_SCRIPTS }],
+            [OLD, 'data-entry-bar_matrix_display-r1', { ...bar('Patient &amp; Carers'), scripts: V20_SCRIPTS, ...footers }, { ...bar('Patient & Carers'), scripts: V21_SCRIPTS, ...footersNew }],
         ]);
         assert.equal(result.unexpectedCount, 0, JSON.stringify(result.versions.map((v) => v.pages.map((p) => p.unexpected))));
         assert.deepStrictEqual(result.requiredUnmatched, []);
         assert.equal(result.pass, true);
-        assert.deepStrictEqual(page(result, NEW, F1_PAGE).entries, [SETTINGS_ID, F1_ID, ECHARTS_ID]);
+        assert.deepStrictEqual(page(result, NEW, F1_PAGE).entries, [SETTINGS_ID, F1_ID, ECHARTS_ID, FOOTER_ID]);
     });
 });
 
@@ -373,9 +405,9 @@ describe('compare.mjs: what must fail', () => {
         assert.deepStrictEqual(p.unexpected.map((u) => u.aspect).sort(), ['settings', 'signatures', 'signatures']);
     });
 
-    it('the committed allow-list holds exactly the four intended changes', () => {
-        assert.deepStrictEqual(allowList.entries.map((e) => e.id), [SETTINGS_ID, TITLE_ID, F1_ID, ECHARTS_ID]);
-        assert.deepStrictEqual(allowList.entries.map((e) => e.requiredOn), [[NEW, OLD], [], [NEW], [NEW, OLD]]);
+    it('the committed allow-list holds exactly the five intended changes', () => {
+        assert.deepStrictEqual(allowList.entries.map((e) => e.id), [SETTINGS_ID, TITLE_ID, F1_ID, ECHARTS_ID, FOOTER_ID]);
+        assert.deepStrictEqual(allowList.entries.map((e) => e.requiredOn), [[NEW, OLD], [], [NEW], [NEW, OLD], [NEW, OLD]]);
     });
 
     it('an unused required entry fails; an unused optional entry is only listed', () => {
@@ -409,6 +441,8 @@ describe('compare.mjs: what must fail', () => {
         assert.throws(() => compare.validateAllowList({ entries: [ok, ok] }), /duplicate/);
         assert.throws(() => compare.validateAllowList({ entries: [{ ...ok, transform: { kind: 'guess' } }] }), /kind/);
         assert.throws(() => compare.validateAllowList({ entries: [{ ...ok, match: { aspect: 'formHtml' } }] }), /aspect/);
+        assert.doesNotThrow(() => compare.validateAllowList({ entries: [{ ...ok, match: { aspect: 'footer' } }] }), 'replace applies to the footer part');
+        assert.throws(() => compare.validateAllowList({ entries: [{ ...ok, match: { aspect: 'settings' } }] }), /does not apply/);
         assert.throws(() => compare.validateAllowList({ entries: [{ ...ok, match: { aspect: 'signatures' }, transform: { kind: 'html-decode' } }] }), /path/);
     });
 
