@@ -9,7 +9,7 @@
     "eventId": 523,
     "uniqueEventName": "round_2__with_grap_arm_1",
     "url": "http://localhost:8081/redcap_v17.3.37/DataEntry/index.php?pid=37&id=3&event_id=523&page=default_display",
-    "capturedAt": "2026-12-21T16:29:12.438Z",
+    "capturedAt": "2026-12-21T20:35:29.893Z",
     "browser": "chrome 159.0.8154.110",
     "captureTool": "tests/capture/capture-oracle.mjs",
     "captureNotes": [
@@ -1094,6 +1094,13 @@
       "single_2",
       "single_5"
     ]
+  },
+  "savedValues": {
+    "single": "",
+    "single_3": "",
+    "single_4": "",
+    "single_2": "",
+    "single_5": ""
   },
   "errors": [],
   "consoleWarnings": []

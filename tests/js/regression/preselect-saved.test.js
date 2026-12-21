@@ -10,11 +10,13 @@
 // keeps that rating and clicks "Next page" is saved as missing.
 //
 // Part 1 uses hand-built pages with REDCap's onclick; part 2 replays every captured
-// REDCap page (tests/oracle, 2.1.0 captures) with REDCap's own handlers live.
+// REDCap page (tests/oracle, 2.1.0 captures) with REDCap's own handlers live; part 3
+// checks the saved values the capture tool read in Chrome on live REDCap.
 // jsdom compiles inline handlers only with runScripts: 'dangerously', and lacks the
 // browser's document.forms['form'].FIELD access, which enableFormNamedAccess() adds.
 
 const { describe, it } = require('node:test');
+const { JSDOM } = require('jsdom');
 const assert = require('node:assert/strict');
 const { enableFormNamedAccess } = require('../helpers/dom');
 const { listOracleFiles, loadOracle, replay, applyFieldEmbedding } = require('../helpers/oracle');
@@ -186,6 +188,43 @@ describe('every captured REDCap page: the saved value matches the checked radio'
     }
 
     it('the captures exercise the pre-select on both REDCap versions', () => {
+        assert.deepStrictEqual(preselects, EXPECTED_PRESELECTS);
+    });
+});
+
+describe('live REDCap (2.1.0 captures, read in Chrome): the saved value matches the checked radio', () => {
+    // savedValues is what tests/capture/capture-oracle.mjs read from each field's hidden
+    // input after the module ran: what REDCap would have saved had the page been submitted.
+    const EXPECTED_PRESELECTS = { '17.3.37': 12, '17.0.8': 3 };
+    const preselects = {};
+
+    for (const { version, file } of listOracleFiles({ moduleVersion: '2.1.0' })) {
+        it(`${version} ${file}`, () => {
+            const oracle = loadOracle(version, file, { moduleVersion: '2.1.0' });
+            if (oracle.settings === null) {
+                assert.equal(oracle.savedValues, null, 'a page without Delphi fields has no saved values to read');
+                return;
+            }
+            assert.ok(oracle.savedValues !== null && typeof oracle.savedValues === 'object', 'the capture recorded savedValues');
+            const printed = JSDOM.fragment(oracle.formHtml);
+            const mismatches = [];
+            for (const [field, signature] of Object.entries(oracle.signatures.fields)) {
+                if (signature.checked === null) {
+                    continue;
+                }
+                const hidden = printed.querySelector(`input.hiddenradio[name="${field}"]`);
+                if (hidden && hidden.getAttribute('value') === '') {
+                    preselects[version] = (preselects[version] || 0) + 1;
+                }
+                if (oracle.savedValues[field] !== signature.checked) {
+                    mismatches.push(`${field}: checked ${signature.checked}, saved ${JSON.stringify(oracle.savedValues[field])}`);
+                }
+            }
+            assert.deepStrictEqual(mismatches, []);
+        });
+    }
+
+    it('the live captures exercise the pre-select on both REDCap versions', () => {
         assert.deepStrictEqual(preselects, EXPECTED_PRESELECTS);
     });
 });

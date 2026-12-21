@@ -20,6 +20,8 @@
  *     moduleScripts,    paths of <script src> pointing into the modules folder
  *                       (filemtime cache-buster query removed)
  *     signatures,       signatureAll(window) from tests/js/helpers/signature.js
+ *     savedValues,      per Delphi field, the live value of its hidden input FIELD:
+ *                       what REDCap would save if the page were submitted now
  *     errors,           uncaught page errors and console errors, in order
  *     consoleWarnings   console warnings (the module warns when its settings are missing)
  *   }
@@ -341,6 +343,29 @@ function scrubDeep(value, secrets) {
 }
 
 /** The oracle file, always with the same key order. */
+/**
+ * Runs INSIDE the page, after the module (Playwright serialises it, so it uses only its
+ * own body and the page's globals). For each key of window.REDCapDelphi.elements, the
+ * live value of the field's hidden <input name="FIELD" class="hiddenradio">: what
+ * REDCap posts and saves for it (the radios, FIELD___radio, are not saved). A field
+ * without exactly one such input is null; a page without Delphi settings gives null.
+ */
+function savedValuesOf() {
+    var settings = window.REDCapDelphi;
+    var elements = settings && settings.elements && typeof settings.elements === 'object' ? settings.elements : null;
+    if (!elements) {
+        return null;
+    }
+    var out = {};
+    Object.keys(elements).forEach(function (field) {
+        var inputs = Array.prototype.filter.call(document.getElementsByName(field), function (el) {
+            return el.classList.contains('hiddenradio');
+        });
+        out[field] = inputs.length === 1 ? String(inputs[0].value) : null;
+    });
+    return out;
+}
+
 function buildOracleRecord(p) {
     return {
         meta: {
@@ -363,6 +388,7 @@ function buildOracleRecord(p) {
         formHtml: p.formHtml,
         moduleScripts: p.moduleScripts,
         signatures: p.signatures,
+        savedValues: p.savedValues,
         errors: p.errors,
         consoleWarnings: p.consoleWarnings,
     };
@@ -616,6 +642,7 @@ async function capturePage(context, target, run) {
         if (!live.loaded) {
             throw new Error('tests/js/helpers/signature.js did not load into the page');
         }
+        const savedValues = await page.evaluate(savedValuesOf);
         if (run.screenshotDir) {
             await page.screenshot({ path: path.join(run.screenshotDir, target.fileName.replace(/\.json$/, '.png')), fullPage: true });
         }
@@ -656,6 +683,7 @@ async function capturePage(context, target, run) {
             formHtml: extracted.formHtml,
             moduleScripts,
             signatures: live.signatures,
+            savedValues,
             errors,
             consoleWarnings,
         });

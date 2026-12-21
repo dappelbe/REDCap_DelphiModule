@@ -9,7 +9,7 @@
     "eventId": 523,
     "uniqueEventName": "round_2__with_grap_arm_1",
     "url": "http://localhost/redcap_v17.0.8/DataEntry/index.php?pid=37&id=1&event_id=523&page=default_matrix_display",
-    "capturedAt": "2026-12-21T16:30:00.139Z",
+    "capturedAt": "2026-12-21T20:36:17.857Z",
     "browser": "chrome 159.0.8154.110",
     "captureTool": "tests/capture/capture-oracle.mjs",
     "captureNotes": [
@@ -522,6 +522,14 @@
       "matrix_single_05",
       "matrix_single_06"
     ]
+  },
+  "savedValues": {
+    "matrix_single_01": "1",
+    "matrix_single_02": "3",
+    "matrix_single_03": "",
+    "matrix_single_04": "",
+    "matrix_single_05": "",
+    "matrix_single_06": "3"
   },
   "errors": [],
   "consoleWarnings": []

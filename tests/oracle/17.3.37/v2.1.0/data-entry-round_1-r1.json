@@ -9,7 +9,7 @@
     "eventId": 522,
     "uniqueEventName": "round_1__just_ques_arm_1",
     "url": "http://localhost:8081/redcap_v17.3.37/DataEntry/index.php?pid=37&id=1&event_id=522&page=round_1",
-    "capturedAt": "2026-12-21T16:29:01.317Z",
+    "capturedAt": "2026-12-21T20:35:18.808Z",
     "browser": "chrome 159.0.8154.110",
     "captureTool": "tests/capture/capture-oracle.mjs",
     "captureNotes": [
@@ -30,6 +30,7 @@
     "footerText": "Kadoorie Audit Module v0.5.0Change log (opens in a new tab)Validation status (opens in a new tab)Configuration check (opens in a new tab)",
     "settingsKeys": []
   },
+  "savedValues": null,
   "errors": [],
   "consoleWarnings": [
     {

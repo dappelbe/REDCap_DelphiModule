@@ -417,7 +417,7 @@ function markedBlock(file, name) {
 /** Evaluate the shared helpers from capture-oracle.mjs inside a page, as Playwright and DevTools do. */
 function loadHelpers(window) {
     return window.eval(`${markedBlock(CAPTURE_PATH, 'oracle record helpers')}
-        ;({ extractFromRawHtml, moduleScriptsOf, moduleFolderOf, scrubDeep, buildOracleRecord })`);
+        ;({ extractFromRawHtml, moduleScriptsOf, moduleFolderOf, scrubDeep, buildOracleRecord, savedValuesOf })`);
 }
 
 const CSRF = 'csrf0123456789abcdef';
@@ -521,11 +521,28 @@ describe('oracle record helpers (capture-oracle.mjs, run in a page)', () => {
     it('builds the oracle file with a fixed key order', () => {
         const { window } = page('');
         const built = loadHelpers(window).buildOracleRecord({ errors: [], form: 'f', redcapVersion: '17.3.37' });
-        assert.deepEqual(Object.keys(built), ['meta', 'settings', 'settingsSource', 'formHtml', 'moduleScripts', 'signatures', 'errors', 'consoleWarnings']);
+        assert.deepEqual(Object.keys(built), ['meta', 'settings', 'settingsSource', 'formHtml', 'moduleScripts', 'signatures', 'savedValues', 'errors', 'consoleWarnings']);
         assert.deepEqual(Object.keys(built.meta), [
             'redcapVersion', 'moduleVersion', 'moduleFolder', 'context', 'form', 'record', 'eventId',
             'uniqueEventName', 'url', 'capturedAt', 'browser', 'captureTool', 'captureNotes',
         ]);
+    });
+
+    it('savedValuesOf(): what REDCap will save for each Delphi field, read from its live hidden input', () => {
+        const hidden = (name, value) => `<input name="${name}" value="${value}" tabindex="-1" class="hiddenradio">`
+            + `<input type="radio" name="${name}___radio" value="3">`;
+        const { window } = page(`<form id="form" name="form">${hidden('single', '')}${hidden('bar_1', '4')}${hidden('twice', '')}${hidden('twice', '')}</form>`, {
+            settings: { elements: { single: {}, bar_1: {}, twice: {}, missing: {} } },
+        });
+        // The module pre-selects by setting the input's value property; the attribute keeps what REDCap printed.
+        window.document.getElementsByName('single')[0].value = '3';
+        const out = JSON.parse(window.JSON.stringify(loadHelpers(window).savedValuesOf()));
+        assert.deepStrictEqual(out, { single: '3', bar_1: '4', twice: null, missing: null });
+    });
+
+    it('savedValuesOf(): null when the page has no Delphi settings', () => {
+        const { window } = page('<form id="form"></form>');
+        assert.equal(loadHelpers(window).savedValuesOf(), null);
     });
 });
 
@@ -574,6 +591,7 @@ describe('console-snippet.js end to end (jsdom stands in for DevTools)', () => {
         assert.equal(oracle.moduleScripts.length, 3);
         assert.deepEqual(oracle.signatures.settingsKeys, ['single']);
         assert.equal(oracle.signatures.fields.single.checked, '5');
+        assert.deepStrictEqual(oracle.savedValues, { single: '5' });
         assert.equal(oracle.signatures.footerText, 'REDCap 17.3.37');
         assert.equal(oracle.errors, null);
     });

@@ -490,6 +490,29 @@ function scrubDeep(value, secrets) {
 }
 
 /** The oracle file, always with the same key order. */
+/**
+ * Runs INSIDE the page, after the module (Playwright serialises it, so it uses only its
+ * own body and the page's globals). For each key of window.REDCapDelphi.elements, the
+ * live value of the field's hidden <input name="FIELD" class="hiddenradio">: what
+ * REDCap posts and saves for it (the radios, FIELD___radio, are not saved). A field
+ * without exactly one such input is null; a page without Delphi settings gives null.
+ */
+function savedValuesOf() {
+    var settings = window.REDCapDelphi;
+    var elements = settings && settings.elements && typeof settings.elements === 'object' ? settings.elements : null;
+    if (!elements) {
+        return null;
+    }
+    var out = {};
+    Object.keys(elements).forEach(function (field) {
+        var inputs = Array.prototype.filter.call(document.getElementsByName(field), function (el) {
+            return el.classList.contains('hiddenradio');
+        });
+        out[field] = inputs.length === 1 ? String(inputs[0].value) : null;
+    });
+    return out;
+}
+
 function buildOracleRecord(p) {
     return {
         meta: {
@@ -512,6 +535,7 @@ function buildOracleRecord(p) {
         formHtml: p.formHtml,
         moduleScripts: p.moduleScripts,
         signatures: p.signatures,
+        savedValues: p.savedValues,
         errors: p.errors,
         consoleWarnings: p.consoleWarnings,
     };
@@ -572,6 +596,7 @@ const oracle = scrubDeep(buildOracleRecord({
     formHtml: extracted.formHtml,
     moduleScripts,
     signatures: REDCapDelphiSignatureApi.signatureAll(window),
+    savedValues: savedValuesOf(),
     errors: null,
     consoleWarnings: null,
 }), extracted.secrets.concat(params.get('s') ? [params.get('s')] : []));
